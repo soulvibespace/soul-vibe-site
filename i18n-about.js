@@ -16,7 +16,7 @@
     ab_eyebrow:       'About us',
     ab_h1:            'A home for practice, sound and community in Limassol',
     ab_lead:          'We created Soul Vibe Space as a truly multifunctional wellness space in Limassol — one home for many practices, teachers and communities.',
-    ab_story_p1:      'From gentle morning yoga to Ecstatic Dance, from sound healing and qigong to mindful co-working — every class here is designed to help you feel more present, connected and alive.',
+    ab_story_p1:      'From gentle morning yoga to Ecstatic Dance, sound healing and mindful co-working. Every class here helps you feel more present, connected and alive.',
     ab_story_p2:      'The studio is open every day from 8:00 to 22:00. Beginners and experienced practitioners are equally welcome — we will help you find a practice that suits you.',
     ab_btn_book:      'Book a class',
     ab_btn_team:      'Meet the team',

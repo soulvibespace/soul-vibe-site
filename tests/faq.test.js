@@ -55,7 +55,7 @@ t('EN в contact.html = EN в i18n.js', () => {
 t('факты сверены с сайтом', () => {
   const a = (i) => T.en[`faq_a${i}`];
   assert.ok(a(1).includes('bottle of water') && /Mats, blocks, straps/.test(a(1)));
-  assert.ok(/no penalty for late cancellation/.test(a(2)) && read('terms.html').includes('no penalties for late cancellation'));
+  assert.ok(/Cancelling is free/.test(a(2)) && read('terms.html').includes('Cancelling is free'));
   assert.ok(/first visit/.test(a(4)) && /when you attend, not when you book/.test(a(4)));
   assert.ok(a(5).includes('%%freeze%%') && a(5).includes('/account'));
   assert.ok(a(6).includes('50 Agias Zonis, Limassol 3090'));
