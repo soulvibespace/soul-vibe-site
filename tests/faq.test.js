@@ -42,7 +42,7 @@ t('тексты есть на RU/EN/EL, без «пакет», эмодзи и V
   assert.strictEqual(T.ru.nav_faq, 'Частые вопросы');
   assert.strictEqual(T.en.nav_faq, 'FAQ');
   assert.strictEqual(T.el.nav_faq, 'Συχνές ερωτήσεις');
-  assert.ok(/валют/.test(T.ru.faq_q4 + T.ru.faq_a4));
+  assert.ok(/баланс/.test(T.ru.faq_q4 + T.ru.faq_a4));
 });
 t('EN в contact.html = EN в i18n.js', () => {
   for (let i = 1; i <= N; i++) {
@@ -55,7 +55,7 @@ t('EN в contact.html = EN в i18n.js', () => {
 t('факты сверены с сайтом', () => {
   const a = (i) => T.en[`faq_a${i}`];
   assert.ok(a(1).includes('bottle of water') && /Mats, blocks, straps/.test(a(1)));
-  assert.ok(/no penalty for late cancellation/.test(a(2)) && read('terms.html').includes('no penalties for late cancellation'));
+  assert.ok(/Cancelling is free/.test(a(2)) && read('terms.html').includes('Cancelling is free'));
   assert.ok(/first visit/.test(a(4)) && /when you attend, not when you book/.test(a(4)));
   assert.ok(a(5).includes('%%freeze%%') && a(5).includes('/account'));
   assert.ok(a(6).includes('50 Agias Zonis, Limassol 3090'));
