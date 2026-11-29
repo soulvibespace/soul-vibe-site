@@ -42,7 +42,7 @@ t('тексты есть на RU/EN/EL, без «пакет», эмодзи и V
   assert.strictEqual(T.ru.nav_faq, 'Частые вопросы');
   assert.strictEqual(T.en.nav_faq, 'FAQ');
   assert.strictEqual(T.el.nav_faq, 'Συχνές ερωτήσεις');
-  assert.ok(/валют/.test(T.ru.faq_q4 + T.ru.faq_a4));
+  assert.ok(/баланс/.test(T.ru.faq_q4 + T.ru.faq_a4));
 });
 t('EN в contact.html = EN в i18n.js', () => {
   for (let i = 1; i <= N; i++) {
