@@ -2478,6 +2478,13 @@ Object.assign(SVS_TRANSLATIONS.en, {
   ec_err_name:        'Please enter your name.',
   ec_err_phone:       'Please enter your phone number.',
   ec_err_generic:     'Something went wrong. Please try again.',
+  welcome_badge:      'New website',
+  welcome_title:      'Welcome to the new Soul Vibe Space website',
+  welcome_lead:       'The schedule, class booking and your VIBES balance are now all in one place.',
+  welcome_returning:  'Already practise with us? Sign in with a code sent to your usual email — no password needed. Your {{pass}} and VIBES will appear automatically.',
+  welcome_cta_account:'Sign in to my account',
+  welcome_cta_explore:'Explore the site',
+  welcome_close:      'Close',
 });
 Object.assign(SVS_TRANSLATIONS.ru, {
   ec_hint:            'Без пароля: пришлём на вашу почту 6-значный код для входа.',
@@ -2514,6 +2521,13 @@ Object.assign(SVS_TRANSLATIONS.ru, {
   ec_err_name:        'Укажите ваше имя.',
   ec_err_phone:       'Укажите номер телефона.',
   ec_err_generic:     'Что-то пошло не так. Попробуйте ещё раз.',
+  welcome_badge:      'Новый сайт',
+  welcome_title:      'Добро пожаловать на новый сайт Soul Vibe Space',
+  welcome_lead:       'Расписание, запись на занятия и ваш баланс VIBES теперь в одном месте.',
+  welcome_returning:  'Уже ходите к нам? Войдите по коду на ваш прежний email — пароль не нужен. Ваш {{pass}} и VIBES подтянутся автоматически.',
+  welcome_cta_account:'Войти в кабинет',
+  welcome_cta_explore:'Посмотреть сайт',
+  welcome_close:      'Закрыть',
 });
 Object.assign(SVS_TRANSLATIONS.el, {
   ec_hint:            'Χωρίς κωδικό πρόσβασης: θα σας στείλουμε με email έναν 6ψήφιο κωδικό σύνδεσης.',
@@ -2550,6 +2564,13 @@ Object.assign(SVS_TRANSLATIONS.el, {
   ec_err_name:        'Συμπληρώστε το όνομά σας.',
   ec_err_phone:       'Συμπληρώστε τον αριθμό τηλεφώνου σας.',
   ec_err_generic:     'Κάτι πήγε στραβά. Δοκιμάστε ξανά.',
+  welcome_badge:      'Νέα ιστοσελίδα',
+  welcome_title:      'Καλώς ήρθατε στη νέα ιστοσελίδα του Soul Vibe Space',
+  welcome_lead:       'Το πρόγραμμα, οι κρατήσεις μαθημάτων και το υπόλοιπο VIBES σας βρίσκονται πλέον σε ένα μέρος.',
+  welcome_returning:  'Κάνετε ήδη πρακτική μαζί μας; Συνδεθείτε με κωδικό στο συνηθισμένο σας email — χωρίς κωδικό πρόσβασης. Το {{pass}} και τα VIBES σας θα εμφανιστούν αυτόματα.',
+  welcome_cta_account:'Σύνδεση στον λογαριασμό',
+  welcome_cta_explore:'Περιήγηση στον ιστότοπο',
+  welcome_close:      'Κλείσιμο',
 });
 
 // Extra translations registered by page-specific scripts loaded BEFORE i18n.js

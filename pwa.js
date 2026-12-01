@@ -168,8 +168,12 @@
   }
   function snooze() { store(HINT_KEY, String(Date.now())); }
   function cookieBannerVisible() { return !!D.getElementById('svs-cookie-banner'); }
+  function welcomeShownThisSession() {
+    if (D.getElementById('svs-welcome-backdrop')) return true;
+    try { return sessionStorage.getItem('svs_welcome_session') === '1'; } catch (e) { return false; }
+  }
   function popupAllowed() {
-    return !standalone() && !installed() && !closedRecently() && isMobile() && POP_PAGES.indexOf(path()) !== -1;
+    return !standalone() && !installed() && !closedRecently() && !welcomeShownThisSession() && isMobile() && POP_PAGES.indexOf(path()) !== -1;
   }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
