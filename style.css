@@ -3120,6 +3120,13 @@ a.bm-confirm-btn:hover { color: #fff; }
 }
 .svs-ec-link:disabled { color: var(--color-text-muted, #777); text-decoration: none; cursor: default; font-weight: 500; }
 .svs-ec-note { margin: 0; font-size: 0.8rem; line-height: 1.45; color: var(--color-text-muted, #777); }
+.svs-ec-returning { margin-top: -6px; color: var(--color-text-muted, #5c5866); }
+.svs-ec-switch {
+  padding: 10px 12px; border-radius: 10px;
+  background: rgba(107, 79, 160, 0.07); border: 1px solid rgba(107, 79, 160, 0.18);
+  font-size: 0.84rem; line-height: 1.45; color: var(--color-text, #2a2433);
+}
+.svs-ec-switch .svs-ec-link { font-size: 0.84rem; padding: 0; display: inline; }
 .svs-ec-consent { display: flex; flex-direction: column; gap: 6px; }
 .svs-ec-check { display: flex; align-items: flex-start; gap: 10px; font-size: 0.82rem; line-height: 1.5; color: var(--color-text-muted, #666); cursor: pointer; }
 .svs-ec-check input { flex-shrink: 0; width: 18px; height: 18px; margin-top: 2px; accent-color: var(--color-primary, #6B4FA0); }

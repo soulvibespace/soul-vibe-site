@@ -428,8 +428,16 @@ function renderVibes() {
   if (!hasVibes && !pending) {
     if (head) head.style.display = 'none';
     box.classList.add('vibes-card--none');
-    box.innerHTML = '<p class="vibes-note">' + escHtml(vt('vibes_none_lead', 'Classes are cheaper with a Class Pass.')) + '</p>'
-      + '<a class="vibes-cta" href="/pricing">' + escHtml(vt('vibes_see_passes', 'See Class Passes')) + ' →</a>';
+    var userEmail = (parseJWT(getToken()) || {}).email || '';
+    var waTpl = vt('vibes_none_wa_msg', 'Hi! I signed in on the website with {email}, and I already have a Class Pass at the studio. Could you please link my balance?');
+    var waText = userEmail ? waTpl.replace('{email}', userEmail) : waTpl.replace(/\s*with \{email\}/, '').replace(/\s*с почтой \{email\}/, '').replace(/\s*με το \{email\}/, '');
+    var waHref = 'https://wa.me/35795642888?text=' + encodeURIComponent(waText);
+    box.innerHTML = '<div class="vibes-none-row">'
+      + '<p class="vibes-note">' + escHtml(vt('vibes_none_lead', 'Classes are cheaper with a Class Pass.')) + '</p>'
+      + '<a class="vibes-cta" href="/pricing">' + escHtml(vt('vibes_see_passes', 'See Class Passes')) + ' →</a>'
+      + '</div>'
+      + '<p class="vibes-none-help">' + escHtml(vt('vibes_none_help', 'Already have a Class Pass or Starter Pack at the studio?')) + ' '
+      + '<a class="vibes-none-wa" href="' + waHref + '" target="_blank" rel="noopener">' + escHtml(vt('vibes_none_wa', 'Message us on WhatsApp')) + '</a></p>';
     return;
   }
   if (head) head.style.display = '';
