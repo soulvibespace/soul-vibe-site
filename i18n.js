@@ -2214,6 +2214,9 @@ Object.assign(SVS_TRANSLATIONS.en, {
   vibes_see_passes: 'See Class Passes',
   vibes_active_mixed: 'Active VIBES',
   vibes_none_lead:  'Classes are cheaper with a {{pass}}.',
+  vibes_none_help:  'Already have a {{pass}} or {{starter}} at the studio?',
+  vibes_none_wa:    'Message us on WhatsApp',
+  vibes_none_wa_msg:'Hi! I signed in on the website with {email}, and I already have a Class Pass at the studio. Could you please link my balance?',
 });
 Object.assign(SVS_TRANSLATIONS.ru, {
   pay_title:        'Оплата',
@@ -2244,6 +2247,9 @@ Object.assign(SVS_TRANSLATIONS.ru, {
   vibes_see_passes: 'Посмотреть {{pass:pl}}',
   vibes_active_mixed: 'Активные VIBES',
   vibes_none_lead:  'С {{pass:ins}} занятия дешевле.',
+  vibes_none_help:  'Уже есть {{pass}} или {{starter}} в студии?',
+  vibes_none_wa:    'Напишите нам в WhatsApp',
+  vibes_none_wa_msg:'Здравствуйте! Вошёл(а) на сайт с почтой {email}, у меня уже есть абонемент в студии. Помогите, пожалуйста, привязать баланс.',
 });
 // EL: вежливая форма («εσείς»/σας), как и на остальном сайте.
 Object.assign(SVS_TRANSLATIONS.el, {
@@ -2275,6 +2281,9 @@ Object.assign(SVS_TRANSLATIONS.el, {
   vibes_see_passes: 'Δείτε τα {{pass:pl}}',
   vibes_active_mixed: 'Ενεργά VIBES',
   vibes_none_lead:  'Με {{pass}} τα μαθήματα κοστίζουν λιγότερο.',
+  vibes_none_help:  'Έχετε ήδη {{pass}} ή {{starter}} στο στούντιο;',
+  vibes_none_wa:    'Γράψτε μας στο WhatsApp',
+  vibes_none_wa_msg:'Γεια σας! Συνδέθηκα στην ιστοσελίδα με το {email} και έχω ήδη Class Pass στο στούντιο. Μπορείτε να συνδέσετε το υπόλοιπό μου;',
 });
 
 // ── /vibes: программа лояльности VIBES (+ ссылки в шапке, подвале, /pricing, кабинете) ──
@@ -2436,6 +2445,7 @@ Object.assign(SVS_TRANSLATIONS.el, {
 // ── Вход по коду из письма (email-login.js) ─────────────────────────────────
 Object.assign(SVS_TRANSLATIONS.en, {
   ec_hint:            'No password needed — we will email you a 6-digit code to sign in.',
+  ec_returning_hint:  'Already practise with us? Use the email where your booking confirmations arrive — your {{pass}} and VIBES will appear automatically.',
   ec_email_label:     'Email',
   ec_get_code:        'Get a code by email',
   ec_sent_to:         'We have sent a 6-digit code to {email}',
@@ -2448,6 +2458,8 @@ Object.assign(SVS_TRANSLATIONS.en, {
   ec_spam:            'No email? It may take a minute — please also check your Spam folder.',
   ec_profile_title:   'Welcome to Soul Vibe Space!',
   ec_profile_sub:     'It’s your first time on our website. Please add your name and phone number so the studio can reach you.',
+  ec_profile_returning: 'Already visited the studio or have a {{pass}}? You may have entered a different email.',
+  ec_profile_try_other: 'Try another email',
   ec_name:            'Full name',
   ec_phone:           'Phone',
   ec_continue:        'Continue',
@@ -2466,9 +2478,17 @@ Object.assign(SVS_TRANSLATIONS.en, {
   ec_err_name:        'Please enter your name.',
   ec_err_phone:       'Please enter your phone number.',
   ec_err_generic:     'Something went wrong. Please try again.',
+  welcome_badge:      'New website',
+  welcome_title:      'Welcome to the new Soul Vibe Space website',
+  welcome_lead:       'The schedule, class booking and your VIBES balance are now all in one place.',
+  welcome_returning:  'Already practise with us? Sign in with a code sent to your usual email — no password needed. Your {{pass}} and VIBES will appear automatically.',
+  welcome_cta_account:'Sign in to my account',
+  welcome_cta_explore:'Explore the site',
+  welcome_close:      'Close',
 });
 Object.assign(SVS_TRANSLATIONS.ru, {
   ec_hint:            'Без пароля: пришлём на вашу почту 6-значный код для входа.',
+  ec_returning_hint:  'Уже ходите к нам? Укажите email, на который приходят письма о записи — {{pass}} и VIBES подтянутся автоматически.',
   ec_email_label:     'Email',
   ec_get_code:        'Получить код на email',
   ec_sent_to:         'Мы отправили 6-значный код на {email}',
@@ -2481,6 +2501,8 @@ Object.assign(SVS_TRANSLATIONS.ru, {
   ec_spam:            'Письма нет? Оно может идти около минуты — проверьте также папку «Спам».',
   ec_profile_title:   'Добро пожаловать в Soul Vibe Space!',
   ec_profile_sub:     'Вы входите на сайт впервые — укажите, пожалуйста, имя и телефон, чтобы студия могла с вами связаться.',
+  ec_profile_returning: 'Уже ходили к нам или есть {{pass}}? Возможно, вы указали другой email.',
+  ec_profile_try_other: 'Попробовать другой email',
   ec_name:            'Имя и фамилия',
   ec_phone:           'Телефон',
   ec_continue:        'Продолжить',
@@ -2499,9 +2521,17 @@ Object.assign(SVS_TRANSLATIONS.ru, {
   ec_err_name:        'Укажите ваше имя.',
   ec_err_phone:       'Укажите номер телефона.',
   ec_err_generic:     'Что-то пошло не так. Попробуйте ещё раз.',
+  welcome_badge:      'Новый сайт',
+  welcome_title:      'Добро пожаловать на новый сайт Soul Vibe Space',
+  welcome_lead:       'Расписание, запись на занятия и ваш баланс VIBES теперь в одном месте.',
+  welcome_returning:  'Уже ходите к нам? Войдите по коду на ваш прежний email — пароль не нужен. Ваш {{pass}} и VIBES подтянутся автоматически.',
+  welcome_cta_account:'Войти в кабинет',
+  welcome_cta_explore:'Посмотреть сайт',
+  welcome_close:      'Закрыть',
 });
 Object.assign(SVS_TRANSLATIONS.el, {
   ec_hint:            'Χωρίς κωδικό πρόσβασης: θα σας στείλουμε με email έναν 6ψήφιο κωδικό σύνδεσης.',
+  ec_returning_hint:  'Κάνετε ήδη πρακτική μαζί μας; Χρησιμοποιήστε το email όπου λαμβάνετε τις επιβεβαιώσεις κράτησης — το {{pass}} και τα VIBES σας θα εμφανιστούν αυτόματα.',
   ec_email_label:     'Email',
   ec_get_code:        'Λήψη κωδικού με email',
   ec_sent_to:         'Στείλαμε έναν 6ψήφιο κωδικό στο {email}',
@@ -2514,6 +2544,8 @@ Object.assign(SVS_TRANSLATIONS.el, {
   ec_spam:            'Δεν λάβατε email; Μπορεί να χρειαστεί ένα λεπτό — ελέγξτε και τον φάκελο ανεπιθύμητης αλληλογραφίας.',
   ec_profile_title:   'Καλώς ήρθατε στο Soul Vibe Space!',
   ec_profile_sub:     'Συνδέεστε για πρώτη φορά — συμπληρώστε το όνομα και το τηλέφωνό σας, ώστε το στούντιο να μπορεί να επικοινωνήσει μαζί σας.',
+  ec_profile_returning: 'Έχετε ήδη επισκεφτεί το στούντιο ή έχετε {{pass}}; Ίσως βάλατε διαφορετικό email.',
+  ec_profile_try_other: 'Δοκιμάστε άλλο email',
   ec_name:            'Ονοματεπώνυμο',
   ec_phone:           'Τηλέφωνο',
   ec_continue:        'Συνέχεια',
@@ -2532,6 +2564,13 @@ Object.assign(SVS_TRANSLATIONS.el, {
   ec_err_name:        'Συμπληρώστε το όνομά σας.',
   ec_err_phone:       'Συμπληρώστε τον αριθμό τηλεφώνου σας.',
   ec_err_generic:     'Κάτι πήγε στραβά. Δοκιμάστε ξανά.',
+  welcome_badge:      'Νέα ιστοσελίδα',
+  welcome_title:      'Καλώς ήρθατε στη νέα ιστοσελίδα του Soul Vibe Space',
+  welcome_lead:       'Το πρόγραμμα, οι κρατήσεις μαθημάτων και το υπόλοιπο VIBES σας βρίσκονται πλέον σε ένα μέρος.',
+  welcome_returning:  'Κάνετε ήδη πρακτική μαζί μας; Συνδεθείτε με κωδικό στο συνηθισμένο σας email — χωρίς κωδικό πρόσβασης. Το {{pass}} και τα VIBES σας θα εμφανιστούν αυτόματα.',
+  welcome_cta_account:'Σύνδεση στον λογαριασμό',
+  welcome_cta_explore:'Περιήγηση στον ιστότοπο',
+  welcome_close:      'Κλείσιμο',
 });
 
 // Extra translations registered by page-specific scripts loaded BEFORE i18n.js

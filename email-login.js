@@ -104,6 +104,7 @@
         + '<p class="svs-ec-hint">' + esc(t('ec_hint')) + '</p>'
         + '<div class="' + c.field + '"><label class="' + c.label + '" for="' + id + 'Email">' + esc(t('ec_email_label')) + '</label>'
         + '<input class="' + c.input + ' svs-ec-email" id="' + id + 'Email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required placeholder="your@email.com" value="' + esc(this.email) + '" /></div>'
+        + '<p class="svs-ec-note svs-ec-returning">' + esc(t('ec_returning_hint')) + '</p>'
         + '<div class="' + c.error + ' svs-ec-err" role="alert"></div>'
         + '<button type="submit" class="' + c.button + ' svs-ec-primary">' + esc(t('ec_get_code')) + '</button>'
         + '</form>';
@@ -124,6 +125,10 @@
       html = '<form class="svs-ec-form" novalidate data-ec="profile">'
         + '<p class="svs-ec-welcome">' + esc(t('ec_profile_title')) + '</p>'
         + '<p class="svs-ec-hint">' + esc(t('ec_profile_sub')) + '</p>'
+        + '<div class="svs-ec-switch">'
+        + '<span>' + esc(t('ec_profile_returning')) + '</span> '
+        + '<button type="button" class="svs-ec-link" data-ec-act="change">' + esc(t('ec_profile_try_other')) + '</button>'
+        + '</div>'
         + '<div class="' + c.field + '"><label class="' + c.label + '" for="' + id + 'Name">' + esc(t('ec_name')) + '</label>'
         + '<input class="' + c.input + '" id="' + id + 'Name" type="text" autocomplete="name" required maxlength="100" /></div>'
         + '<div class="' + c.field + '"><label class="' + c.label + '" for="' + id + 'Phone">' + esc(t('ec_phone')) + '</label>'
@@ -134,7 +139,6 @@
         + '</div>'
         + '<div class="' + c.error + ' svs-ec-err" role="alert"></div>'
         + '<button type="submit" class="' + c.button + ' svs-ec-primary">' + esc(t('ec_continue')) + '</button>'
-        + '<div class="svs-ec-row"><button type="button" class="svs-ec-link" data-ec-act="change">' + esc(t('ec_change_email')) + '</button></div>'
         + '</form>';
     } else {
       html = '<form class="svs-ec-form" novalidate data-ec="forgot">'

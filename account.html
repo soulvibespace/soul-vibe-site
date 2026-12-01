@@ -1067,8 +1067,11 @@
   }
   .bk-toast--error { background: #c0392b; }
   .bk-toast[hidden] { display: none; }
-      .vibes-card--none { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .vibes-card--none { display: flex; flex-direction: column; gap: 10px; }
+    .vibes-none-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .vibes-card--none .vibes-note { margin: 0; }
+    .vibes-none-help { margin: 0; padding-top: 10px; border-top: 1px solid var(--border); font-size: 0.84rem; line-height: 1.45; color: var(--text-muted); }
+    .vibes-none-wa { color: var(--color-primary, #6B4FA0); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
     .vibes-cta { color: var(--color-primary, #6B4FA0); font-weight: 600; font-size: 0.9rem; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
   </style>  <link rel="stylesheet" href="/compact.css" />
 </head>
