@@ -534,6 +534,8 @@ function svsRenderGsiButtons() {
   document.querySelectorAll('.g_id_signin').forEach(slot => {
     if (slot.dataset.svsRendered) return;
     try {
+      const avail = Math.floor(((slot.parentElement && slot.parentElement.clientWidth) || (window.innerWidth - 40)) - 8);
+      const btnWidth = Math.max(240, Math.min(360, avail > 0 ? avail : 316));
       gid.renderButton(slot, {
         type: 'standard',
         theme: 'outline',
@@ -541,7 +543,7 @@ function svsRenderGsiButtons() {
         text: 'continue_with',
         shape: 'rectangular',
         logo_alignment: 'left',
-        width: 360,
+        width: btnWidth,
         locale: document.documentElement.getAttribute('lang') || 'en'
       });
       slot.dataset.svsRendered = 'gsi';
