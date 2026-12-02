@@ -16,7 +16,7 @@
 [[headers]]
   for = "/images/*"
   [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
+    Cache-Control = "public, max-age=86400, must-revalidate"
 
 # Приложение (PWA, #104): service worker и офлайн-страница всегда свежие, иначе телефоны
 # неделями держат старую версию. Манифест — с правильным типом и коротким кэшем.

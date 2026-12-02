@@ -112,6 +112,11 @@
 
   function getHomeLang() { try { return localStorage.getItem('svs_lang') || 'en'; } catch(e) { return 'en'; } }
 
+  function fetchRetryHome(url, n) {
+    return fetch(url).then(function(r) { if (!r.ok) throw r.status; return r.json(); })
+      .catch(function(e) { return n > 0 ? new Promise(function(res) { setTimeout(function(){ res(fetchRetryHome(url, n-1)); }, 4000); }) : Promise.reject(e); });
+  }
+
   if (scheduleDaysWrap) {
     scheduleDaysWrap.innerHTML = '<style>@keyframes svspulse{0%,100%{opacity:1}50%{opacity:.45}}</style>'
       + [1,2,3,4,5].map(function() {
@@ -124,12 +129,7 @@
       var from = today.toISOString().slice(0,10);
       var to   = tomorrow.toISOString().slice(0,10);
 
-      function fetchRetry(url, n) {
-        return fetch(url).then(function(r) { if (!r.ok) throw r.status; return r.json(); })
-          .catch(function(e) { return n > 0 ? new Promise(function(res) { setTimeout(function(){ res(fetchRetry(url, n-1)); }, 7000); }) : Promise.reject(e); });
-      }
-
-      fetchRetry(API_BASE_HOME + '/api/schedule?from=' + from + '&to=' + to, 2)
+      fetchRetryHome(API_BASE_HOME + '/api/schedule?from=' + from + '&to=' + to, 2)
         .then(function(data) {
           var slots = Array.isArray(data) ? data : (data.schedule || data.slots || []);
           var now = new Date();
@@ -233,8 +233,7 @@
         events: { en:'Events', ru:'\u0421\u043e\u0431\u044b\u0442\u0438\u044f', el:'\u0395\u03ba\u03b4\u03b7\u03bb\u03ce\u03c3\u03b5\u03b9\u03c2' }
       };
 
-      fetch(API_BASE_HOME + '/api/booking/services')
-        .then(function(r) { if (!r.ok) throw r.status; return r.json(); })
+      fetchRetryHome(API_BASE_HOME + '/api/booking/services', 2)
         .then(async function(data) {
           var services = Array.isArray(data) ? data : (data.services || []);
           // Filter by Simplybook CRM visibility (eye toggle)
