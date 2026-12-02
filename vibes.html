@@ -235,31 +235,29 @@
     .vb-formula strong { font-family: var(--font-serif); font-weight: 400; font-size: 1.35rem; color: var(--accent); white-space: nowrap; }
     .vb-formula-eq { font-family: var(--font-serif); font-size: 1.3rem; color: var(--text-secondary); }
     .vb-hero--brand .vb-cta { margin-top: 22px; }
-    .vb-inf { padding: 22px; border-radius: 22px; background: linear-gradient(155deg, color-mix(in srgb, var(--accent) 6%, var(--surface)) 0%, var(--surface) 58%, color-mix(in srgb, #5f8a6a 7%, var(--surface)) 100%); border: 1px solid color-mix(in srgb, var(--accent) 20%, var(--border)); display: flex; flex-direction: column; gap: 16px; }
-    .vb-inf-hd { margin: 0; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
-    .vb-inf-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-    .vb-inf-kpi { padding: 14px 12px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 3px; }
-    .vb-inf-kpi--sage { border-color: color-mix(in srgb, #5f8a6a 32%, var(--border)); background: color-mix(in srgb, #5f8a6a 6%, var(--surface)); }
-    .vb-inf-val { font-family: var(--font-serif); font-size: 1.45rem; line-height: 1.1; color: var(--accent); white-space: nowrap; }
-    .vb-inf-kpi--sage .vb-inf-val { color: #3d6a4b; }
-    .vb-inf-lbl { font-size: .8rem; font-weight: 600; line-height: 1.25; color: var(--text-primary); margin-top: 2px; }
-    .vb-inf-sub { font-size: .72rem; line-height: 1.3; color: var(--text-secondary); }
-    .vb-inf-flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: 8px; padding-top: 12px; border-top: 1px solid var(--border); }
-    .vb-inf-step { display: flex; align-items: center; gap: 7px; font-size: .78rem; line-height: 1.25; color: var(--text-primary); }
-    .vb-inf-num { flex: 0 0 22px; width: 22px; height: 22px; border-radius: 999px; display: grid; place-items: center; font-size: .72rem; font-weight: 700; color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--surface)); }
-    .vb-inf-arr { color: var(--text-secondary); font-size: .85rem; opacity: .6; }
+    .vb-card-hero { padding: 26px 26px 22px; border-radius: 22px; background: linear-gradient(150deg, color-mix(in srgb, var(--accent) 7%, var(--surface)) 0%, var(--surface) 62%, color-mix(in srgb, #5f8a6a 7%, var(--surface)) 100%); border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--border)); box-shadow: 0 10px 30px color-mix(in srgb, var(--accent) 8%, transparent); display: flex; flex-direction: column; gap: 18px; }
+    .vb-ch-eyebrow { display: flex; align-items: center; gap: 7px; margin: 0; font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+    .vb-ch-eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 999px; background: currentColor; flex-shrink: 0; }
+    .vb-ch-compare { display: flex; flex-direction: column; gap: 10px; }
+    .vb-ch-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+    .vb-ch-row--muted { color: var(--text-secondary); font-size: .92rem; }
+    .vb-ch-row--muted strong { font-family: var(--font-serif); font-weight: 400; font-size: 1.25rem; text-decoration: line-through; opacity: .72; }
+    .vb-ch-row--main { align-items: center; padding: 14px 16px; border-radius: 14px; background: var(--surface); border: 1px solid color-mix(in srgb, #5f8a6a 26%, var(--border)); }
+    .vb-ch-main-l { display: flex; flex-direction: column; gap: 2px; }
+    .vb-ch-main-lbl { font-size: .84rem; font-weight: 600; color: var(--text-primary); }
+    .vb-ch-main-save { font-size: .75rem; font-weight: 600; color: #3d6a4b; }
+    .vb-ch-main-price { font-family: var(--font-serif); font-size: 1.75rem; line-height: 1; color: #3d6a4b; white-space: nowrap; }
+    .vb-ch-perks { list-style: none; margin: 0; padding: 14px 0 0; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 9px; }
+    .vb-ch-perks li { display: flex; align-items: center; gap: 10px; font-size: .88rem; line-height: 1.35; color: var(--text-primary); }
+    .vb-ch-dot { flex: 0 0 6px; width: 6px; height: 6px; border-radius: 999px; background: var(--accent); opacity: .75; }
     @media (max-width: 1000px) { .vb-hero--brand { grid-template-columns: minmax(0, 1fr); gap: 22px; } }
     @media (max-width: 720px) {
       .vb-hero--brand { padding: 4px 0 24px; gap: 16px; }
-      .vb-inf { padding: 16px 14px; border-radius: 18px; gap: 12px; }
-      .vb-inf-grid { gap: 8px; }
-      .vb-inf-kpi { padding: 10px 8px; border-radius: 12px; }
-      .vb-inf-val { font-size: 1.12rem; }
-      .vb-inf-lbl { font-size: .72rem; }
-      .vb-inf-sub { font-size: .66rem; }
-      .vb-inf-flow { grid-template-columns: 1fr; gap: 8px; padding-top: 10px; }
-      .vb-inf-arr { display: none; }
-      .vb-inf-step { font-size: .8rem; }
+      .vb-card-hero { padding: 18px 16px 16px; border-radius: 18px; gap: 14px; }
+      .vb-ch-row--main { padding: 12px 14px; }
+      .vb-ch-main-price { font-size: 1.5rem; }
+      .vb-ch-perks { padding-top: 12px; gap: 7px; }
+      .vb-ch-perks li { font-size: .84rem; }
       .vb-hero--brand .vb-title.vb-title--big { font-size: clamp(1.65rem, 7.2vw, 2.15rem); margin-bottom: 10px; }
       .vb-hero--brand .vb-lead { font-size: .92rem; margin-bottom: 14px; }
       .vb-wordmark { width: clamp(220px, 68vw, 300px); margin-bottom: 10px; }
@@ -281,7 +279,9 @@
     .vbp-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .vbp-card { min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: 18px; background: var(--surface); border: 1px solid var(--border); overflow: hidden; }
     .vbp-card--featured { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); background: color-mix(in srgb, var(--accent) 3%, var(--surface)); box-shadow: 0 6px 22px color-mix(in srgb, var(--accent) 9%, transparent); }
-    .vbp-ribbon { display: block; margin: -20px -20px 4px; padding: 6px 20px; background: color-mix(in srgb, var(--accent) 11%, var(--surface)); border-bottom: 1px solid color-mix(in srgb, var(--accent) 20%, var(--border)); font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+    .vbp-kicker { display: inline-flex; align-items: center; gap: 6px; margin-bottom: -2px; font-size: .68rem; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; color: var(--accent); }
+    .vbp-kicker::before { content: ''; width: 6px; height: 6px; border-radius: 999px; background: currentColor; }
+    .vbp-kicker--sage { color: #3d6a4b; }
     .vbp-head { display: flex; flex-direction: column; gap: 10px; width: 100%; margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: default; }
     .vbp-body { display: flex; flex-direction: column; gap: 10px; }
     .vbp-chev { display: none; }
@@ -327,7 +327,7 @@
       .vbp-grid--4 .vbp-body { display: contents; }
       .vbp-grid--4 .vbp-cmp { grid-column: 2 !important; grid-row: 1 / span 3; align-self: stretch; margin-top: 0; justify-content: center; }
       .vbp-grid--4 .vbp-card--featured .vbp-cmp { grid-row: 2 / span 3; }
-      .vbp-grid--4 .vbp-card > .vbp-ribbon, .vbp-grid--4 .vbp-card > .vp-buy, .vbp-grid--4 .vbp-card > .vp-buy-msg { grid-column: 1 / -1; }
+      .vbp-grid--4 .vbp-card > .vbp-kicker, .vbp-grid--4 .vbp-card > .vp-buy, .vbp-grid--4 .vbp-card > .vp-buy-msg { grid-column: 1 / -1; }
       .vbp-grid--4 .vbp-per { align-self: end; }
     }
     @media (min-width: 721px) and (max-width: 760px) { .vbp-grid--3 { grid-template-columns: minmax(0, 1fr); } }
@@ -336,7 +336,7 @@
     @media (max-width: 720px) {
       .vbp-grid--4, .vbp-grid--3 { grid-template-columns: minmax(0, 1fr); gap: 8px; }
       .vbp-card, #starter .vbp-card { padding: 12px 14px; gap: 10px; border-radius: 14px; }
-      .vbp-ribbon { margin: -12px -14px 2px; padding: 5px 14px; font-size: .65rem; }
+      .vbp-kicker { font-size: .64rem; margin-bottom: -4px; }
       .vbp-card--featured { box-shadow: 0 3px 12px color-mix(in srgb, var(--accent) 10%, transparent); }
       .vbp-head { display: grid; grid-template-columns: minmax(0, 1fr) auto 22px; grid-template-areas: "top top chev" "price gain chev"; align-items: center; gap: 4px 10px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
       .vbp-head:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 8px; }
@@ -554,39 +554,33 @@
         <svg class="vb-wave vb-wave--lav" viewBox="0 0 640 300" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><linearGradient id="vbWl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6b4fa0"/><stop offset=".5" stop-color="#a58fd0"/><stop offset="1" stop-color="#d9cdee"/></linearGradient><linearGradient id="vbWlf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6b4fa0" stop-opacity=".4"/><stop offset=".55" stop-color="#a58fd0" stop-opacity=".5"/><stop offset="1" stop-color="#d9cdee" stop-opacity=".38"/></linearGradient></defs><path d="M0 185 C 230 95, 420 288, 640 205 L 640 259 C 420 358, 230 157, 0 247 Z" fill="url(#vbWlf)"/><g fill="none" stroke="url(#vbWl)" stroke-width="1.1" stroke-linecap="round"><path d="M0 170 C 230 80, 420 250, 640 190" stroke-opacity="0.18"/><path d="M0 173 C 230 86, 420 252, 640 193" stroke-opacity="0.21"/><path d="M0 176 C 230 90, 420 256, 640 195" stroke-opacity="0.25"/><path d="M0 180 C 230 97, 420 256, 640 198" stroke-opacity="0.31"/><path d="M0 183 C 230 99, 420 261, 640 200" stroke-opacity="0.37"/><path d="M0 186 C 230 107, 420 261, 640 203" stroke-opacity="0.43"/><path d="M0 189 C 230 108, 420 268, 640 205" stroke-opacity="0.49"/><path d="M0 192 C 230 117, 420 267, 640 208" stroke-opacity="0.55"/><path d="M0 196 C 230 117, 420 275, 640 210" stroke-opacity="0.60"/><path d="M0 199 C 230 126, 420 273, 640 213" stroke-opacity="0.64"/><path d="M0 202 C 230 124, 420 282, 640 216" stroke-opacity="0.66"/><path d="M0 205 C 230 133, 420 281, 640 218" stroke-opacity="0.68"/><path d="M0 208 C 230 131, 420 291, 640 221" stroke-opacity="0.68"/><path d="M0 212 C 230 139, 420 291, 640 223" stroke-opacity="0.66"/><path d="M0 215 C 230 137, 420 301, 640 226" stroke-opacity="0.64"/><path d="M0 218 C 230 144, 420 301, 640 228" stroke-opacity="0.60"/><path d="M0 221 C 230 141, 420 311, 640 231" stroke-opacity="0.55"/><path d="M0 224 C 230 148, 420 313, 640 234" stroke-opacity="0.49"/><path d="M0 228 C 230 146, 420 323, 640 236" stroke-opacity="0.43"/><path d="M0 231 C 230 150, 420 326, 640 239" stroke-opacity="0.37"/><path d="M0 234 C 230 149, 420 335, 640 241" stroke-opacity="0.31"/><path d="M0 237 C 230 152, 420 339, 640 244" stroke-opacity="0.25"/><path d="M0 240 C 230 152, 420 347, 640 246" stroke-opacity="0.21"/><path d="M0 244 C 230 154, 420 353, 640 249" stroke-opacity="0.18"/></g></svg>
         <div class="vb-hero-main">
           <h1 class="vb-title vb-title--big" id="vbTitle"><img class="vb-wordmark" src="images/vibes-wordmark.svg" alt="VIBES" width="882" height="240" decoding="async" /><span class="vb-title-line" data-i18n="vb_h1">Your balance for every class.</span></h1>
-          <p class="vb-lead" data-i18n="vb_lead">VIBES are your studio balance for all classes at Soul Vibe Space. A Multi Pass covers 4, 8, 12 or 20 classes at a better rate. You also earn gift VIBES for regular practice.</p>
+          <p class="vb-lead" data-i18n="vb_lead">One balance for all classes at Soul Vibe Space — yoga, pilates, sound healing and more. Top up with a Multi Pass to pay less per class, and get gift VIBES for regular practice.</p>
           <p class="vb-formula"><span class="lt lt--2" aria-hidden="true"></span><strong>%%class%% VIBES</strong><span class="vb-formula-eq" aria-hidden="true">=</span><span data-i18n="vb_formula">1 class</span></p>
           <div class="vb-cta">
             <a href="#passes" class="btn btn-primary" data-i18n="vb_cta_pass">Choose a Class Pass</a>
             <a href="/account" class="btn btn-outline" data-i18n="vb_cta_mybal">My balance</a>
           </div>
         </div>
-        <aside class="vb-inf" aria-label="VIBES overview">
-          <p class="vb-inf-hd" data-i18n="vb_inf_title">How your balance works</p>
-          <div class="vb-inf-grid">
-            <div class="vb-inf-kpi vb-inf-kpi--sage">
-              <span class="vb-inf-val" data-i18n="vb_inf_save_val">up to %%MP20.save%%</span>
-              <span class="vb-inf-lbl" data-i18n="vb_inf_save_lbl">saved with Multi Pass</span>
-              <span class="vb-inf-sub" data-i18n="vb_inf_save_sub">from %%MP20.per%% vs %%dropin%%</span>
+        <aside class="vb-card-hero" aria-label="VIBES overview">
+          <p class="vb-ch-eyebrow" data-i18n="vb_ch_eyebrow">Soul Vibe Space · Studio balance</p>
+          <div class="vb-ch-compare">
+            <div class="vb-ch-row vb-ch-row--muted">
+              <span data-i18n="vb_ch_dropin">Drop-in class</span>
+              <strong>%%dropin%%</strong>
             </div>
-            <div class="vb-inf-kpi">
-              <span class="vb-inf-val">%%class%% VIBES</span>
-              <span class="vb-inf-lbl" data-i18n="vb_inf_cls_lbl">per class</span>
-              <span class="vb-inf-sub" data-i18n="vb_inf_cls_sub">taken only on arrival</span>
-            </div>
-            <div class="vb-inf-kpi">
-              <span class="vb-inf-val">+20</span>
-              <span class="vb-inf-lbl" data-i18n="vb_inf_gift_lbl">gift VIBES monthly</span>
-              <span class="vb-inf-sub" data-i18n="vb_inf_gift_sub">practice, friend &amp; birthday</span>
+            <div class="vb-ch-row vb-ch-row--main">
+              <div class="vb-ch-main-l">
+                <span class="vb-ch-main-lbl" data-i18n="vb_ch_pass">With a Multi Pass</span>
+                <span class="vb-ch-main-save" data-i18n="vb_ch_save">Save up to %%MP20.save%% per class</span>
+              </div>
+              <span class="vb-ch-main-price" data-i18n="vb_ch_from">from %%MP20.per%%</span>
             </div>
           </div>
-          <div class="vb-inf-flow">
-            <div class="vb-inf-step"><span class="vb-inf-num">1</span><span data-i18n="vb_inf_s1">Top up or Multi Pass</span></div>
-            <span class="vb-inf-arr" aria-hidden="true">→</span>
-            <div class="vb-inf-step"><span class="vb-inf-num">2</span><span data-i18n="vb_inf_s2">Book any class</span></div>
-            <span class="vb-inf-arr" aria-hidden="true">→</span>
-            <div class="vb-inf-step"><span class="vb-inf-num">3</span><span data-i18n="vb_inf_s3">Attend — spend VIBES</span></div>
-          </div>
+          <ul class="vb-ch-perks">
+            <li><span class="vb-ch-dot" aria-hidden="true"></span><span data-i18n="vb_ch_p1">Starts on your first visit, not the day you buy</span></li>
+            <li><span class="vb-ch-dot" aria-hidden="true"></span><span data-i18n="vb_ch_p2">Free freeze up to %%freeze%% days in your account</span></li>
+            <li><span class="vb-ch-dot" aria-hidden="true"></span><span data-i18n="vb_ch_p3">Up to +20 gift VIBES every month for regular practice</span></li>
+          </ul>
         </aside>
       </section>
 
@@ -614,7 +608,7 @@
             </div>
           </article>
           <article class="vbp-card vp-card vbp-card--featured" data-open>
-            <span class="vbp-ribbon" data-i18n="pv_badge_popular">Popular</span>
+            <span class="vbp-kicker" data-i18n="pv_badge_popular">Most popular</span>
             <button type="button" class="vbp-head" aria-expanded="true" aria-controls="vbp-mp8">
               <span class="vbp-top"><span class="vp-code" data-code="MP8">Multi Pass 8</span><span class="vbp-cls" data-i18n="vb_cls_8">· 8 classes</span></span>
               <span class="vbp-price"><span data-price="MP8.price">%%MP8.price%%</span></span>
@@ -651,7 +645,7 @@
             </div>
           </article>
           <article class="vbp-card vp-card vbp-card--featured">
-            <span class="vbp-ribbon" data-i18n="vb_badge_best">Best value</span>
+            <span class="vbp-kicker vbp-kicker--sage" data-i18n="vb_badge_best">Best value</span>
             <button type="button" class="vbp-head" aria-expanded="true" aria-controls="vbp-mp20">
               <span class="vbp-top"><span class="vp-code" data-code="MP20">Multi Pass 20</span><span class="vbp-cls" data-i18n="vb_cls_20">· 20 classes</span></span>
               <span class="vbp-price"><span data-price="MP20.price">%%MP20.price%%</span></span>
