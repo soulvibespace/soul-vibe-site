@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title data-i18n-title="vb_page_title">VIBES. Make more room for practice | Soul Vibe Space Limassol</title>
+  <title data-i18n-title="vb_page_title">VIBES — Your Studio Balance | Soul Vibe Space Limassol</title>
   <meta name="description" content="VIBES at Soul Vibe Space, Limassol: every guest has a balance for classes. A Class Pass tops it up at a better rate than a standard top-up, and regular practice earns gift VIBES." />
   <!-- meta:start -->
   <!-- Генерируется tools/meta.py из <title> и meta description. Не правьте вручную. -->
@@ -219,44 +219,132 @@
       .vb-final .vb-cta { width: 100%; }
       .vb-hide-xs { display: none; }
     }
-    .vb-hero--paths { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-    .vb-hero--paths > * { min-width: 0; }
-    .vb-title { overflow-wrap: break-word; hyphens: auto; }
-    .vb-hero--paths .vb-lead { max-width: 720px; }
-    .vb-paths { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .vb-path { display: flex; flex-direction: column; gap: 10px; padding: 22px 24px; border-radius: 18px; border: 1px solid var(--border); background: var(--bg, var(--color-bg)); }
-    .vb-path--new { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 7%, var(--surface)); }
-    .vb-path-tag { font-size: .74rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
-    .vb-path-num { font-family: var(--font-serif); font-size: clamp(2.2rem, 4vw, 2.8rem); line-height: 1; color: var(--text-primary); }
-    .vb-path-num small { font-family: var(--font-sans); font-size: .95rem; color: var(--text-secondary); margin-left: 4px; }
-    .vb-path-desc { font-size: .95rem; color: var(--text-secondary); line-height: 1.5; flex: 1; }
-    .vb-path { min-width: 0; }
-    /* Пример «абонемент vs обычное пополнение»: одна цифра, общая для всех гостей */
-    .vb-ex { padding: 20px 24px; border-radius: 18px; border: 1px solid var(--accent); background: color-mix(in srgb, var(--accent) 7%, var(--surface)); }
-    .vb-ex-num { font-family: var(--font-serif); font-size: clamp(1.5rem, 3.2vw, 2rem); line-height: 1.2; color: var(--text-primary); margin-bottom: 8px; }
-    .vb-ex-text { font-size: .98rem; color: var(--text-secondary); line-height: 1.55; margin: 0; }
-    .vb-path-tag { text-transform: none; letter-spacing: 0; font-size: 1.02rem; color: var(--text-primary); }
-    .vb-path-desc { flex: 0 1 auto; margin: 0; }
-    /* Главный заголовок: слоган читается первым */
-    .vb-hero--paths .vb-title--big { hyphens: manual; margin-bottom: 18px; line-height: 1.02; font-size: clamp(2.3rem, 5.6vw, 4.2rem); max-width: 15ch; }
+    /* Hero: фирменный блок — крем, шёлковые волны (шалфей сверху справа, лаванда снизу слева) */
+    .vb-hero--brand { position: relative; overflow: hidden; isolation: isolate; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center;
+      background: linear-gradient(160deg, #fbf7ef 0%, #f6efe3 55%, #f3ecf6 100%); border-color: color-mix(in srgb, #c9b89a 35%, var(--border)); }
+    .vb-hero--brand > * { min-width: 0; position: relative; z-index: 1; }
+    .vb-wave { position: absolute !important; z-index: 0 !important; pointer-events: none; }
+    .vb-wave--sage { top: 0; right: 0; width: min(64%, 700px); height: 58%;
+      -webkit-mask-image: radial-gradient(120% 110% at 100% 0%, #000 45%, transparent 78%); mask-image: radial-gradient(120% 110% at 100% 0%, #000 45%, transparent 78%); }
+    .vb-wave--lav { bottom: 0; left: 0; width: min(70%, 720px); height: 52%;
+      -webkit-mask-image: radial-gradient(120% 110% at 0% 100%, #000 45%, transparent 78%); mask-image: radial-gradient(120% 110% at 0% 100%, #000 45%, transparent 78%); }
+    .vb-title { overflow-wrap: break-word; }
+    .vb-hero--brand .vb-title--big { hyphens: manual; margin-bottom: 18px; line-height: 1.02; font-size: clamp(2.3rem, 5.2vw, 3.9rem); max-width: 14ch; }
     .vb-title-brand { display: block; font-size: 1.45em; color: var(--accent); letter-spacing: -.01em; line-height: .95; margin-bottom: .08em; }
     .vb-title-line { display: block; }
-    .vb-hero--paths .vb-lead { font-size: 1.12rem; max-width: 640px; }
-    @media (max-width: 720px) { .vb-hero--paths .vb-title.vb-title--big { font-size: clamp(2rem, 9.4vw, 2.6rem); } .vb-hero--paths .vb-lead { font-size: 1.02rem; } }
-    /* Инфографика «лотосы»: один лотос = одно обычное занятие */
+    .vb-formula { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin: 0; padding: 10px 18px 10px 14px; border-radius: 999px;
+      background: rgba(255, 255, 255, .78); border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border));
+      box-shadow: 0 6px 20px color-mix(in srgb, var(--accent) 12%, transparent); font-size: 1rem; color: var(--text-primary); }
+    .vb-formula .lt { --lt-2: var(--accent); width: 26px; flex: 0 0 26px; }
+    .vb-formula strong { font-family: var(--font-serif); font-weight: 400; font-size: 1.35rem; color: var(--accent); white-space: nowrap; }
+    .vb-formula-eq { font-family: var(--font-serif); font-size: 1.3rem; color: var(--text-secondary); }
+    .vb-hero--brand .vb-cta { margin-top: 22px; }
+    .vb-pts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+    .vb-pt { display: flex; align-items: center; gap: 12px; padding: 12px 16px 12px 12px; border-radius: 16px; font-size: .98rem; line-height: 1.35; color: var(--text-primary);
+      background: rgba(255, 255, 255, .66); border: 1px solid rgba(255, 255, 255, .9); box-shadow: 0 4px 18px rgba(80, 60, 120, .08);
+      -webkit-backdrop-filter: blur(10px) saturate(1.2); backdrop-filter: blur(10px) saturate(1.2); }
+    .vb-pt-ic { flex: 0 0 38px; width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 12%, #fff); }
+    @media (max-width: 1000px) { .vb-hero--brand { grid-template-columns: minmax(0, 1fr); gap: 22px; } }
+    @media (max-width: 720px) {
+      .vb-hero--brand { padding: 22px 18px 20px; gap: 16px; }
+      .vb-hero--brand .vb-title.vb-title--big { font-size: clamp(2rem, 9vw, 2.5rem); margin-bottom: 14px; }
+      .vb-wave--sage { width: 78%; height: 150px; opacity: .8; }
+      .vb-wave--lav { width: 100%; height: 150px; opacity: .7; }
+      .vb-formula { gap: 4px 8px; padding: 8px 14px 8px 10px; font-size: .92rem; }
+      .vb-formula strong { font-size: 1.15rem; } .vb-formula-eq { font-size: 1.1rem; } .vb-formula .lt { width: 22px; flex-basis: 22px; }
+      .vb-hero--brand .vb-cta { margin-top: 16px; gap: 8px; flex-wrap: nowrap; }
+      .vb-hero--brand .vb-cta .btn { flex: 1 1 auto; min-width: 0; padding: 12px 10px; font-size: .74rem; letter-spacing: .03em; justify-content: center; white-space: normal; text-align: center; line-height: 1.2; }
+      .vb-hero--brand .vb-cta .btn-primary { flex-grow: 1.4; }
+      .vb-pts { gap: 8px; order: 2; }
+      .vb-pt { padding: 8px 12px 8px 8px; font-size: .9rem; border-radius: 13px; gap: 10px; }
+      .vb-pt-ic { flex-basis: 32px; width: 32px; height: 32px; border-radius: 9px; }
+      .vb-pt-ic svg { width: 18px; height: 18px; }
+    }
+
+    /* Карточки абонементов и Стартер пака (крем + лаванда + шалфей) */
+    .vibes-page { --sage: #5f8a6a; --sage-ink: #3d6a4b; --sage-bg: color-mix(in srgb, #5f8a6a 14%, var(--surface)); --cream: color-mix(in srgb, #e9dcc4 30%, var(--surface)); }
+    .vbp-grid { display: grid; gap: 16px; align-items: stretch; }
+    .vbp-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .vbp-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .vbp-card { min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: 18px; background: var(--surface); border: 1px solid var(--border); }
+    .vbp-card--featured { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); background: color-mix(in srgb, var(--accent) 5%, var(--surface)); box-shadow: 0 6px 22px color-mix(in srgb, var(--accent) 10%, transparent); }
+    .vbp-head { display: flex; flex-direction: column; gap: 10px; width: 100%; margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: default; }
+    .vbp-body { display: flex; flex-direction: column; gap: 10px; }
+    .vbp-chev { display: none; }
+    .vbp-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; min-height: 26px; }
+    .vbp-top .vp-code { font-size: .78rem; font-weight: 700; letter-spacing: .1em; color: var(--accent); }
+    .vbp-badge { font-size: .72rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--accent); color: #fff; white-space: nowrap; }
+    .vbp-price { display: block; font-family: var(--font-serif); font-size: 2.2rem; line-height: 1; color: var(--text-primary); margin: 2px 0 0; }
+    .vbp-days, .vbp-once { font-size: .86rem; color: var(--text-secondary); line-height: 1.4; margin: 0; }
+    .vbp-once { margin-top: -6px; }
+    .vbp-cmp { display: flex; flex-direction: column; gap: 5px; padding: 12px 14px; border-radius: 12px; background: var(--cream); margin-top: 4px; }
+    .vbp-cmp .vb-bar-label { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; margin: 0; font-size: .78rem; color: var(--text-secondary); line-height: 1.3; }
+    .vbp-cmp .vb-bar-label strong { margin-left: auto; font-size: .84rem; font-weight: 600; color: var(--text-primary); white-space: nowrap; }
+    .vbp-cmp .vb-bar-label--on { margin-top: 8px; color: var(--text-primary); font-weight: 500; }
+    .vbp-cmp .vb-bar-label--on strong { color: var(--accent); font-weight: 700; }
+    .vbp-cmp .vb-lotus { margin-top: 4px; }
+    .vbp-cmp, .vb-bar-note, .vb-formula { --lt-0: color-mix(in srgb, var(--text-secondary) 22%, var(--surface)); --lt-1: color-mix(in srgb, var(--accent) 45%, var(--surface)); --lt-2: var(--accent); }
+    .vb-lotus { display: grid; grid-template-columns: repeat(10, minmax(0, 26px)); gap: 4px 3px; }
+    .vb-lotus .lt { max-width: 26px; }
+    .vb-bar-note .lt { width: 20px; flex: 0 0 20px; }
+    .vb-bar-note { display: flex; align-items: center; gap: 8px; font-size: .85rem; color: var(--text-secondary); margin: 14px 0 0; }
+    .vbp-gain { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .vbp-extra { font-weight: 700; font-size: 1rem; color: #fff; background: var(--sage); padding: 5px 12px; border-radius: 999px; white-space: nowrap; }
+    .vbp-save { font-weight: 600; font-size: .85rem; color: var(--sage-ink); background: var(--sage-bg); padding: 5px 10px; border-radius: 999px; white-space: nowrap; }
+    .vbp-save-w::after { content: ' '; }
+    .vbp-save-m { display: none; }
+    .vbp-per { font-size: .88rem; color: var(--text-secondary); line-height: 1.4; margin: 0 0 4px; }
+    .vbp-per strong { font-family: var(--font-serif); font-weight: 400; font-size: 1.15rem; color: var(--text-primary); }
+    .vbp-per s { color: var(--text-secondary); }
+    .vbp-card .vp-buy { width: 100%; justify-content: center; margin-top: auto; }
+    .vbp-card .vp-buy-msg { font-size: .82rem; line-height: 1.45; color: var(--text-secondary); margin: 0; }
+    .vbp-card .vp-buy-msg a { color: var(--accent); text-decoration: underline; }
+    .vb-cta .btn-outline { padding: var(--space-3) var(--space-8); border-radius: var(--radius-full); border-width: 2px; font-family: var(--font-body); font-size: var(--text-sm); letter-spacing: .05em; text-transform: uppercase; background: var(--surface); }
+    .vb-h3 { font-family: var(--font-serif); font-size: clamp(1.35rem, 2.6vw, 1.7rem); font-weight: 400; color: var(--text-primary); margin-bottom: 8px; }
+    #starter { margin-top: 36px; padding: clamp(18px, 3vw, 28px); border-radius: 20px; background: var(--sage-bg); }
+    #starter .vbp-card { padding: 16px 18px; }
+    #starter .vbp-price { font-size: 1.8rem; }
+    #starter .vb-sub { margin-bottom: 16px; }
+    /* Широкие карточки: слева цена и выгода, справа лотосы */
+    @media (min-width: 960px) {
+      .vbp-grid--4 .vbp-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); column-gap: 22px; row-gap: 10px; align-content: start; }
+      .vbp-grid--4 .vbp-card > *, .vbp-grid--4 .vbp-body > * { grid-column: 1; }
+      .vbp-grid--4 .vbp-body { display: contents; }
+      .vbp-grid--4 .vbp-cmp { grid-column: 2 !important; grid-row: 1 / span 3; align-self: stretch; margin-top: 0; justify-content: center; }
+      .vbp-grid--4 .vbp-card > .vp-buy, .vbp-grid--4 .vbp-card > .vp-buy-msg { grid-column: 1 / -1; }
+      .vbp-grid--4 .vbp-per { align-self: end; }
+    }
+    @media (min-width: 721px) and (max-width: 760px) { .vbp-grid--3 { grid-template-columns: minmax(0, 1fr); } }
+
+    /* Телефон: аккордеон. Шапка (код, цена, выгода) видна всегда, тело раскрывается. */
+    @media (max-width: 720px) {
+      .vbp-grid--4, .vbp-grid--3 { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+      .vbp-card, #starter .vbp-card { padding: 12px 14px; gap: 10px; border-radius: 14px; }
+      .vbp-card--featured { box-shadow: 0 3px 12px color-mix(in srgb, var(--accent) 10%, transparent); }
+      .vbp-head { display: grid; grid-template-columns: minmax(0, 1fr) auto 22px; grid-template-areas: "top top chev" "price gain chev"; align-items: center; gap: 4px 10px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+      .vbp-head:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 8px; }
+      .vbp-top { grid-area: top; justify-content: flex-start; min-height: 0; }
+      .vbp-price, #starter .vbp-price { grid-area: price; font-size: 1.6rem; margin: 0; }
+      .vbp-gain { grid-area: gain; justify-content: flex-end; gap: 6px; flex-wrap: nowrap; }
+      .vbp-extra { font-size: .86rem; padding: 4px 10px; }
+      .vbp-save { font-size: .8rem; padding: 4px 8px; }
+      .vbp-save-w { display: none; }
+      .vbp-save-m { display: inline; }
+      .vbp-chev { grid-area: chev; display: block; justify-self: end; width: 10px; height: 10px; border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: translateY(-3px) rotate(45deg); transition: transform .2s; }
+      .vbp-card.is-open .vbp-chev { transform: translateY(2px) rotate(-135deg); }
+      .vbp-card:not(.is-open) .vbp-body, .vbp-card:not(.is-open) .vp-buy, .vbp-card:not(.is-open) .vp-buy-msg { display: none; }
+      .vbp-card.is-open .vbp-body { padding-top: 10px; border-top: 1px solid var(--border); gap: 8px; }
+      .vbp-cmp { margin-top: 0; padding: 10px 12px; }
+      .vbp-per { margin: 0; }
+      .vb-lotus .lt { max-width: 24px; }
+    }
+
+    /* Инфографика «лотосы» в блоке регулярности */
     .lt { display: block; aspect-ratio: 1; width: 100%; max-width: 30px;
       -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3.5c-2 2.2-3 4.6-3 7.1 0 2.3 1 4.3 3 5.9 2-1.6 3-3.6 3-5.9 0-2.5-1-4.9-3-7.1zM2.5 8.8c.2 4.3 3.4 7.6 8 8.2-1.9-2-2.9-4.3-3-6.8-1.6-1-3.3-1.4-5-1.4zM21.5 8.8c-.2 4.3-3.4 7.6-8 8.2 1.9-2 2.9-4.3 3-6.8 1.6-1 3.3-1.4 5-1.4zM5 19.2h14v1.6H5z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3.5c-2 2.2-3 4.6-3 7.1 0 2.3 1 4.3 3 5.9 2-1.6 3-3.6 3-5.9 0-2.5-1-4.9-3-7.1zM2.5 8.8c.2 4.3 3.4 7.6 8 8.2-1.9-2-2.9-4.3-3-6.8-1.6-1-3.3-1.4-5-1.4zM21.5 8.8c-.2 4.3-3.4 7.6-8 8.2 1.9-2 2.9-4.3 3-6.8 1.6-1 3.3-1.4 5-1.4zM5 19.2h14v1.6H5z'/%3E%3C/svg%3E") center / contain no-repeat;
       background: linear-gradient(90deg, var(--lt-1) 0 var(--a, 0%), var(--lt-2) var(--a, 0%) var(--b, 0%), var(--lt-0) var(--b, 0%)); }
-    .vb-ex, .vb-scale { --lt-0: color-mix(in srgb, var(--text-secondary) 22%, var(--surface)); --lt-1: color-mix(in srgb, var(--accent) 45%, var(--surface)); --lt-2: var(--accent); }
-    .vb-cmps { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
-    .vb-cmp { min-width: 0; padding: 16px 18px; border-radius: 14px; background: var(--surface); border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--border)); display: flex; flex-direction: column; gap: 12px; }
-    .vb-cmp-title { font-family: var(--font-serif); font-size: 1.15rem; color: var(--text-primary); margin: 0; }
-    .vb-bar-label { display: flex; justify-content: space-between; align-items: center; gap: 8px 12px; flex-wrap: wrap; font-size: .88rem; color: var(--text-secondary); margin: 0 0 6px; }
-    .vb-bar-label strong { color: var(--text-primary); font-weight: 600; }
-    .vb-bar-vals { display: inline-flex; align-items: center; gap: 8px; }
-    .vb-bar-chip { font-style: normal; font-weight: 700; font-size: .74rem; color: #fff; background: var(--accent); padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
-    .vb-lotus { display: grid; grid-template-columns: repeat(10, minmax(0, 30px)); gap: 4px 3px; }
-    .vb-bar-note { font-size: .82rem; color: var(--text-secondary); margin: 10px 0 0; }
+    .vb-scale { --lt-0: color-mix(in srgb, var(--text-secondary) 22%, var(--surface)); --lt-1: color-mix(in srgb, var(--accent) 45%, var(--surface)); --lt-2: var(--accent); }
     .vb-scale { margin: 18px 0 6px; max-width: 520px; }
     .vb-scale-title { font-size: .82rem; font-weight: 600; letter-spacing: .04em; color: var(--text-secondary); margin: 0 0 6px; }
     .vb-scale-grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; align-items: end; }
@@ -266,11 +354,6 @@
     .vb-scale-mark--1 { grid-column: 4 / span 4; grid-row: 1; }
     .vb-scale-mark--2 { grid-column: 8 / span 3; grid-row: 1; justify-self: end; border-left: 0; border-right: 2px solid var(--accent); padding: 0 6px 0 0; color: var(--accent); font-weight: 600; }
     .vb-scale-n { margin: 2px 0 0; grid-row: 3; text-align: center; font-size: .78rem; font-weight: 700; color: var(--text-secondary); }
-    @media (max-width: 720px) { .vb-cmps { grid-template-columns: 1fr; } .vb-cmp { padding: 14px; } }
-    .vb-path .btn { align-self: flex-start; margin-top: 4px; white-space: normal; max-width: 100%; }
-    .vb-all { font-size: .9rem; color: var(--text-secondary); line-height: 1.5; }
-    .vb-all strong { color: var(--text-primary); }
-    @media (max-width: 720px) { .vb-hero--paths .vb-title { font-size: clamp(1.7rem, 7.4vw, 2rem); } .vb-paths { grid-template-columns: 1fr; } .vb-path { padding: 18px 20px; } .vb-path .btn { align-self: stretch; justify-content: center; text-align: center; } }
   </style>
   <!-- FAQ для поисковиков: тексты = видимые вопросы «Ещё о VIBES» (EN, без правил) на странице. Цифры — токены %%…%% (tools/prices.py). -->
   <script type="application/ld+json">
@@ -401,59 +484,225 @@
   <main class="vibes-page">
     <div class="container">
 
-      <!-- ── HERO: у каждого гостя есть баланс; абонемент — выгодное пополнение ── -->
-      <section class="vb-hero vb-hero--paths" aria-labelledby="vbTitle">
-        <div class="vb-hero-text">
-          <h1 class="vb-title vb-title--big" id="vbTitle"><span class="vb-title-brand">VIBES.</span> <span class="vb-title-line" data-i18n="vb_h1">Make more room for practice.</span></h1>
-          <p class="vb-lead" data-i18n="vb_lead">When practice becomes part of your week, VIBES make it better value. Buy a Class Pass and VIBES are added to your balance automatically. Use them for any class or practice at the studio. Regular visits and taking part in studio life earn you extra gift VIBES too.</p>
+      <!-- ── HERO: фирменный блок VIBES — шёлковые волны, тезисы, формула, две кнопки ── -->
+      <section class="vb-hero vb-hero--brand" aria-labelledby="vbTitle">
+        <svg class="vb-wave vb-wave--sage" viewBox="0 0 640 300" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><linearGradient id="vbWs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c4d6c7"/><stop offset=".5" stop-color="#8fb096"/><stop offset="1" stop-color="#5f8a6a"/></linearGradient><linearGradient id="vbWsf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c4d6c7" stop-opacity=".4"/><stop offset=".55" stop-color="#8fb096" stop-opacity=".5"/><stop offset="1" stop-color="#5f8a6a" stop-opacity=".38"/></linearGradient></defs><path d="M0 55 C 200 5, 380 188, 640 35 L 640 89 C 380 258, 200 67, 0 117 Z" fill="url(#vbWsf)"/><g fill="none" stroke="url(#vbWs)" stroke-width="1.1" stroke-linecap="round"><path d="M0 40 C 200 -10, 380 150, 640 20" stroke-opacity="0.18"/><path d="M0 43 C 200 -4, 380 152, 640 23" stroke-opacity="0.21"/><path d="M0 46 C 200 -0, 380 156, 640 25" stroke-opacity="0.25"/><path d="M0 50 C 200 7, 380 156, 640 28" stroke-opacity="0.31"/><path d="M0 53 C 200 9, 380 161, 640 30" stroke-opacity="0.37"/><path d="M0 56 C 200 17, 380 161, 640 33" stroke-opacity="0.43"/><path d="M0 59 C 200 18, 380 168, 640 35" stroke-opacity="0.49"/><path d="M0 62 C 200 27, 380 167, 640 38" stroke-opacity="0.55"/><path d="M0 66 C 200 27, 380 175, 640 40" stroke-opacity="0.60"/><path d="M0 69 C 200 36, 380 173, 640 43" stroke-opacity="0.64"/><path d="M0 72 C 200 34, 380 182, 640 46" stroke-opacity="0.66"/><path d="M0 75 C 200 43, 380 181, 640 48" stroke-opacity="0.68"/><path d="M0 78 C 200 41, 380 191, 640 51" stroke-opacity="0.68"/><path d="M0 82 C 200 49, 380 191, 640 53" stroke-opacity="0.66"/><path d="M0 85 C 200 47, 380 201, 640 56" stroke-opacity="0.64"/><path d="M0 88 C 200 54, 380 201, 640 58" stroke-opacity="0.60"/><path d="M0 91 C 200 51, 380 211, 640 61" stroke-opacity="0.55"/><path d="M0 94 C 200 58, 380 213, 640 64" stroke-opacity="0.49"/><path d="M0 98 C 200 56, 380 223, 640 66" stroke-opacity="0.43"/><path d="M0 101 C 200 60, 380 226, 640 69" stroke-opacity="0.37"/><path d="M0 104 C 200 59, 380 235, 640 71" stroke-opacity="0.31"/><path d="M0 107 C 200 62, 380 239, 640 74" stroke-opacity="0.25"/><path d="M0 110 C 200 62, 380 247, 640 76" stroke-opacity="0.21"/><path d="M0 114 C 200 64, 380 253, 640 79" stroke-opacity="0.18"/></g></svg>
+        <svg class="vb-wave vb-wave--lav" viewBox="0 0 640 300" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><linearGradient id="vbWl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6b4fa0"/><stop offset=".5" stop-color="#a58fd0"/><stop offset="1" stop-color="#d9cdee"/></linearGradient><linearGradient id="vbWlf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6b4fa0" stop-opacity=".4"/><stop offset=".55" stop-color="#a58fd0" stop-opacity=".5"/><stop offset="1" stop-color="#d9cdee" stop-opacity=".38"/></linearGradient></defs><path d="M0 185 C 230 95, 420 288, 640 205 L 640 259 C 420 358, 230 157, 0 247 Z" fill="url(#vbWlf)"/><g fill="none" stroke="url(#vbWl)" stroke-width="1.1" stroke-linecap="round"><path d="M0 170 C 230 80, 420 250, 640 190" stroke-opacity="0.18"/><path d="M0 173 C 230 86, 420 252, 640 193" stroke-opacity="0.21"/><path d="M0 176 C 230 90, 420 256, 640 195" stroke-opacity="0.25"/><path d="M0 180 C 230 97, 420 256, 640 198" stroke-opacity="0.31"/><path d="M0 183 C 230 99, 420 261, 640 200" stroke-opacity="0.37"/><path d="M0 186 C 230 107, 420 261, 640 203" stroke-opacity="0.43"/><path d="M0 189 C 230 108, 420 268, 640 205" stroke-opacity="0.49"/><path d="M0 192 C 230 117, 420 267, 640 208" stroke-opacity="0.55"/><path d="M0 196 C 230 117, 420 275, 640 210" stroke-opacity="0.60"/><path d="M0 199 C 230 126, 420 273, 640 213" stroke-opacity="0.64"/><path d="M0 202 C 230 124, 420 282, 640 216" stroke-opacity="0.66"/><path d="M0 205 C 230 133, 420 281, 640 218" stroke-opacity="0.68"/><path d="M0 208 C 230 131, 420 291, 640 221" stroke-opacity="0.68"/><path d="M0 212 C 230 139, 420 291, 640 223" stroke-opacity="0.66"/><path d="M0 215 C 230 137, 420 301, 640 226" stroke-opacity="0.64"/><path d="M0 218 C 230 144, 420 301, 640 228" stroke-opacity="0.60"/><path d="M0 221 C 230 141, 420 311, 640 231" stroke-opacity="0.55"/><path d="M0 224 C 230 148, 420 313, 640 234" stroke-opacity="0.49"/><path d="M0 228 C 230 146, 420 323, 640 236" stroke-opacity="0.43"/><path d="M0 231 C 230 150, 420 326, 640 239" stroke-opacity="0.37"/><path d="M0 234 C 230 149, 420 335, 640 241" stroke-opacity="0.31"/><path d="M0 237 C 230 152, 420 339, 640 244" stroke-opacity="0.25"/><path d="M0 240 C 230 152, 420 347, 640 246" stroke-opacity="0.21"/><path d="M0 244 C 230 154, 420 353, 640 249" stroke-opacity="0.18"/></g></svg>
+        <div class="vb-hero-main">
+          <h1 class="vb-title vb-title--big" id="vbTitle"><span class="vb-title-brand">VIBES.</span> <span class="vb-title-line" data-i18n="vb_h1">Your balance for every class.</span></h1>
+          <p class="vb-formula"><span class="lt lt--2" aria-hidden="true"></span><strong>%%class%% VIBES</strong><span class="vb-formula-eq" aria-hidden="true">=</span><span data-i18n="vb_formula">1 regular class</span></p>
+          <div class="vb-cta">
+            <a href="#passes" class="btn btn-primary" data-i18n="vb_cta_pass">Choose a Class Pass</a>
+            <a href="/account" class="btn btn-outline" data-i18n="vb_cta_mybal">My balance</a>
+          </div>
         </div>
-        <div class="vb-ex">
-          <p class="vb-ex-num" data-i18n="vb_ex_title">More VIBES for the same amount</p>
-          <!-- Инфографика: одна и та же сумма; лотос = обычное занятие. Цифры — токены цен, лотосы рисует скрипт ниже. -->
-          <div class="vb-cmps">
-            <div class="vb-cmp">
-              <p class="vb-cmp-title" data-i18n="vb_cmp8_title">Class Pass for %%MP8.classes%% classes</p>
-              <div class="vb-cmp-row">
+        <ul class="vb-pts">
+            <li class="vb-pt"><span class="vb-pt-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5a2.5 2.5 0 0 0 0 5V17a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2.5a2.5 2.5 0 0 1 0-5V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2Z"/><path d="M14 5v2.5M14 10.75v2.5M14 16.5V19"/></svg></span><span data-i18n="vb_pt_pass">Pay less per class with a Class Pass</span></li>
+            <li class="vb-pt"><span class="vb-pt-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5c-2 2.1-3 4.4-3 6.8 0 2.2 1 4.1 3 5.7 2-1.6 3-3.5 3-5.7 0-2.4-1-4.7-3-6.8Z"/><path d="M8.6 9.4C6.7 8.6 4.8 8.4 3 8.6c.4 4.4 3.6 8 9 8.4"/><path d="M15.4 9.4c1.9-.8 3.8-1 5.6-.8-.4 4.4-3.6 8-9 8.4"/><path d="M5 20h14"/></svg></span><span data-i18n="vb_pt_pay">One balance for all regular classes</span></li>
+            <li class="vb-pt"><span class="vb-pt-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span><span data-i18n="vb_pt_gift">Get gift VIBES for regular practice</span></li>
+        </ul>
+      </section>
+
+      <!-- ── АБОНЕМЕНТЫ: .vp-card + .vp-code → buy-online.js добавляет «Купить онлайн». На телефоне — аккордеон. ── -->
+      <section class="vb-section" id="passes" aria-labelledby="vbPassesTitle">
+        <h2 class="vb-h2" id="vbPassesTitle" data-i18n="vb_passes_title">Get more with a Class Pass</h2>
+        <p class="vb-sub" data-i18n="vb_passes_sub">A Class Pass gives you extra VIBES compared to a standard top-up — so each class costs less.</p>
+        <div class="vbp-grid vbp-grid--4" data-acc>
+          <article class="vbp-card vp-card">
+            <button type="button" class="vbp-head" aria-expanded="true" aria-controls="vbp-mp4">
+              <span class="vbp-top"><span class="vp-code">MP4</span></span>
+              <span class="vbp-price"><span data-price="MP4.price">%%MP4.price%%</span></span>
+              <span class="vbp-gain"><span class="vbp-extra">+%%MP4.extra_vibes%% VIBES</span><span class="vbp-save"><span class="vbp-save-w" data-i18n="vb_save_word">Save</span><span class="vbp-save-m" aria-hidden="true">−</span>%%MP4.save%%</span></span>
+              <span class="vbp-chev" aria-hidden="true"></span>
+            </button>
+            <div class="vbp-body" id="vbp-mp4">
+              <p class="vbp-days">%%MP4.days%% <span data-i18n="pv_days_from_first">days from your first visit</span></p>
+              <div class="vbp-cmp">
+                <p class="vb-bar-label"><span data-i18n="vb_bar_topup">Standard top-up</span><strong>%%MP4.topup_vibes%% VIBES</strong></p>
+                <div class="vb-lotus" aria-hidden="true" data-base="%%MP4.topup_vibes%%" data-have="%%MP4.topup_vibes%%" data-of="%%MP4.vibes%%" data-class="%%class%%"></div>
+                <p class="vb-bar-label vb-bar-label--on"><span data-i18n="vb_bar_pass">With a Class Pass</span><strong>%%MP4.vibes%% VIBES</strong></p>
+                <div class="vb-lotus" aria-hidden="true" data-base="%%MP4.topup_vibes%%" data-have="%%MP4.vibes%%" data-of="%%MP4.vibes%%" data-class="%%class%%"></div>
+              </div>
+              <p class="vbp-per"><strong data-price="MP4.per">%%MP4.per%%</strong> <span data-i18n="vb_per_class_instead">a class instead of</span> <s data-price="dropin">%%dropin%%</s></p>
+            </div>
+          </article>
+          <article class="vbp-card vp-card vbp-card--featured" data-open>
+            <button type="button" class="vbp-head" aria-expanded="true" aria-controls="vbp-mp8">
+              <span class="vbp-top"><span class="vp-code">MP8</span><span class="vbp-badge" data-i18n="pv_badge_popular">Popular</span></span>
+              <span class="vbp-price"><span data-price="MP8.price">%%MP8.price%%</span></span>
+              <span class="vbp-gain"><span class="vbp-extra">+%%MP8.extra_vibes%% VIBES</span><span class="vbp-save"><span class="vbp-save-w" data-i18n="vb_save_word">Save</span><span class="vbp-save-m" aria-hidden="true">−</span>%%MP8.save%%</span></span>
+              <span class="vbp-chev" aria-hidden="true"></span>
+            </button>
+            <div class="vbp-body" id="vbp-mp8">
+              <p class="vbp-days">%%MP8.days%% <span data-i18n="pv_days_from_first">days from your first visit</span></p>
+              <div class="vbp-cmp">
                 <p class="vb-bar-label"><span data-i18n="vb_bar_topup">Standard top-up</span><strong>%%MP8.topup_vibes%% VIBES</strong></p>
                 <div class="vb-lotus" aria-hidden="true" data-base="%%MP8.topup_vibes%%" data-have="%%MP8.topup_vibes%%" data-of="%%MP8.vibes%%" data-class="%%class%%"></div>
-              </div>
-              <div class="vb-cmp-row">
-                <p class="vb-bar-label"><span data-i18n="vb_bar_pass">With a Class Pass</span><span class="vb-bar-vals"><strong>%%MP8.vibes%% VIBES</strong><em class="vb-bar-chip">+%%MP8.extra_vibes%% VIBES</em></span></p>
+                <p class="vb-bar-label vb-bar-label--on"><span data-i18n="vb_bar_pass">With a Class Pass</span><strong>%%MP8.vibes%% VIBES</strong></p>
                 <div class="vb-lotus" aria-hidden="true" data-base="%%MP8.topup_vibes%%" data-have="%%MP8.vibes%%" data-of="%%MP8.vibes%%" data-class="%%class%%"></div>
               </div>
+              <p class="vbp-per"><strong data-price="MP8.per">%%MP8.per%%</strong> <span data-i18n="vb_per_class_instead">a class instead of</span> <s data-price="dropin">%%dropin%%</s></p>
             </div>
-            <div class="vb-cmp">
-              <p class="vb-cmp-title" data-i18n="vb_cmp20_title">Class Pass for %%MP20.classes%% classes</p>
-              <div class="vb-cmp-row">
+          </article>
+          <article class="vbp-card vp-card">
+            <button type="button" class="vbp-head" aria-expanded="true" aria-controls="vbp-mp12">
+              <span class="vbp-top"><span class="vp-code">MP12</span></span>
+              <span class="vbp-price"><span data-price="MP12.price">%%MP12.price%%</span></span>
+              <span class="vbp-gain"><span class="vbp-extra">+%%MP12.extra_vibes%% VIBES</span><span class="vbp-save"><span class="vbp-save-w" data-i18n="vb_save_word">Save</span><span class="vbp-save-m" aria-hidden="true">−</span>%%MP12.save%%</span></span>
+              <span class="vbp-chev" aria-hidden="true"></span>
+            </button>
+            <div class="vbp-body" id="vbp-mp12">
+              <p class="vbp-days">%%MP12.days%% <span data-i18n="pv_days_from_first">days from your first visit</span></p>
+              <div class="vbp-cmp">
+                <p class="vb-bar-label"><span data-i18n="vb_bar_topup">Standard top-up</span><strong>%%MP12.topup_vibes%% VIBES</strong></p>
+                <div class="vb-lotus" aria-hidden="true" data-base="%%MP12.topup_vibes%%" data-have="%%MP12.topup_vibes%%" data-of="%%MP12.vibes%%" data-class="%%class%%"></div>
+                <p class="vb-bar-label vb-bar-label--on"><span data-i18n="vb_bar_pass">With a Class Pass</span><strong>%%MP12.vibes%% VIBES</strong></p>
+                <div class="vb-lotus" aria-hidden="true" data-base="%%MP12.topup_vibes%%" data-have="%%MP12.vibes%%" data-of="%%MP12.vibes%%" data-class="%%class%%"></div>
+              </div>
+              <p class="vbp-per"><strong data-price="MP12.per">%%MP12.per%%</strong> <span data-i18n="vb_per_class_instead">a class instead of</span> <s data-price="dropin">%%dropin%%</s></p>
+            </div>
+          </article>
+          <article class="vbp-card vp-card vbp-card--featured">
+            <button type="button" class="vbp-head" aria-expanded="true" aria-controls="vbp-mp20">
+              <span class="vbp-top"><span class="vp-code">MP20</span><span class="vbp-badge" data-i18n="vb_badge_best">Best value</span></span>
+              <span class="vbp-price"><span data-price="MP20.price">%%MP20.price%%</span></span>
+              <span class="vbp-gain"><span class="vbp-extra">+%%MP20.extra_vibes%% VIBES</span><span class="vbp-save"><span class="vbp-save-w" data-i18n="vb_save_word">Save</span><span class="vbp-save-m" aria-hidden="true">−</span>%%MP20.save%%</span></span>
+              <span class="vbp-chev" aria-hidden="true"></span>
+            </button>
+            <div class="vbp-body" id="vbp-mp20">
+              <p class="vbp-days">%%MP20.days%% <span data-i18n="pv_days_from_first">days from your first visit</span></p>
+              <div class="vbp-cmp">
                 <p class="vb-bar-label"><span data-i18n="vb_bar_topup">Standard top-up</span><strong>%%MP20.topup_vibes%% VIBES</strong></p>
                 <div class="vb-lotus" aria-hidden="true" data-base="%%MP20.topup_vibes%%" data-have="%%MP20.topup_vibes%%" data-of="%%MP20.vibes%%" data-class="%%class%%"></div>
-              </div>
-              <div class="vb-cmp-row">
-                <p class="vb-bar-label"><span data-i18n="vb_bar_pass">With a Class Pass</span><span class="vb-bar-vals"><strong>%%MP20.vibes%% VIBES</strong><em class="vb-bar-chip">+%%MP20.extra_vibes%% VIBES</em></span></p>
+                <p class="vb-bar-label vb-bar-label--on"><span data-i18n="vb_bar_pass">With a Class Pass</span><strong>%%MP20.vibes%% VIBES</strong></p>
                 <div class="vb-lotus" aria-hidden="true" data-base="%%MP20.topup_vibes%%" data-have="%%MP20.vibes%%" data-of="%%MP20.vibes%%" data-class="%%class%%"></div>
               </div>
+              <p class="vbp-per"><strong data-price="MP20.per">%%MP20.per%%</strong> <span data-i18n="vb_per_class_instead">a class instead of</span> <s data-price="dropin">%%dropin%%</s></p>
             </div>
-          </div>
-          <p class="vb-bar-note" data-i18n="vb_bar_note">One lotus = one regular class (%%class%% VIBES).</p>
+          </article>
         </div>
-        <div class="vb-paths">
-          <div class="vb-path">
-            <p class="vb-path-tag" data-i18n="vb_reg_q">Already practise with us?</p>
-            <a href="/pricing#multi-pass" class="btn btn-primary" data-i18n="vb_cta_pass">Choose a Class Pass</a>
-          </div>
-          <div class="vb-path">
-            <p class="vb-path-tag" data-i18n="vb_new_q">New here?</p>
-            <a href="/pricing#starter-pack" class="btn btn-primary" data-i18n="vb_cta_starter">Explore the Starter Pack</a>
-            <p class="vb-path-desc" data-i18n="vb_new_note">This one-time offer for new guests also adds VIBES to your balance automatically.</p>
-          </div>
-        </div>
+        <p class="vb-bar-note"><span class="lt lt--1" aria-hidden="true"></span><span data-i18n="vb_bar_note">One lotus = one regular class (%%class%% VIBES).</span></p>
+        <p class="vb-note" data-i18n="vb_passes_note">Based on using all VIBES in your Class Pass.</p>
       </section>
+
+      <!-- ── СТАРТЕР ПАК: один раз для новых гостей ── -->
+      <section class="vb-section vb-section--tight" id="starter" aria-labelledby="vbStarterTitle">
+        <h2 class="vb-h3" id="vbStarterTitle" data-i18n="vb_starter_title">New to the studio? Try a Starter Pack</h2>
+        <p class="vb-sub" data-i18n="vb_starter_sub">A welcome offer for your first visit — pick the option that suits your pace.</p>
+        <div class="vbp-grid vbp-grid--3" data-acc>
+          <article class="vbp-card vp-card">
+            <button type="button" class="vbp-head" aria-expanded="true" aria-controls="vbp-sp1">
+              <span class="vbp-top"><span class="vp-code">SP1</span></span>
+              <span class="vbp-price"><span data-price="SP1.price">%%SP1.price%%</span></span>
+              <span class="vbp-gain"><span class="vbp-extra">+%%SP1.extra_vibes%% VIBES</span><span class="vbp-save"><span class="vbp-save-w" data-i18n="vb_save_word">Save</span><span class="vbp-save-m" aria-hidden="true">−</span>%%SP1.save%%</span></span>
+              <span class="vbp-chev" aria-hidden="true"></span>
+            </button>
+            <div class="vbp-body" id="vbp-sp1">
+              <p class="vbp-days">%%SP1.days%% <span data-i18n="pv_days_from_first">days from your first visit</span></p>
+              <p class="vbp-once" data-i18n="vb_sp_once">New guests only</p>
+              <div class="vbp-cmp">
+                <p class="vb-bar-label"><span data-i18n="vb_bar_topup">Standard top-up</span><strong>%%SP1.topup_vibes%% VIBES</strong></p>
+                <div class="vb-lotus" aria-hidden="true" data-base="%%SP1.topup_vibes%%" data-have="%%SP1.topup_vibes%%" data-of="%%SP1.vibes%%" data-class="%%class%%"></div>
+                <p class="vb-bar-label vb-bar-label--on"><span data-i18n="vb_bar_starter">With a Starter Pack</span><strong>%%SP1.vibes%% VIBES</strong></p>
+                <div class="vb-lotus" aria-hidden="true" data-base="%%SP1.topup_vibes%%" data-have="%%SP1.vibes%%" data-of="%%SP1.vibes%%" data-class="%%class%%"></div>
+              </div>
+              <p class="vbp-per"><strong data-price="SP1.per">%%SP1.per%%</strong> <span data-i18n="vb_per_class_instead">a class instead of</span> <s data-price="dropin">%%dropin%%</s></p>
+            </div>
+          </article>
+          <article class="vbp-card vp-card" data-open>
+            <button type="button" class="vbp-head" aria-expanded="true" aria-controls="vbp-sp2">
+              <span class="vbp-top"><span class="vp-code">SP2</span></span>
+              <span class="vbp-price"><span data-price="SP2.price">%%SP2.price%%</span></span>
+              <span class="vbp-gain"><span class="vbp-extra">+%%SP2.extra_vibes%% VIBES</span><span class="vbp-save"><span class="vbp-save-w" data-i18n="vb_save_word">Save</span><span class="vbp-save-m" aria-hidden="true">−</span>%%SP2.save%%</span></span>
+              <span class="vbp-chev" aria-hidden="true"></span>
+            </button>
+            <div class="vbp-body" id="vbp-sp2">
+              <p class="vbp-days">%%SP2.days%% <span data-i18n="pv_days_from_first">days from your first visit</span></p>
+              <p class="vbp-once" data-i18n="vb_sp_once">New guests only</p>
+              <div class="vbp-cmp">
+                <p class="vb-bar-label"><span data-i18n="vb_bar_topup">Standard top-up</span><strong>%%SP2.topup_vibes%% VIBES</strong></p>
+                <div class="vb-lotus" aria-hidden="true" data-base="%%SP2.topup_vibes%%" data-have="%%SP2.topup_vibes%%" data-of="%%SP2.vibes%%" data-class="%%class%%"></div>
+                <p class="vb-bar-label vb-bar-label--on"><span data-i18n="vb_bar_starter">With a Starter Pack</span><strong>%%SP2.vibes%% VIBES</strong></p>
+                <div class="vb-lotus" aria-hidden="true" data-base="%%SP2.topup_vibes%%" data-have="%%SP2.vibes%%" data-of="%%SP2.vibes%%" data-class="%%class%%"></div>
+              </div>
+              <p class="vbp-per"><strong data-price="SP2.per">%%SP2.per%%</strong> <span data-i18n="vb_per_class_instead">a class instead of</span> <s data-price="dropin">%%dropin%%</s></p>
+            </div>
+          </article>
+          <article class="vbp-card vp-card">
+            <button type="button" class="vbp-head" aria-expanded="true" aria-controls="vbp-sp4">
+              <span class="vbp-top"><span class="vp-code">SP4</span></span>
+              <span class="vbp-price"><span data-price="SP4.price">%%SP4.price%%</span></span>
+              <span class="vbp-gain"><span class="vbp-extra">+%%SP4.extra_vibes%% VIBES</span><span class="vbp-save"><span class="vbp-save-w" data-i18n="vb_save_word">Save</span><span class="vbp-save-m" aria-hidden="true">−</span>%%SP4.save%%</span></span>
+              <span class="vbp-chev" aria-hidden="true"></span>
+            </button>
+            <div class="vbp-body" id="vbp-sp4">
+              <p class="vbp-days">%%SP4.days%% <span data-i18n="pv_days_from_first">days from your first visit</span></p>
+              <p class="vbp-once" data-i18n="vb_sp_once">New guests only</p>
+              <div class="vbp-cmp">
+                <p class="vb-bar-label"><span data-i18n="vb_bar_topup">Standard top-up</span><strong>%%SP4.topup_vibes%% VIBES</strong></p>
+                <div class="vb-lotus" aria-hidden="true" data-base="%%SP4.topup_vibes%%" data-have="%%SP4.topup_vibes%%" data-of="%%SP4.vibes%%" data-class="%%class%%"></div>
+                <p class="vb-bar-label vb-bar-label--on"><span data-i18n="vb_bar_starter">With a Starter Pack</span><strong>%%SP4.vibes%% VIBES</strong></p>
+                <div class="vb-lotus" aria-hidden="true" data-base="%%SP4.topup_vibes%%" data-have="%%SP4.vibes%%" data-of="%%SP4.vibes%%" data-class="%%class%%"></div>
+              </div>
+              <p class="vbp-per"><strong data-price="SP4.per">%%SP4.per%%</strong> <span data-i18n="vb_per_class_instead">a class instead of</span> <s data-price="dropin">%%dropin%%</s></p>
+            </div>
+          </article>
+        </div>
+        <p class="vb-bar-note"><span class="lt lt--1" aria-hidden="true"></span><span data-i18n="vb_bar_note">One lotus = one regular class (%%class%% VIBES).</span></p>
+      </section>
+
+      <script>
+      /* Аккордеон карточек на телефоне (<= 720px): в группе открыта одна карточка. На компьютере всё раскрыто. */
+      (function () {
+        var mq = window.matchMedia('(max-width: 720px)');
+        var groups = [].slice.call(document.querySelectorAll('[data-acc]'));
+        function set(card, on) {
+          card.classList.toggle('is-open', on);
+          card.querySelector('.vbp-head').setAttribute('aria-expanded', on || !mq.matches ? 'true' : 'false');
+        }
+        function sync() {
+          groups.forEach(function (g) {
+            [].slice.call(g.querySelectorAll('.vbp-card')).forEach(function (c) { set(c, c.hasAttribute('data-open')); });
+          });
+        }
+        groups.forEach(function (g) {
+          g.addEventListener('click', function (e) {
+            var head = e.target.closest('.vbp-head');
+            if (!head || !mq.matches) return;
+            var card = head.closest('.vbp-card'), was = card.classList.contains('is-open');
+            [].slice.call(g.querySelectorAll('.vbp-card')).forEach(function (c) { c.removeAttribute('data-open'); set(c, false); });
+            if (!was) { card.setAttribute('data-open', ''); set(card, true); }
+          });
+        });
+        sync();
+        if (mq.addEventListener) mq.addEventListener('change', sync); else if (mq.addListener) mq.addListener(sync);
+      })();
+      </script>
+
+      <script>
+      /* Лотосы VIBES: data-base — сколько VIBES даёт обычное пополнение, data-have — сколько есть, data-of — шкала. */
+      (function () {
+        function draw() {
+          document.querySelectorAll('.vb-lotus').forEach(function (el) {
+            var c = +el.dataset.class || 20, base = +el.dataset.base, have = +el.dataset.have, n = Math.ceil(+el.dataset.of / c), h = '';
+            if (!c || !n || el.dataset.done) return;
+            for (var i = 0; i < n; i++) {
+              var f1 = Math.max(0, Math.min(base - i * c, c)) / c, f2 = Math.max(0, Math.min(have - i * c, c)) / c;
+              var a = Math.min(f1, f2) * 100, b = f2 * 100;
+              h += '<span class="lt" style="--a:' + a + '%;--b:' + b + '%"></span>';
+            }
+            el.innerHTML = h; el.dataset.done = '1';
+          });
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', draw); else draw();
+      })();
+      </script>
 
       <!-- ── VIBES В ПОДАРОК ЗА РЕГУЛЯРНОСТЬ ── -->
       <!-- Бонус за активность: выпускать вместе с логикой начисления (первое — 1 декабря). -->
       <section class="vb-section" id="gift" aria-labelledby="vbGiftTitle">
-        <h2 class="vb-h2" id="vbGiftTitle" data-i18n="vb_gift_title">Your practice earns you gift VIBES</h2>
-        <p class="vb-sub" data-i18n="vb_gift_sub">What counts here is how many times you come to class in a calendar month, not which pass you buy.</p>
+        <h2 class="vb-h2" id="vbGiftTitle" data-i18n="vb_gift_title">Practise regularly, get gift VIBES</h2>
+        <p class="vb-sub" data-i18n="vb_gift_sub">It’s about how often you come in a calendar month — any class counts, whichever pass you use.</p>
         <!-- Инфографика: 10 лотосов = посещения за месяц; с 4-го +10 VIBES, с 10-го +20 VIBES всего -->
         <div class="vb-scale">
           <p class="vb-scale-title" data-i18n="vb_scale_title">Visits in a calendar month</p>
@@ -464,15 +713,15 @@
             <p class="vb-scale-n" style="grid-column:1">1</p><p class="vb-scale-n" style="grid-column:4">4</p><p class="vb-scale-n" style="grid-column:10">10+</p>
           </div>
         </div>
-        <p class="vb-howget" data-i18n="vb_gift_how">Your gift appears automatically on the first day of the following month. Gift VIBES never expire.</p>
+        <p class="vb-howget" data-i18n="vb_gift_how">Gift VIBES land in your balance automatically on the 1st of the next month — and they never expire.</p>
       </section>
 
       <!-- ── КАК ПОЛЬЗОВАТЬСЯ БАЛАНСОМ ── -->
       <section class="vb-section" id="how" aria-labelledby="vbHowTitle">
-        <h2 class="vb-h2" id="vbHowTitle" data-i18n="vb_use_title">Using your balance</h2>
-        <p class="vb-sub" data-i18n="vb_use_text">Book as usual. We deduct %%class%% VIBES for a regular class when you attend, not when you book. Special events are priced separately.</p>
+        <h2 class="vb-h2" id="vbHowTitle" data-i18n="vb_use_title">How your balance works</h2>
+        <p class="vb-sub" data-i18n="vb_use_text">Book a class as usual. We only take %%class%% VIBES when you arrive at the studio — never when you book. Special events have their own price.</p>
         <div class="vb-cta">
-          <a href="/account" class="btn btn-primary" data-i18n="vb_cta_balance">View my balance</a>
+          <a href="/account" class="btn btn-primary" data-i18n="vb_cta_balance">Check my balance</a>
           <a href="/schedule" class="btn btn-outline" data-i18n="vb_cta_find">Find a class</a>
         </div>
       </section>
@@ -517,24 +766,6 @@
           </details>
         </div>
       </section>
-      <script>
-      /* Лотосы VIBES: data-base — сколько VIBES даёт обычное пополнение, data-have — сколько есть, data-of — шкала. */
-      (function () {
-        function draw() {
-          document.querySelectorAll('.vb-lotus').forEach(function (el) {
-            var c = +el.dataset.class || 20, base = +el.dataset.base, have = +el.dataset.have, n = Math.ceil(+el.dataset.of / c), h = '';
-            if (!c || !n || el.dataset.done) return;
-            for (var i = 0; i < n; i++) {
-              var f1 = Math.max(0, Math.min(base - i * c, c)) / c, f2 = Math.max(0, Math.min(have - i * c, c)) / c;
-              var a = Math.min(f1, f2) * 100, b = f2 * 100;
-              h += '<span class="lt" style="--a:' + a + '%;--b:' + b + '%"></span>';
-            }
-            el.innerHTML = h; el.dataset.done = '1';
-          });
-        }
-        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', draw); else draw();
-      })();
-      </script>
       <script>(function(){function o(){if(location.hash==='#rules'){var d=document.getElementById('rules');if(d){d.open=true;d.scrollIntoView();}}}window.addEventListener('hashchange',o);document.addEventListener('DOMContentLoaded',o);})();</script>
 
     </div>
@@ -722,11 +953,12 @@
   </div>
 
   <script src="i18n.js"></script>
-  <script defer src="pay-plan.js"></script>
   <script src="services-filter.js"></script>
+  <script defer src="pay-plan.js"></script>
   <script defer src="email-login.js"></script>
   <script defer src="booking-modal.js"></script>
   <script defer src="auth-modal.js"></script>
+  <script defer src="buy-online.js"></script>
   <script src="/cookie-banner.js" defer></script>
 
   <script>

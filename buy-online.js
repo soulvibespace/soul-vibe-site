@@ -14,6 +14,9 @@
 (function () {
   'use strict';
 
+  // Якорь блока абонементов: #multi-pass на /pricing, #passes на /vibes.
+  function passesAnchor() { return document.getElementById('multi-pass') ? 'multi-pass' : 'passes'; }
+
   var PENDING_KEY = 'svs_pending_purchase';
   var PENDING_TTL_MS = 30 * 60 * 1000;
   var api = function () {
@@ -67,7 +70,7 @@
       busy(btn, false);
       if (r.status === 401) { var s2 = store(); if (s2) s2.setItem(PENDING_KEY, JSON.stringify({ plan: plan, at: Date.now() })); if (typeof AuthModal !== 'undefined') AuthModal.open('login'); return; }
       if (d.code === 'verify_email') return message(card, 'pay_err_verify', '<a href="/account">' + t('nav_account') + ' →</a>');
-      if (d.code === 'starter_pack_not_eligible') return message(card, 'pay_err_starter', '<a href="#multi-pass">' + t('pay_see_passes') + ' →</a>');
+      if (d.code === 'starter_pack_not_eligible') return message(card, 'pay_err_starter', '<a href="#' + passesAnchor() + '">' + t('pay_see_passes') + ' →</a>');
       if (d.code === 'customer_not_found' || d.code === 'ambiguous') return message(card, 'pay_err_card', '<a href="/contact">' + t('nav_contact') + ' →</a>');
       if (d.code === 'payments_disabled') { teardown(); return; }
       message(card, 'pay_err_generic');
@@ -138,7 +141,7 @@
     var box = document.createElement('p');
     box.className = 'vp-notice'; box.setAttribute('role', 'status');
     setI18n(box, 'pay_cancelled');
-    var target = document.getElementById('multi-pass');
+    var target = document.getElementById(passesAnchor());
     (target ? target.parentNode : document.body).insertBefore(box, target || null);
     q.delete('payment');
     try { history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash); } catch (_) {}

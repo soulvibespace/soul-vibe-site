@@ -37,6 +37,16 @@ t('pricing подключает buy-online.js, страница /payment — noi
   assert.match(pay, /noindex/);
   assert.match(pay, /payment-result\.js/);
 });
+t('/vibes продаёт онлайн так же, как /pricing: те же скрипты и все 7 карточек', () => {
+  const scripts = (html) => (html.match(/<script[^>]*src="(?:\/)?(?:email-login|auth-modal|buy-online)\.js"[^>]*><\/script>/g) || []).join('\n');
+  const pricing = fs.readFileSync(path.join(ROOT, 'pricing.html'), 'utf8');
+  const vibes = fs.readFileSync(path.join(ROOT, 'vibes.html'), 'utf8');
+  assert.equal(scripts(vibes), scripts(pricing));
+  assert.equal(scripts(vibes).split('\n').length, 3);
+  const codes = [...vibes.matchAll(/class="vbp-card vp-card[^"]*"[^>]*>\s*<button type="button" class="vbp-head"[^>]*>\s*<span class="vbp-top"><span class="vp-code">(\w+)<\/span>/g)].map(m => m[1]);
+  assert.deepEqual(codes, ['MP4', 'MP8', 'MP12', 'MP20', 'SP1', 'SP2', 'SP4']);
+  assert.match(fs.readFileSync(path.join(ROOT, 'buy-online.js'), 'utf8'), /'passes'/);
+});
 t('«Спасибо» показывает срок в днях, без даты окончания (#65)', () => {
   for (const lang of ['ru', 'en', 'el']) {
     assert.match(T[lang].payr_ok_text, /\{days\}/, lang);
