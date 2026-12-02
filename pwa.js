@@ -316,7 +316,7 @@
     s.className = 'svs-sheet';
     s.setAttribute('data-mode', mode);
     s.innerHTML =
-      '<div class="svs-sheet-backdrop" data-act="close"></div>' +
+      '<div class="svs-sheet-backdrop"></div>' +
       '<div class="svs-sheet-card" role="dialog" aria-modal="true" aria-labelledby="svsSheetTitle">' +
         '<button type="button" class="svs-sheet-x" data-act="close" aria-label="' + esc(t('pwa_sheet_close', 'Close')) + '">' + IC.close + '</button>' +
         '<div class="svs-sheet-head">' +

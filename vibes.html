@@ -267,8 +267,9 @@
     .vbp-head { display: flex; flex-direction: column; gap: 10px; width: 100%; margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: default; }
     .vbp-body { display: flex; flex-direction: column; gap: 10px; }
     .vbp-chev { display: none; }
-    .vbp-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; min-height: 26px; }
-    .vbp-top .vp-code { font-size: .78rem; font-weight: 700; letter-spacing: .1em; color: var(--accent); }
+    .vbp-top { display: flex; align-items: center; justify-content: flex-start; gap: 6px 8px; flex-wrap: wrap; min-height: 26px; }
+    .vbp-top .vp-code { font-size: .8rem; font-weight: 700; letter-spacing: .04em; color: var(--accent); }
+    .vbp-cls { font-size: .8rem; font-weight: 500; color: var(--text-secondary); white-space: nowrap; }
     .vbp-badge { font-size: .72rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--accent); color: #fff; white-space: nowrap; }
     .vbp-price { display: block; font-family: var(--font-serif); font-size: 2.2rem; line-height: 1; color: var(--text-primary); margin: 2px 0 0; }
     .vbp-days, .vbp-once { font-size: .86rem; color: var(--text-secondary); line-height: 1.4; margin: 0; }
@@ -361,7 +362,7 @@
             "name": "What are VIBES?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "VIBES are your personal studio balance at Soul Vibe Space. Every regular class costs %%class%% VIBES. Top up your balance or buy a Class Pass so each class costs less."
+                "text": "VIBES are your personal studio balance at Soul Vibe Space. Any regular group class from our schedule (yoga, pilates, stretching and more) costs %%class%% VIBES. A Multi Pass gives you balance for 4, 8, 12 or 20 classes — not an unlimited plan. That way, each class costs less."
             }
         },
         {
@@ -385,7 +386,7 @@
             "name": "Which classes can I use VIBES for, and when are they taken?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "One balance covers regular group classes on our schedule (%%class%% VIBES per class). We only take VIBES when you arrive at the studio — never when you book. Special events and workshops have their own price."
+                "text": "One balance covers regular group classes on our schedule — yoga, pilates, stretching, sound healing and more (%%class%% VIBES per class). We only take VIBES when you arrive at the studio, never when you book. One-off special events and workshops have their own price."
             }
         },
         {
@@ -533,7 +534,7 @@
         <svg class="vb-wave vb-wave--lav" viewBox="0 0 640 300" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><linearGradient id="vbWl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6b4fa0"/><stop offset=".5" stop-color="#a58fd0"/><stop offset="1" stop-color="#d9cdee"/></linearGradient><linearGradient id="vbWlf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6b4fa0" stop-opacity=".4"/><stop offset=".55" stop-color="#a58fd0" stop-opacity=".5"/><stop offset="1" stop-color="#d9cdee" stop-opacity=".38"/></linearGradient></defs><path d="M0 185 C 230 95, 420 288, 640 205 L 640 259 C 420 358, 230 157, 0 247 Z" fill="url(#vbWlf)"/><g fill="none" stroke="url(#vbWl)" stroke-width="1.1" stroke-linecap="round"><path d="M0 170 C 230 80, 420 250, 640 190" stroke-opacity="0.18"/><path d="M0 173 C 230 86, 420 252, 640 193" stroke-opacity="0.21"/><path d="M0 176 C 230 90, 420 256, 640 195" stroke-opacity="0.25"/><path d="M0 180 C 230 97, 420 256, 640 198" stroke-opacity="0.31"/><path d="M0 183 C 230 99, 420 261, 640 200" stroke-opacity="0.37"/><path d="M0 186 C 230 107, 420 261, 640 203" stroke-opacity="0.43"/><path d="M0 189 C 230 108, 420 268, 640 205" stroke-opacity="0.49"/><path d="M0 192 C 230 117, 420 267, 640 208" stroke-opacity="0.55"/><path d="M0 196 C 230 117, 420 275, 640 210" stroke-opacity="0.60"/><path d="M0 199 C 230 126, 420 273, 640 213" stroke-opacity="0.64"/><path d="M0 202 C 230 124, 420 282, 640 216" stroke-opacity="0.66"/><path d="M0 205 C 230 133, 420 281, 640 218" stroke-opacity="0.68"/><path d="M0 208 C 230 131, 420 291, 640 221" stroke-opacity="0.68"/><path d="M0 212 C 230 139, 420 291, 640 223" stroke-opacity="0.66"/><path d="M0 215 C 230 137, 420 301, 640 226" stroke-opacity="0.64"/><path d="M0 218 C 230 144, 420 301, 640 228" stroke-opacity="0.60"/><path d="M0 221 C 230 141, 420 311, 640 231" stroke-opacity="0.55"/><path d="M0 224 C 230 148, 420 313, 640 234" stroke-opacity="0.49"/><path d="M0 228 C 230 146, 420 323, 640 236" stroke-opacity="0.43"/><path d="M0 231 C 230 150, 420 326, 640 239" stroke-opacity="0.37"/><path d="M0 234 C 230 149, 420 335, 640 241" stroke-opacity="0.31"/><path d="M0 237 C 230 152, 420 339, 640 244" stroke-opacity="0.25"/><path d="M0 240 C 230 152, 420 347, 640 246" stroke-opacity="0.21"/><path d="M0 244 C 230 154, 420 353, 640 249" stroke-opacity="0.18"/></g></svg>
         <div class="vb-hero-main">
           <h1 class="vb-title vb-title--big" id="vbTitle"><img class="vb-wordmark" src="images/vibes-wordmark.svg" alt="VIBES" width="882" height="240" decoding="async" /><span class="vb-title-line" data-i18n="vb_h1">Your balance for every class.</span></h1>
-          <p class="vb-lead" data-i18n="vb_lead">VIBES are your balance at Soul Vibe Space — one balance for all regular classes. Buy a Class Pass to get more VIBES for your money, and earn gift VIBES for regular practice.</p>
+          <p class="vb-lead" data-i18n="vb_lead">VIBES are your studio balance for regular group classes — yoga, pilates, stretching and more. A Multi Pass covers 4, 8, 12 or 20 classes at a better rate. You also earn gift VIBES for regular practice.</p>
           <p class="vb-formula"><span class="lt lt--2" aria-hidden="true"></span><strong>%%class%% VIBES</strong><span class="vb-formula-eq" aria-hidden="true">=</span><span data-i18n="vb_formula">1 regular class</span></p>
           <div class="vb-cta">
             <a href="#passes" class="btn btn-primary" data-i18n="vb_cta_pass">Choose a Class Pass</a>
@@ -554,7 +555,7 @@
         <div class="vbp-grid vbp-grid--4" data-acc>
           <article class="vbp-card vp-card">
             <button type="button" class="vbp-head" aria-expanded="true" aria-controls="vbp-mp4">
-              <span class="vbp-top"><span class="vp-code">MP4</span></span>
+              <span class="vbp-top"><span class="vp-code" data-code="MP4">Multi Pass 4</span><span class="vbp-cls" data-i18n="vb_cls_4">· 4 classes</span></span>
               <span class="vbp-price"><span data-price="MP4.price">%%MP4.price%%</span></span>
               <span class="vbp-gain"><span class="vbp-extra">+%%MP4.extra_vibes%% VIBES</span><span class="vbp-save"><span class="vbp-save-w" data-i18n="vb_save_word">Save</span><span class="vbp-save-m" aria-hidden="true">−</span>%%MP4.save%%</span></span>
               <span class="vbp-chev" aria-hidden="true"></span>
@@ -572,7 +573,7 @@
           </article>
           <article class="vbp-card vp-card vbp-card--featured" data-open>
             <button type="button" class="vbp-head" aria-expanded="true" aria-controls="vbp-mp8">
-              <span class="vbp-top"><span class="vp-code">MP8</span><span class="vbp-badge" data-i18n="pv_badge_popular">Popular</span></span>
+              <span class="vbp-top"><span class="vp-code" data-code="MP8">Multi Pass 8</span><span class="vbp-cls" data-i18n="vb_cls_8">· 8 classes</span><span class="vbp-badge" data-i18n="pv_badge_popular">Popular</span></span>
               <span class="vbp-price"><span data-price="MP8.price">%%MP8.price%%</span></span>
               <span class="vbp-gain"><span class="vbp-extra">+%%MP8.extra_vibes%% VIBES</span><span class="vbp-save"><span class="vbp-save-w" data-i18n="vb_save_word">Save</span><span class="vbp-save-m" aria-hidden="true">−</span>%%MP8.save%%</span></span>
               <span class="vbp-chev" aria-hidden="true"></span>
@@ -590,7 +591,7 @@
           </article>
           <article class="vbp-card vp-card">
             <button type="button" class="vbp-head" aria-expanded="true" aria-controls="vbp-mp12">
-              <span class="vbp-top"><span class="vp-code">MP12</span></span>
+              <span class="vbp-top"><span class="vp-code" data-code="MP12">Multi Pass 12</span><span class="vbp-cls" data-i18n="vb_cls_12">· 12 classes</span></span>
               <span class="vbp-price"><span data-price="MP12.price">%%MP12.price%%</span></span>
               <span class="vbp-gain"><span class="vbp-extra">+%%MP12.extra_vibes%% VIBES</span><span class="vbp-save"><span class="vbp-save-w" data-i18n="vb_save_word">Save</span><span class="vbp-save-m" aria-hidden="true">−</span>%%MP12.save%%</span></span>
               <span class="vbp-chev" aria-hidden="true"></span>
@@ -608,7 +609,7 @@
           </article>
           <article class="vbp-card vp-card vbp-card--featured">
             <button type="button" class="vbp-head" aria-expanded="true" aria-controls="vbp-mp20">
-              <span class="vbp-top"><span class="vp-code">MP20</span><span class="vbp-badge" data-i18n="vb_badge_best">Best value</span></span>
+              <span class="vbp-top"><span class="vp-code" data-code="MP20">Multi Pass 20</span><span class="vbp-cls" data-i18n="vb_cls_20">· 20 classes</span><span class="vbp-badge" data-i18n="vb_badge_best">Best value</span></span>
               <span class="vbp-price"><span data-price="MP20.price">%%MP20.price%%</span></span>
               <span class="vbp-gain"><span class="vbp-extra">+%%MP20.extra_vibes%% VIBES</span><span class="vbp-save"><span class="vbp-save-w" data-i18n="vb_save_word">Save</span><span class="vbp-save-m" aria-hidden="true">−</span>%%MP20.save%%</span></span>
               <span class="vbp-chev" aria-hidden="true"></span>
@@ -636,7 +637,7 @@
         <div class="vbp-grid vbp-grid--3" data-acc>
           <article class="vbp-card vp-card">
             <button type="button" class="vbp-head" aria-expanded="true" aria-controls="vbp-sp1">
-              <span class="vbp-top"><span class="vp-code">SP1</span></span>
+              <span class="vbp-top"><span class="vp-code" data-code="SP1">Starter Pack 1</span><span class="vbp-cls" data-i18n="vb_cls_1">· 1 class</span></span>
               <span class="vbp-price"><span data-price="SP1.price">%%SP1.price%%</span></span>
               <span class="vbp-gain"><span class="vbp-extra">+%%SP1.extra_vibes%% VIBES</span><span class="vbp-save"><span class="vbp-save-w" data-i18n="vb_save_word">Save</span><span class="vbp-save-m" aria-hidden="true">−</span>%%SP1.save%%</span></span>
               <span class="vbp-chev" aria-hidden="true"></span>
@@ -655,7 +656,7 @@
           </article>
           <article class="vbp-card vp-card" data-open>
             <button type="button" class="vbp-head" aria-expanded="true" aria-controls="vbp-sp2">
-              <span class="vbp-top"><span class="vp-code">SP2</span></span>
+              <span class="vbp-top"><span class="vp-code" data-code="SP2">Starter Pack 2</span><span class="vbp-cls" data-i18n="vb_cls_2">· 2 classes</span></span>
               <span class="vbp-price"><span data-price="SP2.price">%%SP2.price%%</span></span>
               <span class="vbp-gain"><span class="vbp-extra">+%%SP2.extra_vibes%% VIBES</span><span class="vbp-save"><span class="vbp-save-w" data-i18n="vb_save_word">Save</span><span class="vbp-save-m" aria-hidden="true">−</span>%%SP2.save%%</span></span>
               <span class="vbp-chev" aria-hidden="true"></span>
@@ -674,7 +675,7 @@
           </article>
           <article class="vbp-card vp-card">
             <button type="button" class="vbp-head" aria-expanded="true" aria-controls="vbp-sp4">
-              <span class="vbp-top"><span class="vp-code">SP4</span></span>
+              <span class="vbp-top"><span class="vp-code" data-code="SP4">Starter Pack 4</span><span class="vbp-cls" data-i18n="vb_cls_4">· 4 classes</span></span>
               <span class="vbp-price"><span data-price="SP4.price">%%SP4.price%%</span></span>
               <span class="vbp-gain"><span class="vbp-extra">+%%SP4.extra_vibes%% VIBES</span><span class="vbp-save"><span class="vbp-save-w" data-i18n="vb_save_word">Save</span><span class="vbp-save-m" aria-hidden="true">−</span>%%SP4.save%%</span></span>
               <span class="vbp-chev" aria-hidden="true"></span>
@@ -776,7 +777,7 @@
         <div class="vp-faq">
           <details open>
             <summary data-i18n="vb_faq_what_q">What are VIBES?</summary>
-            <div class="vp-faq-a" data-i18n="vb_faq_what_a">VIBES are your personal studio balance at Soul Vibe Space. Every regular class costs %%class%% VIBES. Top up your balance or buy a Class Pass so each class costs less.</div>
+            <div class="vp-faq-a" data-i18n="vb_faq_what_a">VIBES are your personal studio balance at Soul Vibe Space. Any regular group class from our schedule (yoga, pilates, stretching and more) costs %%class%% VIBES. A Multi Pass gives you balance for 4, 8, 12 or 20 classes — not an unlimited plan. That way, each class costs less.</div>
           </details>
           <details>
             <summary data-i18n="vb_faq_diff_q">How is a Class Pass different from a standard top-up?</summary>
@@ -788,7 +789,7 @@
           </details>
           <details>
             <summary data-i18n="vb_faq_classes_q">Which classes can I use VIBES for, and when are they taken?</summary>
-            <div class="vp-faq-a" data-i18n="vb_faq_classes_a">One balance covers regular group classes on our <a href="/schedule">schedule</a> (%%class%% VIBES per class). We only take VIBES when you arrive at the studio — never when you book. Special events and workshops have their own price.</div>
+            <div class="vp-faq-a" data-i18n="vb_faq_classes_a">One balance covers regular group classes on our <a href="/schedule">schedule</a> — yoga, pilates, stretching, sound healing and more (%%class%% VIBES per class). We only take VIBES when you arrive at the studio, never when you book. One-off special events and workshops have their own price.</div>
           </details>
           <details>
             <summary data-i18n="vb_faq3_q">When does a Class Pass start, and do VIBES expire?</summary>

@@ -33,7 +33,7 @@
 
   function setI18n(el, key) { if (!el) return; el.setAttribute('data-i18n', key); var v = t(key); if (v.indexOf('<') >= 0) el.innerHTML = v; else el.textContent = v; }
 
-  function cardCode(card) { var c = card.querySelector('.vp-code'); return c ? c.textContent.trim() : ''; }
+  function cardCode(card) { var c = card.querySelector('.vp-code'); return c ? (c.getAttribute('data-code') || c.textContent).trim() : ''; }
 
   function message(card, key, html) {
     var box = card.querySelector('.vp-buy-msg');
