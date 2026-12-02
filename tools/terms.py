@@ -23,7 +23,7 @@ FORBIDDEN = [
     (re.compile(r'(?i)\bpackages?\b(?!\.json|-lock)'), 'package → Class Pass / Starter Pack'),
     (re.compile(r'(?i)пакет'), 'пакет → абонемент / Стартер пак'),
     (re.compile(r'(?i)πακ[έε]τ'), 'πακέτο → Class Pass / Starter Pack (EL — уточнить)'),
-    (re.compile(r'(?i)\bmulti pass\b|мульти-?пасс'), 'Multi Pass → Class Pass / абонемент'),
+    (re.compile(r'(?i)мульти-?пасс'), 'мультипасс → Multi Pass / абонемент'),
     (re.compile(r'(?i)стартер-пак'), 'Стартер-пак → Стартер пак'),
 ]
 PLACEHOLDER = re.compile(r'\{\{([A-Za-z_]+)(?::([a-z_]+))?\}\}')
