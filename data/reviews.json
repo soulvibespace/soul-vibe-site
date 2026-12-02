@@ -3,16 +3,16 @@
     "eyebrow": { "en": "CLIENT VOICES", "ru": "ОТЗЫВЫ КЛИЕНТОВ", "el": "ΦΩΝΕΣ ΠΕΛΑΤΩΝ" },
     "title": { "en": "What People Say About Us", "ru": "Что говорят о нас клиенты", "el": "Τι Λένε οι Πελάτες μας" },
     "lead": {
-      "en": "Real reviews from our students and guests, collected through our booking platform and Google.",
-      "ru": "Настоящие отзывы наших учеников и гостей, собранные через платформу онлайн-записи и Google.",
-      "el": "Πραγματικές αξιολογήσεις από τους μαθητές και τους επισκέπτες μας, μέσω της πλατφόρμας κρατήσεων και του Google."
+      "en": "Verified reviews from our students and guests in their original language, synced from our booking platform.",
+      "ru": "Проверенные отзывы наших учеников и гостей на языке оригинала — напрямую из системы записи.",
+      "el": "Πραγματικές αξιολογήσεις από τους μαθητές και τους επισκέπτες μας, μέσω της πλατφόρμας κρατήσεων."
     },
     "avg_rating": 5.0,
     "count": 12,
     "source_note": {
-      "en": "Ratings and reviews are verified through our booking platform and Google Business Profile.",
-      "ru": "Оценки и отзывы проверены через платформу онлайн-записи и профиль Google Business.",
-      "el": "Οι βαθμολογίες και οι αξιολογήσεις επαληθεύονται μέσω της πλατφόρμας κρατήσεων και του προφίλ Google Business."
+      "en": "Verified client reviews synced from SimplyBook.",
+      "ru": "Проверенные отзывы клиентов из системы онлайн-записи SimplyBook.",
+      "el": "Επαληθευμένες αξιολογήσεις πελατών από το SimplyBook."
     }
   },
   "reviews": [
