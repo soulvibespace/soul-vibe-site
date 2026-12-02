@@ -1107,7 +1107,10 @@ function logout() {
       const avatarEl2 = document.getElementById('dashAvatar');
       if (avatarEl2) avatarEl2.textContent = firstName.charAt(0).toUpperCase();
       updateHeaderBtn(firstName);
-    } catch { logout(); }
+    } catch (err) {
+      // Log out only on real 401/403 auth failure, never on transient network/5xx hiccups
+      if (err && (err.status === 401 || err.status === 403)) logout();
+    }
   }
 })();
 
@@ -1137,6 +1140,12 @@ function refreshSubmitButtonLabels() {
 }
 window.addEventListener('svs:langchange', refreshSubmitButtonLabels);
 refreshSubmitButtonLabels();
+window.addEventListener('svs:booking-created', function () {
+  if (isTokenValid(getToken())) {
+    loadBookings(true);
+    loadVibes(true);
+  }
+});
 
 // ── Google Sign-In ─────────────────────────────────────────────────────────────
 async function handleGoogleSignIn(response) {

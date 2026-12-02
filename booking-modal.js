@@ -244,9 +244,20 @@ const BookingModal = (() => {
     if (closeBtn) closeBtn.setAttribute('aria-label', _s('close'));
   }
 
+  function _bindModalChrome() {
+    _modal = _el('bookingModal');
+    _backdrop = _el('bookingModalBackdrop');
+    if (_backdrop) _backdrop.onclick = close;
+    const closeBtn = _el('bookingModalClose');
+    if (closeBtn) closeBtn.onclick = close;
+    _applyChromeLabels();
+    document.removeEventListener('keydown', _onEsc);
+    document.addEventListener('keydown', _onEsc);
+  }
+
   function close() {
-    if (!_modal) return;
-    _modal.hidden = true;
+    const m = _modal || _el('bookingModal');
+    if (m) m.hidden = true;
     document.body.style.overflow = '';
     document.removeEventListener('keydown', _onEsc);
   }
@@ -343,18 +354,35 @@ const BookingModal = (() => {
       <h2 class="bm-title">${_s('choose_class')}</h2>
     </div>`;
     if (pillKeys.length > 1) {
+      const ydIdx = pillKeys.indexOf('yogaday');
+      if (ydIdx > 0) {
+        pillKeys.splice(ydIdx, 1);
+        pillKeys.unshift('yogaday');
+      }
+      const freeText = lang === 'ru' ? 'Бесплатно' : 'Free';
       html += `<div class="bm-filters" role="group">`
         + `<button type="button" class="bm-filter${_svcFilter ? '' : ' active'}" aria-pressed="${!_svcFilter}" onclick="BookingModal._filterServices('')">${allLabel}</button>`
-        + pillKeys.map(k => `<button type="button" class="bm-filter${_svcFilter === k ? ' active' : ''}" aria-pressed="${_svcFilter === k}" onclick="BookingModal._filterServices('${k}')">${_esc(G.label(k, lang))}</button>`).join('')
+        + pillKeys.map(k => {
+            const isYd = k === 'yogaday';
+            const cls = `bm-filter${isYd ? ' bm-filter--yogaday' : ''}${_svcFilter === k ? ' active' : ''}`;
+            const inner = isYd
+              ? `<span class="bm-filter-dot" aria-hidden="true"></span><span>${_esc(G.label(k, lang))}</span><span class="bm-filter-tag">${freeText}</span>`
+              : _esc(G.label(k, lang));
+            return `<button type="button" class="${cls}" aria-pressed="${_svcFilter === k}" onclick="BookingModal._filterServices('${k}')">${inner}</button>`;
+          }).join('')
         + `</div>`;
     }
     {
       html += `<div class="bm-category">
         <div class="bm-services-grid">`;
       for (const s of ordered) {
-        if (_svcFilter && groupOf(s) !== _svcFilter) continue;
+        const g = groupOf(s);
+        if (_svcFilter ? g !== _svcFilter : g === 'yogaday') continue;
         const duration = s.duration ? `${s.duration} ${_s('min')}` : '';
-        const price    = s.price > 0 ? `€${s.price.toFixed(0)}` : _esc(_k('sched_price_dropin', '€' + ((window.SVS_PRICES && SVS_PRICES.dropin_eur) || 20)));
+        const isFreeYd = g === 'yogaday' && !(s.price > 0);
+        const price    = isFreeYd
+          ? (lang === 'ru' ? 'Бесплатно' : 'Free')
+          : (s.price > 0 ? `€${s.price.toFixed(0)}` : _esc(_k('sched_price_dropin', '€' + ((window.SVS_PRICES && SVS_PRICES.dropin_eur) || 20))));
         const imgUrl   = _svcImg(s);
         // Strip HTML + decode entities for clean display
         const rawDesc  = s.description
@@ -1195,6 +1223,7 @@ const BookingModal = (() => {
         booking_id: data.booking?.id != null ? String(data.booking.id) : undefined,
       });
       _renderStep('success');
+      try { window.dispatchEvent(new CustomEvent('svs:booking-created')); } catch (_) {}
     } catch (err) {
       if (btn) { btn.disabled = false; btn.textContent = _k('bm_confirm_btn'); }
       if (errEl) {
@@ -1890,10 +1919,10 @@ const BookingModal = (() => {
         _selectedService = pending.service_id;
         _selectedDate    = pending.date;
         _selectedSlot    = pending.time;
-        // Show modal
-        const modal = document.getElementById('bookingModal');
-        if (modal) modal.hidden = false;
-        document.body.style.overflow = 'hidden';
+        // Show modal and bind close/backdrop/ESC handlers
+    _bindModalChrome();
+    if (_modal) _modal.hidden = false;
+    document.body.style.overflow = 'hidden';
         // If services not loaded yet, load them first then show confirm
         if (!_services) {
           try {
