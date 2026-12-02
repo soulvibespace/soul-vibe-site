@@ -537,6 +537,15 @@
     margin-top: 0.15rem;
   }
 
+  .dash-journal {
+    font-family: 'Work Sans', sans-serif;
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--color-primary);
+    margin: 0.35rem 0 0;
+    line-height: 1.4;
+  }
+
   .dash-logout {
     margin-left: auto;
     display: flex;
@@ -608,20 +617,26 @@
 
   /* Activity bonus (account-activity.js) */
   .act-section { margin-bottom: 2rem; }
-  .act-card { background: var(--card-bg); border: 1.5px solid var(--border); border-radius: 16px; padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: 0.55rem; }
-  .act-lead { font-family: 'Work Sans', sans-serif; font-weight: 600; font-size: 1rem; color: var(--text); margin: 0; line-height: 1.4; }
-  .act-status { font-size: 0.95rem; color: var(--color-primary); font-weight: 600; margin: 0; line-height: 1.45; }
+  .act-card { background: var(--card-bg); border: 1.5px solid var(--border); border-radius: 16px; padding: 1.15rem 1.25rem; display: flex; flex-direction: column; gap: 0.7rem; }
+  .act-top { display: flex; align-items: center; gap: 1.1rem; }
+  .act-ring { position: relative; width: 84px; height: 84px; flex-shrink: 0; }
+  .act-ring svg { width: 84px; height: 84px; display: block; }
+  .act-ring-track { fill: none; stroke: rgba(107, 79, 160, 0.13); stroke-width: 7; }
+  .act-ring-fill { fill: none; stroke: var(--color-primary); stroke-width: 7; stroke-linecap: round; transition: stroke-dashoffset .5s ease; }
+  .act-ring--max .act-ring-fill { stroke: #2f8a4c; }
+  .act-ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; pointer-events: none; }
+  .act-ring-num { font-family: 'Zodiak', serif; font-size: 1.5rem; font-weight: 600; color: var(--color-primary); }
+  .act-ring--max .act-ring-num { color: #2f8a4c; }
+  .act-ring-max { font-family: 'Work Sans', sans-serif; font-size: 0.72rem; font-weight: 600; color: var(--text-muted); margin-top: 0.18rem; }
+  .act-info { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 0.35rem; }
+  .act-lead { font-family: 'Work Sans', sans-serif; font-weight: 600; font-size: 0.98rem; color: var(--text); margin: 0; line-height: 1.38; }
+  .act-status { font-size: 0.9rem; color: var(--color-primary); font-weight: 600; margin: 0; line-height: 1.4; }
   .act-status--max { color: #2f8a4c; }
-  .act-bar { padding: 0.35rem 0 1.45rem; }
-  .act-bar-track { position: relative; height: 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); }
-  .act-bar-fill { position: absolute; inset: 0 auto 0 0; border-radius: 999px; background: var(--color-primary); transition: width .4s ease; }
-  .act-mark { position: absolute; top: -3px; width: 2px; height: 14px; background: var(--border); transform: translateX(-50%); }
-  .act-mark.done { background: var(--card-bg); }
-  .act-mark-label { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 0.72rem; font-weight: 700; color: var(--text-muted); }
-  .act-mark.end .act-mark-label { left: auto; right: 0; transform: none; }
-  .act-mark.done .act-mark-label { color: #2f8a4c; }
-  .act-note { font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin: 0; }
-  .act-rule { font-size: 0.8rem; }
+  .act-tiers { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.2rem; }
+  .act-tier { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.2rem 0.55rem; border-radius: 999px; font-size: 0.74rem; font-weight: 600; background: var(--surface); border: 1px solid var(--border); color: var(--text-muted); }
+  .act-tier.done { background: rgba(47, 138, 76, 0.1); border-color: rgba(47, 138, 76, 0.28); color: #2f8a4c; }
+  .act-note { font-size: 0.84rem; color: var(--text-muted); line-height: 1.5; margin: 0; }
+  .act-rule { font-size: 0.79rem; padding-top: 0.15rem; border-top: 1px solid var(--border); }
 
   /* Date of birth (account-birthday.js) */
   .bday-section { margin-bottom: 2rem; }
@@ -1363,6 +1378,7 @@
             <div>
               <div class="dash-name" id="dashName">—</div>
               <div class="dash-email" id="dashEmail">—</div>
+              <p class="dash-journal" data-i18n="acc_dash_tagline">Your balance journal — classes, rhythm and VIBES in one place</p>
             </div>
             <button class="dash-logout" onclick="logout()" data-action="logout">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
