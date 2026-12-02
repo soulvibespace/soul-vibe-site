@@ -2293,6 +2293,11 @@ Object.assign(SVS_TRANSLATIONS.el, {
 Object.assign(SVS_TRANSLATIONS.en, {
   nav_vibes: 'VIBES',
   footer_vibes: 'VIBES',
+  pv_sum_title:         'VIBES in brief',
+  pv_sum_text:           'With a {{pass}}, you get more VIBES than with a standard top-up for the same amount. Regular visits earn gift VIBES separately.',
+  pv_vibes_link:        'How VIBES work →',
+  pv_days_from_first:   'days from your first visit',
+  pv_rules_note:        'Validity, order of use, freezing, gift VIBES and other rules — on the <a href="/vibes#rules">VIBES</a> page.',
   vb_formula: '1 class',
   vb_days_from_first: 'days from your first visit',
   vb_days_short: 'days from 1st visit',
@@ -2382,6 +2387,11 @@ Object.assign(SVS_TRANSLATIONS.en, {
 Object.assign(SVS_TRANSLATIONS.ru, {
   nav_vibes: 'VIBES',
   footer_vibes: 'VIBES',
+  pv_sum_title:         'VIBES коротко',
+  pv_sum_text:           'С {{pass:ins}} вы получаете больше VIBES, чем при обычном пополнении на ту же сумму. За регулярные посещения студия дарит VIBES отдельно.',
+  pv_vibes_link:        'Как работают VIBES →',
+  pv_days_from_first:   'дней с первого посещения',
+  pv_rules_note:        'Срок действия, порядок списания, заморозка, VIBES в подарок и другие правила — на странице <a href="/vibes#rules">VIBES</a>.',
   vb_formula: '1 занятие',
   vb_days_from_first: 'дней с первого визита',
   vb_days_short: 'дней с 1-го визита',
