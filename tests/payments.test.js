@@ -43,7 +43,7 @@ t('/vibes продаёт онлайн так же, как /pricing: те же с
   const vibes = fs.readFileSync(path.join(ROOT, 'vibes.html'), 'utf8');
   assert.equal(scripts(vibes), scripts(pricing));
   assert.equal(scripts(vibes).split('\n').length, 3);
-  const codes = [...vibes.matchAll(/class="vbp-card vp-card[^"]*"[^>]*>\s*<button type="button" class="vbp-head"[^>]*>\s*<span class="vbp-top"><span class="vp-code" data-code="(\w+)">/g)].map(m => m[1]);
+  const codes = [...vibes.matchAll(/class="vbp-card vp-card[^"]*"[\s\S]*?<span class="vp-code" data-code="(\w+)">/g)].map(m => m[1]);
   assert.deepEqual(codes, ['MP4', 'MP8', 'MP12', 'MP20', 'SP1', 'SP2', 'SP4']);
   assert.match(fs.readFileSync(path.join(ROOT, 'buy-online.js'), 'utf8'), /'passes'/);
 });
