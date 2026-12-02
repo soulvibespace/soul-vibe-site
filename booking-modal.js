@@ -105,6 +105,7 @@ const BookingModal = (() => {
 
   // DOM refs
   let _modal, _backdrop;
+  let _directService = false;
 
   function _el(id) { return document.getElementById(id); }
 
@@ -178,6 +179,7 @@ const BookingModal = (() => {
 
     // Reset state
     _selectedService = serviceId;
+    _directService = !!(serviceId && (!date || !time));
     _selectedDate = date || null;
     _selectedSlot = time || null;
     _currentMonth = date ? new Date(date + 'T00:00:00') : new Date();
@@ -230,11 +232,27 @@ const BookingModal = (() => {
       return;
     }
 
-    // Load and render
-    await _renderStep('services');
+    // Direct class click (e.g. from /classes or homepage carousel): skip the full 30-class list
     if (serviceId) {
+      if (!_services) {
+        const body = _el('bookingModalBody');
+        if (body) body.innerHTML = `<div class="bm-loading"><div class="bm-spinner"></div></div>`;
+        try {
+          const token = _getToken();
+          const res = await fetch(`${API_BASE}/api/booking/services`, {
+            headers: token ? { 'Authorization': `Bearer ${token}` } : {}
+          });
+          const data = await res.json();
+          _services = data.services || [];
+          _servicesApiOrder = data.order || null;
+        } catch(e) { _services = []; }
+      }
       await _selectService(serviceId);
+      return;
     }
+
+    // Load and render all classes
+    await _renderStep('services');
   }
 
   // Accessible names of the static modal markup, in the page language.
@@ -474,17 +492,38 @@ const BookingModal = (() => {
     const serviceName = service ? _esc(_svcName(service)) : '';
     const lang = _lang();
 
-    const backLabel = lang === 'ru' ? '← Назад' : lang === 'el' ? '← Πίσω' : '← Back';
+    const backLabel = lang === 'ru' ? '← Все занятия' : lang === 'el' ? '← Όλα τα μαθήματα' : '← All classes';
     const chooseLabel = lang === 'ru' ? 'Выберите дату' : lang === 'el' ? 'Επιλέξτε ημέρα' : 'Choose a date';
     const slotsLabel = lang === 'ru' ? 'Доступное время' : lang === 'el' ? 'Διαθέσιμες ώρες' : 'Available times';
     const isList = _viewMode !== 'calendar';
     const toggle = `<button type="button" class="bm-view-toggle" id="bmViewToggle" onclick="BookingModal._toggleView()"
         aria-pressed="${isList ? 'false' : 'true'}">${_esc(_t(isList ? SCH.to_cal : SCH.to_list))}</button>`;
 
+    const isYd = !!(service && (window.SVSServicesFilter?.groupOf?.(service) === 'yogaday' || /yoga\s*day|13\.12/i.test(service.name || '')));
+    const metaParts = [];
+    if (service?.duration) metaParts.push(`${service.duration} ${_s('min')}`);
+    if (isYd) {
+      metaParts.push(_t({ en: 'Free · Yoga Day', ru: 'Бесплатно · Yoga Day', el: 'Δωρεάν · Yoga Day' }));
+    } else if (service?.price > 0) {
+      metaParts.push(`€${Number(service.price).toFixed(0)}`);
+    } else if (service) {
+      metaParts.push(_t({ en: 'Class Pass or drop-in', ru: 'По абонементу или разово', el: 'Με κάρτα ή μεμονωμένο' }));
+    }
+    const thumbHtml = service?.picture
+      ? `<img class="bm-class-thumb" src="${_esc(service.picture)}" alt="" loading="lazy" onerror="this.style.display='none'">`
+      : '';
+    const backRow = _directService
+      ? ''
+      : `<div class="bm-schedule-nav"><button type="button" class="bm-back-btn" onclick="BookingModal._goBack()">${backLabel}</button></div>`;
+
     const head = `
-      <div class="bm-schedule-header">
-        <button class="bm-back-btn" onclick="BookingModal._goBack()">${backLabel}</button>
-        <div class="bm-selected-service">${serviceName}</div>
+      ${backRow}
+      <div class="bm-class-summary${isYd ? ' bm-class-summary--yd' : ''}">
+        ${thumbHtml}
+        <div class="bm-class-summary-text">
+          <div class="bm-selected-service">${serviceName}</div>
+          ${metaParts.length ? `<div class="bm-class-summary-meta">${_esc(metaParts.join(' · '))}</div>` : ''}
+        </div>
       </div>`;
 
     if (isList) {
@@ -573,17 +612,25 @@ const BookingModal = (() => {
     }
     if (!_listShown) _listShown = LIST_PAGE;
     const shown = dates.slice(0, _listShown);
+    const todayISO = _fmtISO(_todayMidnight());
+    const tom = _todayMidnight(); tom.setDate(tom.getDate() + 1);
+    const tomISO = _fmtISO(tom);
     let html = `<p class="bm-date-hint">${_esc(_t(SCH.list_hint))}</p><ul class="bm-date-rows">`;
     for (const x of shown) {
       const label = _listDateLabel(x.date);
+      const dayTag = x.date === todayISO
+        ? `<span class="bm-day-tag">${_esc(_t({ en: 'Today', ru: 'Сегодня', el: 'Σήμερα' }))}</span>`
+        : x.date === tomISO
+        ? `<span class="bm-day-tag">${_esc(_t({ en: 'Tomorrow', ru: 'Завтра', el: 'Αύριο' }))}</span>`
+        : '';
       html += `<li class="bm-date-row${_selectedDate === x.date ? ' bm-date-row--sel' : ''}">
-          <span class="bm-date-label">${_esc(label)}</span>
+          <span class="bm-date-label"><span>${_esc(label)}</span>${dayTag}</span>
           <span class="bm-date-times">`
         + x.times.map(t => {
             const sel = _selectedDate === x.date && _selectedSlot === t;
             const aria = _t(SCH.time_aria).replace('{d}', label).replace('{t}', t.slice(0, 5));
             return `<button type="button" class="bm-slot bm-time-pill${sel ? ' bm-slot-selected' : ''}" aria-label="${_esc(aria)}"
-              onclick="BookingModal._pickListSlot('${x.date}','${t}')">${t.slice(0, 5)}</button>`;
+              onclick="BookingModal._pickListSlot('${x.date}','${t}')"><span>${t.slice(0, 5)}</span><span class="bm-time-arrow" aria-hidden="true">→</span></button>`;
           }).join('')
         + `</span></li>`;
     }
@@ -1123,23 +1170,26 @@ const BookingModal = (() => {
 
     const labels = {
       confirm: { en: _k('bm_confirm_btn'), ru: _k('bm_confirm_btn'), el: _k('bm_confirm_btn') },
-      back:    { en: '← Back', ru: '← Назад', el: '← Πίσω' },
+      back:    { en: '← Change time', ru: '← Другое время', el: '← Αλλαγή ώρας' },
       booking: { en: _k('bm_your_booking'), ru: _k('bm_your_booking'), el: _k('bm_your_booking') },
       class:   { en: 'Class', ru: 'Занятие', el: 'Μάθημα' },
       date:    { en: 'Date', ru: 'Дата', el: 'Ημερομηνία' },
       time:    { en: 'Time', ru: 'Время', el: 'Ώρα' },
     };
     const L = (k) => labels[k]?.[lang] || labels[k]?.en;
+    const confirmThumb = service?.picture
+      ? `<img class="bm-confirm-thumb" src="${_esc(service.picture)}" alt="" onerror="this.style.display='none'">`
+      : '';
 
     body.innerHTML = `
       <div class="bm-confirm-header">
-        <button class="bm-back-btn" onclick="BookingModal._goToSchedule()">${L('back')}</button>
+        <button type="button" class="bm-back-btn" onclick="BookingModal._goToSchedule()">${L('back')}</button>
         <h2 class="bm-title">${L('booking')}</h2>
       </div>
       <div class="bm-confirm-card">
-        <div class="bm-confirm-row">
-          <span class="bm-confirm-label">${L('class')}</span>
-          <span class="bm-confirm-value">${_esc(_svcName(service))}</span>
+        <div class="bm-confirm-class-head">
+          ${confirmThumb}
+          <div class="bm-confirm-class-name">${_esc(_svcName(service))}</div>
         </div>
         <div class="bm-confirm-row">
           <span class="bm-confirm-label">${L('date')}</span>

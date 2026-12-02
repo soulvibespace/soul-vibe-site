@@ -283,6 +283,22 @@
 
     /* Info column */
     .card-info { min-width: 0; }
+    .card-info-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+    .card-thumb {
+      width: 58px;
+      height: 58px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: var(--bg-soft, #f4f1ea);
+      border: 1px solid var(--border);
+    }
+    .card-info-text { min-width: 0; flex: 1 1 auto; }
     .card-name {
       font-family: var(--font-serif);
       font-size: 1rem;
@@ -437,8 +453,13 @@
       .card-cta .card-price { flex: 1 1 auto; min-width: 0; }
       .card-cta .card-book-btn { flex: 0 0 auto; padding: 0 20px; }
       .card-name { font-size: .95rem; }
+      .card-info-row { gap: 10px; align-items: flex-start; }
+      .card-thumb { width: 48px; height: 48px; border-radius: 10px; }
       .filter-label { display: none; }
       .schedule-filters { gap: 8px; }
+      /* Keep floating WhatsApp clear of the right-aligned Book buttons */
+      .svs-wa { right: auto !important; left: 14px !important; bottom: 72px !important; }
+      .schedule-grid { padding-bottom: 72px; }
     }
   
     /* ── Drop-in price in plain words (was "€20*" with a hover tooltip) ── */
@@ -798,14 +819,6 @@
           <div class="filter-pills" id="catPills">
             <button class="filter-pill active" data-cat="">All</button>
           </div>
-        </div>
-
-        <!-- Instructor dropdown -->
-        <div class="filter-group">
-          <span class="filter-label" data-i18n="schedule_filter_inst">Instructor</span>
-          <select class="filter-select" id="instructorSelect" aria-label="Filter by instructor">
-            <option value="">All instructors</option>
-          </select>
         </div>
       </div>
 
@@ -1251,39 +1264,9 @@
     }
     window.fetchSchedule = fetchSchedule; // used by the inline "Try again" button
 
-    // ── Populate instructor dropdown ─────────────────────────────
-    function populateInstructorSelect(instructors) {
-      const prev = instSelect.value || _activeUnit;
-      // Only real people: SimplyBook resources like "Hatha Yoga (rus)" or
-      // "Soul Vibe Space LTD" are not teachers and are not shown on the site.
-      const isPerson = window.svsIsPersonName || (() => true);
-      instructors = (instructors || []).filter(u => isPerson(u.name));
-
-      // Keep only instructors who have slots in the shown period
-      const activeIds = new Set(_allSlots.map(s => String(s.unit_id)).filter(Boolean));
-      _allSlots.forEach(s => (s.unit_ids || []).forEach(uid => activeIds.add(String(uid))));
-
-      const active = instructors.filter(u => activeIds.has(String(u.id)));
-      active.sort((a, b) => a.name.localeCompare(b.name));
-
-      instSelect.innerHTML = `<option value="">${t('schedule_all_instructors')}</option>`;
-      for (const u of active) {
-        const opt = document.createElement('option');
-        opt.value = u.id;
-        opt.textContent = u.name;
-        instSelect.appendChild(opt);
-      }
-
-      // A filter with a single teacher is useless — hide it.
-      const grp = instSelect.closest('.filter-group');
-      if (grp) grp.hidden = active.length < 2;
-
-      if (prev && active.find(u => String(u.id) === prev)) {
-        instSelect.value = prev;
-        _activeUnit = prev;
-      } else {
-        _activeUnit = '';
-      }
+    // ── Populate instructor dropdown (disabled — no instructor picker) ──
+    function populateInstructorSelect() {
+      _activeUnit = '';
     }
 
     // ── Fetch & render categories (once) ────────────────────────
@@ -1391,7 +1374,7 @@
     function resetFilters() {
       _activeCat = '';
       _activeUnit = '';
-      instSelect.value = '';
+      if (instSelect) instSelect.value = '';
       updateCatPills();
       render();
     }
@@ -1676,6 +1659,10 @@
         ? { en: 'Past', ru: 'Прошло', el: 'Πέρασε' }[lang]
         : { en: 'Book', ru: 'Записаться', el: 'Κράτηση' }[lang];
 
+      const thumbHtml = s.service_picture
+        ? `<img class="card-thumb" src="${escapeHtml(s.service_picture)}" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'">`
+        : '';
+
       return `
         <div class="slot-card">
           <div class="card-time">
@@ -1684,10 +1671,15 @@
             <span class="card-time-dur">${durLabel}</span>
           </div>
           <div class="card-info">
-            <div class="card-name" title="${escapeHtml(info.title)}">${escapeHtml(info.title)}</div>
-            <div class="card-meta">
-              ${teacher ? `<span class="card-instructor">${avatarHtml}${escapeHtml(teacher)}</span>` : ''}
-              ${catLabel ? `<span class="card-category-badge">${catLabel}</span>` : ''}
+            <div class="card-info-row">
+              ${thumbHtml}
+              <div class="card-info-text">
+                <div class="card-name" title="${escapeHtml(info.title)}">${escapeHtml(info.title)}</div>
+                <div class="card-meta">
+                  ${teacher ? `<span class="card-instructor">${avatarHtml}${escapeHtml(teacher)}</span>` : ''}
+                  ${catLabel ? `<span class="card-category-badge">${catLabel}</span>` : ''}
+                </div>
+              </div>
             </div>
           </div>
           <div class="card-cta">
@@ -1753,15 +1745,17 @@
       fetchSchedule();
     }));
 
-    instSelect.addEventListener('change', () => {
-      _activeUnit = instSelect.value;
-      render();
-    });
+    if (instSelect) {
+      instSelect.addEventListener('change', () => {
+        _activeUnit = instSelect.value;
+        render();
+      });
+    }
 
     // Re-render on language change (i18n.js dispatches `svs:langchange` on window)
     function onLang() {
       rebuildCatPills();
-      if (instSelect.options[0]) instSelect.options[0].textContent = t('schedule_all_instructors');
+      if (instSelect && instSelect.options[0]) instSelect.options[0].textContent = t('schedule_all_instructors');
       if (skeleton && skeleton.style.display !== 'none' && skeleton.isConnected) { updateNavLabel(); return; }
       render();
     }
