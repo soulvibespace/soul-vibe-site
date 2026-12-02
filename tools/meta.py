@@ -25,15 +25,15 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEFAULT_BASE = 'https://soul-vibe-space.netlify.app'
+DEFAULT_BASE = 'https://app.soulvibespace.com'
 NETLIFY_BASE = 'https://soul-vibe-space.netlify.app'  # технический адрес Netlify (не меняется)
 CANONICAL = False  # TODO(домен): включить после переноса soulvibespace.com
 SKIP = {'auth-callback.html', 'payment.html'}
-DEFAULT_IMAGE = '/images/hero.webp'
+DEFAULT_IMAGE = '/images/og-hero.jpg'
 IMAGES = {
-    'reviews.html': '/images/studio-entrance.webp',
-    'about.html': '/images/studio-entrance.webp',
-    'gift-certificates.html': '/images/gift-hero-960.webp',
+    'reviews.html': '/images/og-studio.jpg',
+    'about.html': '/images/og-studio.jpg',
+    'gift-certificates.html': '/images/og-gift.jpg',
 }
 
 START, END = '<!-- meta:start -->', '<!-- meta:end -->'
@@ -68,6 +68,9 @@ def block(fname, src, base):
         f'<meta property="og:description" content="{desc}" />',
         f'<meta property="og:url" content="{url}" />',
         f'<meta property="og:image" content="{img}" />',
+        '<meta property="og:image:type" content="image/jpeg" />',
+        '<meta property="og:image:width" content="1200" />',
+        '<meta property="og:image:height" content="630" />',
         '<meta property="og:locale" content="en_US" />',
         '<meta property="og:locale:alternate" content="ru_RU" />',
         # el_GR paused; translations preserved in i18n.js

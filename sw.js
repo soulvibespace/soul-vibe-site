@@ -15,7 +15,7 @@
 
 var VERSION = '__SVS_SW_VERSION__';
 var SHELL = 'svs-shell-' + VERSION;      // офлайн-заглушка и иконки, обновляется с каждой сборкой
-var STATIC = 'svs-static-v1';            // неизменная статика (адреса с ?v= и картинки)
+var STATIC = 'svs-static-' + VERSION;    // статика с ?v= и картинки; при новой сборке старый кэш сбрасывается
 var OFFLINE_URL = '/app/offline.html';
 var SHELL_FILES = [OFFLINE_URL, '/images/app/icon-192.png', '/images/logo-icon.png'];
 var STATIC_LIMIT = 150;
