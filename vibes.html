@@ -219,45 +219,40 @@
       .vb-final .vb-cta { width: 100%; }
       .vb-hide-xs { display: none; }
     }
-    /* Hero: фирменный блок — крем, шёлковые волны (шалфей сверху справа, лаванда снизу слева) */
-    .vb-hero--brand { position: relative; overflow: hidden; isolation: isolate; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center;
-      background: linear-gradient(160deg, #fbf7ef 0%, #f6efe3 55%, #f3ecf6 100%); border-color: color-mix(in srgb, #c9b89a 35%, var(--border)); }
-    .vb-hero--brand > * { min-width: 0; position: relative; z-index: 1; }
-    .vb-wave { position: absolute !important; z-index: 0 !important; pointer-events: none; }
-    .vb-wave--sage { top: 0; right: 0; width: min(64%, 700px); height: 58%;
-      -webkit-mask-image: radial-gradient(120% 110% at 100% 0%, #000 45%, transparent 78%); mask-image: radial-gradient(120% 110% at 100% 0%, #000 45%, transparent 78%); }
-    .vb-wave--lav { bottom: 0; left: 0; width: min(70%, 720px); height: 52%;
-      -webkit-mask-image: radial-gradient(120% 110% at 0% 100%, #000 45%, transparent 78%); mask-image: radial-gradient(120% 110% at 0% 100%, #000 45%, transparent 78%); }
+    /* Hero: без рамки и чужого фона — в одном ритме с остальной страницей */
+    .vb-hero--brand { position: relative; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center;
+      padding: 8px 0 36px; background: transparent; border: none; border-radius: 0; border-bottom: 1px solid var(--border); }
+    .vb-hero--brand > * { min-width: 0; }
+    .vb-wave { display: none; }
     .vb-title { overflow-wrap: break-word; }
-    .vb-hero--brand .vb-title--big { hyphens: manual; margin-bottom: 18px; line-height: 1.02; font-size: clamp(2.3rem, 5.2vw, 3.9rem); max-width: 14ch; }
-    .vb-title-brand { display: block; font-size: 1.45em; color: var(--accent); letter-spacing: -.01em; line-height: .95; margin-bottom: .08em; }
+    .vb-hero--brand .vb-title--big { hyphens: manual; margin-bottom: 12px; line-height: 1.08; font-size: clamp(1.85rem, 3.4vw, 2.65rem); font-weight: 400; color: #2d352e; max-width: 17ch; }
+    .vb-hero--brand .vb-lead { margin: 0 0 18px; font-size: .98rem; line-height: 1.55; max-width: 50ch; color: var(--text-secondary); }
+    .vb-wordmark { display: block; width: clamp(240px, 31vw, 390px); max-width: 100%; height: auto; margin-bottom: 14px; }
     .vb-title-line { display: block; }
     .vb-formula { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin: 0; padding: 10px 18px 10px 14px; border-radius: 999px;
-      background: rgba(255, 255, 255, .78); border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border));
-      box-shadow: 0 6px 20px color-mix(in srgb, var(--accent) 12%, transparent); font-size: 1rem; color: var(--text-primary); }
+      background: var(--surface); border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border)); font-size: 1rem; color: var(--text-primary); }
     .vb-formula .lt { --lt-2: var(--accent); width: 26px; flex: 0 0 26px; }
     .vb-formula strong { font-family: var(--font-serif); font-weight: 400; font-size: 1.35rem; color: var(--accent); white-space: nowrap; }
     .vb-formula-eq { font-family: var(--font-serif); font-size: 1.3rem; color: var(--text-secondary); }
     .vb-hero--brand .vb-cta { margin-top: 22px; }
     .vb-pts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-    .vb-pt { display: flex; align-items: center; gap: 12px; padding: 12px 16px 12px 12px; border-radius: 16px; font-size: .98rem; line-height: 1.35; color: var(--text-primary);
-      background: rgba(255, 255, 255, .66); border: 1px solid rgba(255, 255, 255, .9); box-shadow: 0 4px 18px rgba(80, 60, 120, .08);
-      -webkit-backdrop-filter: blur(10px) saturate(1.2); backdrop-filter: blur(10px) saturate(1.2); }
+    .vb-pt { display: flex; align-items: center; gap: 12px; padding: 14px 18px 14px 14px; border-radius: 16px; font-size: .98rem; line-height: 1.35; color: var(--text-primary);
+      background: var(--surface); border: 1px solid var(--border); }
     .vb-pt-ic { flex: 0 0 38px; width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; color: var(--accent);
-      background: color-mix(in srgb, var(--accent) 12%, #fff); }
+      background: color-mix(in srgb, var(--accent) 10%, var(--surface)); }
     @media (max-width: 1000px) { .vb-hero--brand { grid-template-columns: minmax(0, 1fr); gap: 22px; } }
     @media (max-width: 720px) {
-      .vb-hero--brand { padding: 22px 18px 20px; gap: 16px; }
-      .vb-hero--brand .vb-title.vb-title--big { font-size: clamp(2rem, 9vw, 2.5rem); margin-bottom: 14px; }
-      .vb-wave--sage { width: 78%; height: 150px; opacity: .8; }
-      .vb-wave--lav { width: 100%; height: 150px; opacity: .7; }
+      .vb-hero--brand { padding: 4px 0 24px; gap: 16px; }
+      .vb-hero--brand .vb-title.vb-title--big { font-size: clamp(1.65rem, 7.2vw, 2.15rem); margin-bottom: 10px; }
+      .vb-hero--brand .vb-lead { font-size: .92rem; margin-bottom: 14px; }
+      .vb-wordmark { width: clamp(220px, 68vw, 300px); margin-bottom: 10px; }
       .vb-formula { gap: 4px 8px; padding: 8px 14px 8px 10px; font-size: .92rem; }
       .vb-formula strong { font-size: 1.15rem; } .vb-formula-eq { font-size: 1.1rem; } .vb-formula .lt { width: 22px; flex-basis: 22px; }
       .vb-hero--brand .vb-cta { margin-top: 16px; gap: 8px; flex-wrap: nowrap; }
       .vb-hero--brand .vb-cta .btn { flex: 1 1 auto; min-width: 0; padding: 12px 10px; font-size: .74rem; letter-spacing: .03em; justify-content: center; white-space: normal; text-align: center; line-height: 1.2; }
       .vb-hero--brand .vb-cta .btn-primary { flex-grow: 1.4; }
       .vb-pts { gap: 8px; order: 2; }
-      .vb-pt { padding: 8px 12px 8px 8px; font-size: .9rem; border-radius: 13px; gap: 10px; }
+      .vb-pt { padding: 10px 14px 10px 10px; font-size: .9rem; border-radius: 13px; gap: 10px; }
       .vb-pt-ic { flex-basis: 32px; width: 32px; height: 32px; border-radius: 9px; }
       .vb-pt-ic svg { width: 18px; height: 18px; }
     }
@@ -355,7 +350,7 @@
     .vb-scale-mark--2 { grid-column: 8 / span 3; grid-row: 1; justify-self: end; border-left: 0; border-right: 2px solid var(--accent); padding: 0 6px 0 0; color: var(--accent); font-weight: 600; }
     .vb-scale-n { margin: 2px 0 0; grid-row: 3; text-align: center; font-size: .78rem; font-weight: 700; color: var(--text-secondary); }
   </style>
-  <!-- FAQ для поисковиков: тексты = видимые вопросы «Ещё о VIBES» (EN, без правил) на странице. Цифры — токены %%…%% (tools/prices.py). -->
+  <!-- FAQ для поисковиков: тексты = видимые вопросы «Частые вопросы о VIBES» (EN, без правил) на странице. Цифры — токены %%…%% (tools/prices.py). -->
   <script type="application/ld+json">
 {
     "@context": "https://schema.org",
@@ -363,18 +358,66 @@
     "mainEntity": [
         {
             "@type": "Question",
-            "name": "Gifts for a friend and your birthday",
+            "name": "What are VIBES?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Bring a friend who’s new to the studio and get %%bonus.friend%% gift VIBES. Just tell the administrator. On your birthday, %%bonus.birthday%% gift VIBES are added automatically if your date of birth is saved in your personal account."
+                "text": "VIBES are your personal studio balance at Soul Vibe Space. Every regular class costs %%class%% VIBES. Top up your balance or buy a Class Pass so each class costs less."
             }
         },
         {
             "@type": "Question",
-            "name": "Co-working",
+            "name": "How is a Class Pass different from a standard top-up?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Between classes, co-working is free if you have more than %%class%% VIBES. Otherwise, co-working rates apply."
+                "text": "With a standard top-up at the studio, %%topup%% gives you 1 VIBE, so a regular class costs %%dropin%%. With a Class Pass or Starter Pack, you get extra VIBES for the same money — saving up to %%MP20.save%% per class."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "How do I buy a Class Pass or top up my balance?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Pick any Class Pass or Starter Pack right here on this page and pay online by card — the VIBES land in your balance straight away. You can also buy a pass or top up by any amount at the studio reception."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Which classes can I use VIBES for, and when are they taken?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "One balance covers regular group classes on our schedule (%%class%% VIBES per class). We only take VIBES when you arrive at the studio — never when you book. Special events and workshops have their own price."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "When does a Class Pass start, and do VIBES expire?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The validity period of a Class Pass or Starter Pack starts from your first visit, not from the purchase date. VIBES from a pass stay active for its validity period. Gift VIBES never expire."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "How do I get gift VIBES?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Come to 4–9 classes in a calendar month for +10 gift VIBES, or 10+ classes for +20 gift VIBES. They land on the 1st of the next month. Bring a friend who’s new to the studio for %%bonus.friend%% gift VIBES (just tell the administrator). On your birthday, %%bonus.birthday%% gift VIBES land automatically if a date of birth is saved in the personal account."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Can I freeze a Class Pass or cancel a booking?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Request a freeze of up to %%freeze%% days in your personal account. Cancelling a class booking is free — please cancel early so someone else can take the spot."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "What if I don’t have enough VIBES?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Top up your balance at the studio by any amount, or pay for the class at the studio without using VIBES."
             }
         },
         {
@@ -387,18 +430,18 @@
         },
         {
             "@type": "Question",
-            "name": "Do VIBES expire?",
+            "name": "How does free co-working work?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "VIBES from a Class Pass or Starter Pack are valid for its period, which starts from your first visit. Gift VIBES never expire."
+                "text": "Between classes, co-working is free if you have more than %%class%% VIBES. Otherwise, co-working rates apply."
             }
         },
         {
             "@type": "Question",
-            "name": "What if I don’t have enough VIBES?",
+            "name": "Can I share or transfer my Class Pass?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Top up your balance at the studio by any amount or pay for the class at the studio without using VIBES."
+                "text": "A Class Pass is personal and cannot be transferred to another person. To gift classes to someone, choose a gift certificate."
             }
         }
     ]
@@ -489,7 +532,8 @@
         <svg class="vb-wave vb-wave--sage" viewBox="0 0 640 300" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><linearGradient id="vbWs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c4d6c7"/><stop offset=".5" stop-color="#8fb096"/><stop offset="1" stop-color="#5f8a6a"/></linearGradient><linearGradient id="vbWsf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c4d6c7" stop-opacity=".4"/><stop offset=".55" stop-color="#8fb096" stop-opacity=".5"/><stop offset="1" stop-color="#5f8a6a" stop-opacity=".38"/></linearGradient></defs><path d="M0 55 C 200 5, 380 188, 640 35 L 640 89 C 380 258, 200 67, 0 117 Z" fill="url(#vbWsf)"/><g fill="none" stroke="url(#vbWs)" stroke-width="1.1" stroke-linecap="round"><path d="M0 40 C 200 -10, 380 150, 640 20" stroke-opacity="0.18"/><path d="M0 43 C 200 -4, 380 152, 640 23" stroke-opacity="0.21"/><path d="M0 46 C 200 -0, 380 156, 640 25" stroke-opacity="0.25"/><path d="M0 50 C 200 7, 380 156, 640 28" stroke-opacity="0.31"/><path d="M0 53 C 200 9, 380 161, 640 30" stroke-opacity="0.37"/><path d="M0 56 C 200 17, 380 161, 640 33" stroke-opacity="0.43"/><path d="M0 59 C 200 18, 380 168, 640 35" stroke-opacity="0.49"/><path d="M0 62 C 200 27, 380 167, 640 38" stroke-opacity="0.55"/><path d="M0 66 C 200 27, 380 175, 640 40" stroke-opacity="0.60"/><path d="M0 69 C 200 36, 380 173, 640 43" stroke-opacity="0.64"/><path d="M0 72 C 200 34, 380 182, 640 46" stroke-opacity="0.66"/><path d="M0 75 C 200 43, 380 181, 640 48" stroke-opacity="0.68"/><path d="M0 78 C 200 41, 380 191, 640 51" stroke-opacity="0.68"/><path d="M0 82 C 200 49, 380 191, 640 53" stroke-opacity="0.66"/><path d="M0 85 C 200 47, 380 201, 640 56" stroke-opacity="0.64"/><path d="M0 88 C 200 54, 380 201, 640 58" stroke-opacity="0.60"/><path d="M0 91 C 200 51, 380 211, 640 61" stroke-opacity="0.55"/><path d="M0 94 C 200 58, 380 213, 640 64" stroke-opacity="0.49"/><path d="M0 98 C 200 56, 380 223, 640 66" stroke-opacity="0.43"/><path d="M0 101 C 200 60, 380 226, 640 69" stroke-opacity="0.37"/><path d="M0 104 C 200 59, 380 235, 640 71" stroke-opacity="0.31"/><path d="M0 107 C 200 62, 380 239, 640 74" stroke-opacity="0.25"/><path d="M0 110 C 200 62, 380 247, 640 76" stroke-opacity="0.21"/><path d="M0 114 C 200 64, 380 253, 640 79" stroke-opacity="0.18"/></g></svg>
         <svg class="vb-wave vb-wave--lav" viewBox="0 0 640 300" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><linearGradient id="vbWl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6b4fa0"/><stop offset=".5" stop-color="#a58fd0"/><stop offset="1" stop-color="#d9cdee"/></linearGradient><linearGradient id="vbWlf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6b4fa0" stop-opacity=".4"/><stop offset=".55" stop-color="#a58fd0" stop-opacity=".5"/><stop offset="1" stop-color="#d9cdee" stop-opacity=".38"/></linearGradient></defs><path d="M0 185 C 230 95, 420 288, 640 205 L 640 259 C 420 358, 230 157, 0 247 Z" fill="url(#vbWlf)"/><g fill="none" stroke="url(#vbWl)" stroke-width="1.1" stroke-linecap="round"><path d="M0 170 C 230 80, 420 250, 640 190" stroke-opacity="0.18"/><path d="M0 173 C 230 86, 420 252, 640 193" stroke-opacity="0.21"/><path d="M0 176 C 230 90, 420 256, 640 195" stroke-opacity="0.25"/><path d="M0 180 C 230 97, 420 256, 640 198" stroke-opacity="0.31"/><path d="M0 183 C 230 99, 420 261, 640 200" stroke-opacity="0.37"/><path d="M0 186 C 230 107, 420 261, 640 203" stroke-opacity="0.43"/><path d="M0 189 C 230 108, 420 268, 640 205" stroke-opacity="0.49"/><path d="M0 192 C 230 117, 420 267, 640 208" stroke-opacity="0.55"/><path d="M0 196 C 230 117, 420 275, 640 210" stroke-opacity="0.60"/><path d="M0 199 C 230 126, 420 273, 640 213" stroke-opacity="0.64"/><path d="M0 202 C 230 124, 420 282, 640 216" stroke-opacity="0.66"/><path d="M0 205 C 230 133, 420 281, 640 218" stroke-opacity="0.68"/><path d="M0 208 C 230 131, 420 291, 640 221" stroke-opacity="0.68"/><path d="M0 212 C 230 139, 420 291, 640 223" stroke-opacity="0.66"/><path d="M0 215 C 230 137, 420 301, 640 226" stroke-opacity="0.64"/><path d="M0 218 C 230 144, 420 301, 640 228" stroke-opacity="0.60"/><path d="M0 221 C 230 141, 420 311, 640 231" stroke-opacity="0.55"/><path d="M0 224 C 230 148, 420 313, 640 234" stroke-opacity="0.49"/><path d="M0 228 C 230 146, 420 323, 640 236" stroke-opacity="0.43"/><path d="M0 231 C 230 150, 420 326, 640 239" stroke-opacity="0.37"/><path d="M0 234 C 230 149, 420 335, 640 241" stroke-opacity="0.31"/><path d="M0 237 C 230 152, 420 339, 640 244" stroke-opacity="0.25"/><path d="M0 240 C 230 152, 420 347, 640 246" stroke-opacity="0.21"/><path d="M0 244 C 230 154, 420 353, 640 249" stroke-opacity="0.18"/></g></svg>
         <div class="vb-hero-main">
-          <h1 class="vb-title vb-title--big" id="vbTitle"><span class="vb-title-brand">VIBES.</span> <span class="vb-title-line" data-i18n="vb_h1">Your balance for every class.</span></h1>
+          <h1 class="vb-title vb-title--big" id="vbTitle"><img class="vb-wordmark" src="images/vibes-wordmark.svg" alt="VIBES" width="882" height="240" decoding="async" /><span class="vb-title-line" data-i18n="vb_h1">Your balance for every class.</span></h1>
+          <p class="vb-lead" data-i18n="vb_lead">VIBES are your balance at Soul Vibe Space — one balance for all regular classes. Buy a Class Pass to get more VIBES for your money, and earn gift VIBES for regular practice.</p>
           <p class="vb-formula"><span class="lt lt--2" aria-hidden="true"></span><strong>%%class%% VIBES</strong><span class="vb-formula-eq" aria-hidden="true">=</span><span data-i18n="vb_formula">1 regular class</span></p>
           <div class="vb-cta">
             <a href="#passes" class="btn btn-primary" data-i18n="vb_cta_pass">Choose a Class Pass</a>
@@ -726,29 +770,53 @@
         </div>
       </section>
 
-      <!-- ── ЕЩЁ О VIBES ── -->
+      <!-- ── ЧАСТЫЕ ВОПРОСЫ О VIBES ── -->
       <section class="vb-section" id="faq" aria-labelledby="vbFaqTitle">
-        <h2 class="vb-h2" id="vbFaqTitle" data-i18n="vb_faq_title">More about VIBES</h2>
+        <h2 class="vb-h2" id="vbFaqTitle" data-i18n="vb_faq_title">VIBES FAQ</h2>
         <div class="vp-faq">
-          <details>
-            <summary data-i18n="vb_more_gifts_q">Gifts for a friend and your birthday</summary>
-            <div class="vp-faq-a" data-i18n="vb_more_gifts_a">Bring a friend who’s new to the studio and get %%bonus.friend%% gift VIBES. Just tell the administrator. On your birthday, %%bonus.birthday%% gift VIBES are added automatically if your date of birth is saved in your <a href="/account">personal account</a>.</div>
+          <details open>
+            <summary data-i18n="vb_faq_what_q">What are VIBES?</summary>
+            <div class="vp-faq-a" data-i18n="vb_faq_what_a">VIBES are your personal studio balance at Soul Vibe Space. Every regular class costs %%class%% VIBES. Top up your balance or buy a Class Pass so each class costs less.</div>
           </details>
           <details>
-            <summary data-i18n="vb_more_cowork_q">Co-working</summary>
-            <div class="vp-faq-a" data-i18n="vb_more_cowork_a">Between classes, co-working is free if you have more than %%class%% VIBES. Otherwise, <a href="/rental#coworking">co-working rates</a> apply.</div>
+            <summary data-i18n="vb_faq_diff_q">How is a Class Pass different from a standard top-up?</summary>
+            <div class="vp-faq-a" data-i18n="vb_faq_diff_a">With a standard top-up at the studio, %%topup%% gives you 1 VIBE, so a regular class costs %%dropin%%. With a Class Pass or Starter Pack, you get extra VIBES for the same money — saving up to %%MP20.save%% per class.</div>
+          </details>
+          <details>
+            <summary data-i18n="vb_faq_buy_q">How do I buy a Class Pass or top up my balance?</summary>
+            <div class="vp-faq-a" data-i18n="vb_faq_buy_a">Pick any Class Pass or Starter Pack right here on this page and pay online by card — the VIBES land in your balance straight away. You can also buy a pass or top up by any amount at the studio reception.</div>
+          </details>
+          <details>
+            <summary data-i18n="vb_faq_classes_q">Which classes can I use VIBES for, and when are they taken?</summary>
+            <div class="vp-faq-a" data-i18n="vb_faq_classes_a">One balance covers regular group classes on our <a href="/schedule">schedule</a> (%%class%% VIBES per class). We only take VIBES when you arrive at the studio — never when you book. Special events and workshops have their own price.</div>
+          </details>
+          <details>
+            <summary data-i18n="vb_faq3_q">When does a Class Pass start, and do VIBES expire?</summary>
+            <div class="vp-faq-a" data-i18n="vb_faq3_a">The validity period of a Class Pass or Starter Pack starts from your first visit, not from the purchase date. VIBES from a pass stay active for its validity period. Gift VIBES never expire.</div>
+          </details>
+          <details>
+            <summary data-i18n="vb_faq_gifts_q">How do I get gift VIBES?</summary>
+            <div class="vp-faq-a" data-i18n="vb_faq_gifts_a">Come to 4–9 classes in a calendar month for +10 gift VIBES, or 10+ classes for +20 gift VIBES. They land on the 1st of the next month. Bring a friend who’s new to the studio for %%bonus.friend%% gift VIBES (just tell the administrator). On your birthday, %%bonus.birthday%% gift VIBES land automatically if a date of birth is saved in the <a href="/account">personal account</a>.</div>
+          </details>
+          <details>
+            <summary data-i18n="vb_faq_freeze_q">Can I freeze a Class Pass or cancel a booking?</summary>
+            <div class="vp-faq-a" data-i18n="vb_faq_freeze_a">Yes. Request a freeze of up to %%freeze%% days in your <a href="/account">personal account</a>. Cancelling a class booking is free — please cancel early so someone else can take the spot.</div>
+          </details>
+          <details>
+            <summary data-i18n="vb_faq5_q">What if I don’t have enough VIBES?</summary>
+            <div class="vp-faq-a" data-i18n="vb_faq5_a">Top up your balance at the studio by any amount, or pay for the class at the studio without using VIBES.</div>
           </details>
           <details>
             <summary data-i18n="vb_faq6_q">Where can I see my balance?</summary>
             <div class="vp-faq-a" data-i18n="vb_faq6_a">In your <a href="/account">personal account</a>: current VIBES balance, your Class Passes with expiry dates and the history of credits and visits.</div>
           </details>
           <details>
-            <summary data-i18n="vb_faq3_q">Do VIBES expire?</summary>
-            <div class="vp-faq-a" data-i18n="vb_faq3_a">VIBES from a Class Pass or Starter Pack are valid for its period, which starts from your first visit. Gift VIBES never expire.</div>
+            <summary data-i18n="vb_more_cowork_q">How does free co-working work?</summary>
+            <div class="vp-faq-a" data-i18n="vb_more_cowork_a">Between classes, co-working is free if you have more than %%class%% VIBES. Otherwise, <a href="/rental#coworking">co-working rates</a> apply.</div>
           </details>
           <details>
-            <summary data-i18n="vb_faq5_q">What if I don’t have enough VIBES?</summary>
-            <div class="vp-faq-a" data-i18n="vb_faq5_a">Top up your balance at the studio by any amount or pay for the class at the studio without using VIBES.</div>
+            <summary data-i18n="vb_faq_share_q">Can I share or transfer my Class Pass?</summary>
+            <div class="vp-faq-a" data-i18n="vb_faq_share_a">A Class Pass is personal and cannot be transferred to another person. To gift classes to someone, choose a <a href="/gift-certificates">gift certificate</a>.</div>
           </details>
           <details id="rules">
             <summary data-i18n="vb_rules_title">All VIBES rules</summary>
