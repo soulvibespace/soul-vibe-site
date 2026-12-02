@@ -441,6 +441,62 @@
 
   #accDashboard.visible { display: block; }
 
+  .acc-body.is-dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .acc-body.is-dashboard .acc-hero {
+    display: none;
+  }
+
+  .acc-body.is-dashboard .acc-right {
+    justify-content: flex-start;
+    align-items: center;
+    padding: 2.25rem 2rem 3.5rem;
+  }
+
+  .acc-body.is-dashboard #accDashboard {
+    max-width: 1080px;
+  }
+
+  .dash-grid {
+    display: block;
+  }
+
+  @media (min-width: 901px) {
+    .acc-body.is-dashboard .dash-profile {
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.35rem;
+    }
+
+    .acc-body.is-dashboard .dash-actions {
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .acc-body.is-dashboard .dash-action {
+      flex-direction: row;
+      justify-content: center;
+      padding: 0.85rem 1.25rem;
+      gap: 0.75rem;
+    }
+
+    .acc-body.is-dashboard .dash-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: 2.25rem;
+      align-items: start;
+    }
+
+    .acc-body.is-dashboard .dash-col {
+      min-width: 0;
+    }
+
+    .acc-body.is-dashboard .dash-col--balance > section:last-child {
+      margin-bottom: 0;
+    }
+  }
+
   /* Profile strip */
   .dash-profile {
     display: flex;
@@ -1336,47 +1392,53 @@
             </a>
           </div>
 
-          <!-- VIBES -->
-          <section class="vibes-section" id="vibesSection" hidden aria-live="polite">
-            <div class="dash-section-head">
-              <p class="dash-section-title" data-i18n="vibes_title">My VIBES</p>
-              <a class="vibes-cta" href="/vibes" data-i18n="vibes_how_link">How VIBES work →</a>
-            </div>
-            <div class="vibes-card" id="vibesContainer">
-              <div class="skeleton"></div>
-            </div>
-          </section>
+          <div class="dash-grid">
+            <div class="dash-col dash-col--balance">
+              <!-- VIBES -->
+              <section class="vibes-section" id="vibesSection" hidden aria-live="polite">
+                <div class="dash-section-head">
+                  <p class="dash-section-title" data-i18n="vibes_title">My VIBES</p>
+                  <a class="vibes-cta" href="/vibes" data-i18n="vibes_how_link">How VIBES work →</a>
+                </div>
+                <div class="vibes-card" id="vibesContainer">
+                  <div class="skeleton"></div>
+                </div>
+              </section>
 
-          <!-- Activity bonus (account-activity.js) -->
-          <section class="act-section" id="activitySection" hidden aria-live="polite">
-            <div class="dash-section-head">
-              <p class="dash-section-title" data-i18n="act_title">Regular practice</p>
-            </div>
-            <div class="act-card" id="activityContainer"></div>
-          </section>
+              <!-- Activity bonus (account-activity.js) -->
+              <section class="act-section" id="activitySection" hidden aria-live="polite">
+                <div class="dash-section-head">
+                  <p class="dash-section-title" data-i18n="act_title">Regular practice</p>
+                </div>
+                <div class="act-card" id="activityContainer"></div>
+              </section>
 
-          <!-- Date of birth (account-birthday.js) -->
-          <section class="bday-section" id="bdaySection" hidden aria-live="polite">
-            <div class="dash-section-head">
-              <p class="dash-section-title" data-i18n="bday_title">Date of birth</p>
+              <!-- Date of birth (account-birthday.js) -->
+              <section class="bday-section" id="bdaySection" hidden aria-live="polite">
+                <div class="dash-section-head">
+                  <p class="dash-section-title" data-i18n="bday_title">Date of birth</p>
+                </div>
+                <div class="bday-card" id="bdayContainer"></div>
+              </section>
             </div>
-            <div class="bday-card" id="bdayContainer"></div>
-          </section>
 
-          <!-- Bookings -->
-          <div class="dash-section-head" id="bookings">
-            <p class="dash-section-title" data-i18n="acc_section_bookings">My bookings</p>
-            <div class="dash-filter-wrap">
-              <button class="dash-filter-btn active" id="filterUpcoming" onclick="loadBookings(true)" data-i18n="acc_upcoming">Upcoming</button>
-              <button class="dash-filter-btn" id="filterAll" onclick="loadBookings(false)" data-i18n="acc_all">All bookings</button>
-            </div>
-          </div>
+            <div class="dash-col dash-col--bookings">
+              <!-- Bookings -->
+              <div class="dash-section-head" id="bookings">
+                <p class="dash-section-title" data-i18n="acc_section_bookings">My bookings</p>
+                <div class="dash-filter-wrap">
+                  <button class="dash-filter-btn active" id="filterUpcoming" onclick="loadBookings(true)" data-i18n="acc_upcoming">Upcoming</button>
+                  <button class="dash-filter-btn" id="filterAll" onclick="loadBookings(false)" data-i18n="acc_all">All bookings</button>
+                </div>
+              </div>
 
-          <div id="bookingsContainer">
-            <div class="bookings-loading">
-              <div class="skeleton"></div>
-              <div class="skeleton"></div>
-              <div class="skeleton"></div>
+              <div id="bookingsContainer">
+                <div class="bookings-loading">
+                  <div class="skeleton"></div>
+                  <div class="skeleton"></div>
+                  <div class="skeleton"></div>
+                </div>
+              </div>
             </div>
           </div>
 
