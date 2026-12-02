@@ -70,7 +70,7 @@ def block(fname, src, base):
         f'<meta property="og:image" content="{img}" />',
         '<meta property="og:locale" content="en_US" />',
         '<meta property="og:locale:alternate" content="ru_RU" />',
-        '<meta property="og:locale:alternate" content="el_GR" />',
+        # el_GR paused; translations preserved in i18n.js
         '<meta name="twitter:card" content="summary_large_image" />',
         f'<meta name="twitter:title" content="{title}" />',
         f'<meta name="twitter:description" content="{desc}" />',
