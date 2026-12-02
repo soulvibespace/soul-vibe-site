@@ -159,6 +159,65 @@
     }
     .filter-pill:hover { border-color: var(--accent); color: var(--accent); }
     .filter-pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .filter-pill--yogaday {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border-color: var(--accent);
+      background: linear-gradient(135deg,
+        color-mix(in srgb, var(--accent) 14%, var(--surface, #fff)),
+        color-mix(in srgb, #2e7d5b 12%, var(--surface, #fff)));
+      color: var(--accent);
+      font-weight: 600;
+      box-shadow: 0 2px 10px color-mix(in srgb, var(--accent) 18%, transparent);
+    }
+    .filter-pill--yogaday:hover {
+      background: linear-gradient(135deg,
+        color-mix(in srgb, var(--accent) 22%, var(--surface, #fff)),
+        color-mix(in srgb, #2e7d5b 16%, var(--surface, #fff)));
+      box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 26%, transparent);
+    }
+    .filter-pill--yogaday.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 32%, transparent);
+    }
+    .filter-pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #2e7d5b;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 3px color-mix(in srgb, #2e7d5b 22%, transparent);
+      animation: ydSchedPulse 2.4s ease-in-out infinite;
+    }
+    .filter-pill--yogaday.active .filter-pill-dot {
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, .28);
+    }
+    .filter-pill-tag {
+      font-size: .64rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #2e7d5b;
+      color: #fff;
+      line-height: 1.25;
+    }
+    .filter-pill--yogaday.active .filter-pill-tag {
+      background: rgba(255, 255, 255, .22);
+      color: #fff;
+    }
+    @keyframes ydSchedPulse {
+      0%, 100% { box-shadow: 0 0 0 2px color-mix(in srgb, #2e7d5b 22%, transparent); }
+      50% { box-shadow: 0 0 0 5px color-mix(in srgb, #2e7d5b 10%, transparent); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .filter-pill-dot { animation: none; }
+    }
 
     /* Instructor dropdown */
     .filter-select {
@@ -1290,11 +1349,28 @@
       allBtn.addEventListener('click', () => { _activeCat = ''; updateCatPills(); render(); });
       catPills.appendChild(allBtn);
 
-      for (const cat of _categories) {
+      const orderedCats = _categories.slice();
+      const ydIdx = orderedCats.findIndex(c => c.key === 'YogaDay');
+      if (ydIdx > 0) {
+        const [yd] = orderedCats.splice(ydIdx, 1);
+        orderedCats.unshift(yd);
+      }
+
+      for (const cat of orderedCats) {
+        const isYd = cat.key === 'YogaDay';
         const btn = document.createElement('button');
-        btn.className = 'filter-pill' + (_activeCat === cat.key ? ' active' : '');
+        btn.className = 'filter-pill' + (isYd ? ' filter-pill--yogaday' : '') + (_activeCat === cat.key ? ' active' : '');
         btn.dataset.cat = cat.key;
-        btn.textContent = cat[labelKey] || cat.label_en;
+        const label = cat[labelKey] || cat.label_en;
+        if (isYd) {
+          const freeText = lang === 'ru' ? 'Бесплатно' : 'Free';
+          btn.innerHTML =
+            '<span class="filter-pill-dot" aria-hidden="true"></span>' +
+            '<span>' + escapeHtml(label) + '</span>' +
+            '<span class="filter-pill-tag">' + escapeHtml(freeText) + '</span>';
+        } else {
+          btn.textContent = label;
+        }
         btn.addEventListener('click', () => { _activeCat = cat.key; updateCatPills(); render(); });
         catPills.appendChild(btn);
       }
