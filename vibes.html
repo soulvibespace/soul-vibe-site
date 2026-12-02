@@ -238,7 +238,7 @@
     /* Карточки абонементов и Стартер пака (крем + лаванда + шалфей) */
     .vibes-page { --sage: #5f8a6a; --sage-ink: #3d6a4b; --sage-bg: color-mix(in srgb, #5f8a6a 14%, var(--surface)); --cream: color-mix(in srgb, #e9dcc4 30%, var(--surface)); }
     .vbp-grid { display: grid; gap: 16px; align-items: stretch; }
-    .vbp-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .vbp-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .vbp-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .vbp-card { min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: 18px; background: var(--surface); border: 1px solid var(--border); }
     .vbp-card--featured { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); background: color-mix(in srgb, var(--accent) 5%, var(--surface)); box-shadow: 0 6px 22px color-mix(in srgb, var(--accent) 10%, transparent); }
@@ -249,15 +249,16 @@
     .vbp-days, .vbp-once { font-size: .86rem; color: var(--text-secondary); line-height: 1.4; margin: 0; }
     .vbp-once { margin-top: -6px; }
     .vbp-cmp { display: flex; flex-direction: column; gap: 5px; padding: 12px 14px; border-radius: 12px; background: var(--cream); margin-top: 4px; }
-    .vbp-lbl { margin: 0; font-size: .8rem; color: var(--text-secondary); line-height: 1.3; }
-    .vbp-lbl--on { margin-top: 6px; color: var(--text-primary); font-weight: 500; }
-    .vbp-line { display: flex; align-items: center; gap: 10px; margin: 0; }
-    .vbp-line strong { flex: 0 0 auto; min-width: 7.6ch; text-align: right; font-size: .88rem; font-weight: 600; color: var(--text-primary); white-space: nowrap; }
-    .vbp-line--on strong { color: var(--accent); font-weight: 700; }
-    .vbp-track { flex: 1 1 auto; min-width: 0; display: block; }
-    .vbp-bar { display: block; height: 8px; border-radius: 999px; }
-    .vbp-bar--base { width: var(--w, 80%); background: color-mix(in srgb, var(--text-secondary) 28%, var(--surface)); }
-    .vbp-bar--pass { width: 100%; background: linear-gradient(90deg, var(--accent) 0 var(--w, 80%), var(--sage) var(--w, 80%)); }
+    .vbp-cmp .vb-bar-label { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; margin: 0; font-size: .78rem; color: var(--text-secondary); line-height: 1.3; }
+    .vbp-cmp .vb-bar-label strong { margin-left: auto; font-size: .84rem; font-weight: 600; color: var(--text-primary); white-space: nowrap; }
+    .vbp-cmp .vb-bar-label--on { margin-top: 8px; color: var(--text-primary); font-weight: 500; }
+    .vbp-cmp .vb-bar-label--on strong { color: var(--accent); font-weight: 700; }
+    .vbp-cmp .vb-lotus { margin-top: 4px; }
+    .vbp-cmp, .vb-bar-note { --lt-0: color-mix(in srgb, var(--text-secondary) 22%, var(--surface)); --lt-1: color-mix(in srgb, var(--accent) 45%, var(--surface)); --lt-2: var(--accent); }
+    .vb-lotus { display: grid; grid-template-columns: repeat(10, minmax(0, 26px)); gap: 4px 3px; }
+    .vb-lotus .lt { max-width: 26px; }
+    .vb-bar-note .lt { width: 20px; flex: 0 0 20px; }
+    .vb-bar-note { display: flex; align-items: center; gap: 8px; font-size: .85rem; color: var(--text-secondary); margin: 14px 0 0; }
     .vbp-gain { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .vbp-extra { font-weight: 700; font-size: 1rem; color: #fff; background: var(--sage); padding: 5px 12px; border-radius: 999px; white-space: nowrap; }
     .vbp-save { font-weight: 600; font-size: .85rem; color: var(--sage-ink); background: var(--sage-bg); padding: 5px 10px; border-radius: 999px; white-space: nowrap; }
@@ -273,7 +274,14 @@
     #starter .vbp-card { padding: 16px 18px; }
     #starter .vbp-price { font-size: 1.8rem; }
     #starter .vb-sub { margin-bottom: 16px; }
-    @media (max-width: 1100px) { .vbp-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    /* Широкие карточки: слева цена и выгода, справа лотосы */
+    @media (min-width: 960px) {
+      .vbp-grid--4 .vbp-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); column-gap: 22px; row-gap: 10px; align-content: start; }
+      .vbp-grid--4 .vbp-card > * { grid-column: 1; }
+      .vbp-grid--4 .vbp-card > .vbp-cmp { grid-column: 2; grid-row: 1 / span 5; align-self: stretch; margin-top: 0; justify-content: center; }
+      .vbp-grid--4 .vbp-card > .vp-buy, .vbp-grid--4 .vbp-card > .vp-buy-msg { grid-column: 1 / -1; }
+      .vbp-grid--4 .vbp-gain { align-self: end; }
+    }
     @media (max-width: 760px) { .vbp-grid--3 { grid-template-columns: minmax(0, 1fr); } }
     @media (max-width: 600px) { .vbp-grid--4 { grid-template-columns: minmax(0, 1fr); } .vbp-card { padding: 18px; } }
 
@@ -443,11 +451,11 @@
             <div class="vbp-top"><span class="vp-code">MP4</span></div>
             <p class="vbp-price"><span data-price="MP4.price">%%MP4.price%%</span></p>
             <p class="vbp-days">%%MP4.days%% <span data-i18n="pv_days_from_first">days from your first visit</span></p>
-            <div class="vbp-cmp" style="--w: calc(%%MP4.topup_vibes%% / %%MP4.vibes%% * 100%)">
-              <p class="vbp-lbl" data-i18n="vb_bar_topup">Standard top-up</p>
-              <p class="vbp-line"><span class="vbp-track" aria-hidden="true"><span class="vbp-bar vbp-bar--base"></span></span><strong>%%MP4.topup_vibes%% VIBES</strong></p>
-              <p class="vbp-lbl vbp-lbl--on" data-i18n="vb_bar_pass">With a Class Pass</p>
-              <p class="vbp-line vbp-line--on"><span class="vbp-track" aria-hidden="true"><span class="vbp-bar vbp-bar--pass"></span></span><strong>%%MP4.vibes%% VIBES</strong></p>
+            <div class="vbp-cmp">
+              <p class="vb-bar-label"><span data-i18n="vb_bar_topup">Standard top-up</span><strong>%%MP4.topup_vibes%% VIBES</strong></p>
+              <div class="vb-lotus" aria-hidden="true" data-base="%%MP4.topup_vibes%%" data-have="%%MP4.topup_vibes%%" data-of="%%MP4.vibes%%" data-class="%%class%%"></div>
+              <p class="vb-bar-label vb-bar-label--on"><span data-i18n="vb_bar_pass">With a Class Pass</span><strong>%%MP4.vibes%% VIBES</strong></p>
+              <div class="vb-lotus" aria-hidden="true" data-base="%%MP4.topup_vibes%%" data-have="%%MP4.vibes%%" data-of="%%MP4.vibes%%" data-class="%%class%%"></div>
             </div>
             <div class="vbp-gain"><span class="vbp-extra">+%%MP4.extra_vibes%% VIBES</span><span class="vbp-save"><span data-i18n="vb_save_word">Save</span> %%MP4.save%%</span></div>
             <p class="vbp-per"><strong data-price="MP4.per">%%MP4.per%%</strong> <span data-i18n="vb_per_class_instead">per class instead of</span> <s data-price="dropin">%%dropin%%</s></p>
@@ -456,11 +464,11 @@
             <div class="vbp-top"><span class="vp-code">MP8</span><span class="vbp-badge" data-i18n="pv_badge_popular">Popular</span></div>
             <p class="vbp-price"><span data-price="MP8.price">%%MP8.price%%</span></p>
             <p class="vbp-days">%%MP8.days%% <span data-i18n="pv_days_from_first">days from your first visit</span></p>
-            <div class="vbp-cmp" style="--w: calc(%%MP8.topup_vibes%% / %%MP8.vibes%% * 100%)">
-              <p class="vbp-lbl" data-i18n="vb_bar_topup">Standard top-up</p>
-              <p class="vbp-line"><span class="vbp-track" aria-hidden="true"><span class="vbp-bar vbp-bar--base"></span></span><strong>%%MP8.topup_vibes%% VIBES</strong></p>
-              <p class="vbp-lbl vbp-lbl--on" data-i18n="vb_bar_pass">With a Class Pass</p>
-              <p class="vbp-line vbp-line--on"><span class="vbp-track" aria-hidden="true"><span class="vbp-bar vbp-bar--pass"></span></span><strong>%%MP8.vibes%% VIBES</strong></p>
+            <div class="vbp-cmp">
+              <p class="vb-bar-label"><span data-i18n="vb_bar_topup">Standard top-up</span><strong>%%MP8.topup_vibes%% VIBES</strong></p>
+              <div class="vb-lotus" aria-hidden="true" data-base="%%MP8.topup_vibes%%" data-have="%%MP8.topup_vibes%%" data-of="%%MP8.vibes%%" data-class="%%class%%"></div>
+              <p class="vb-bar-label vb-bar-label--on"><span data-i18n="vb_bar_pass">With a Class Pass</span><strong>%%MP8.vibes%% VIBES</strong></p>
+              <div class="vb-lotus" aria-hidden="true" data-base="%%MP8.topup_vibes%%" data-have="%%MP8.vibes%%" data-of="%%MP8.vibes%%" data-class="%%class%%"></div>
             </div>
             <div class="vbp-gain"><span class="vbp-extra">+%%MP8.extra_vibes%% VIBES</span><span class="vbp-save"><span data-i18n="vb_save_word">Save</span> %%MP8.save%%</span></div>
             <p class="vbp-per"><strong data-price="MP8.per">%%MP8.per%%</strong> <span data-i18n="vb_per_class_instead">per class instead of</span> <s data-price="dropin">%%dropin%%</s></p>
@@ -469,11 +477,11 @@
             <div class="vbp-top"><span class="vp-code">MP12</span></div>
             <p class="vbp-price"><span data-price="MP12.price">%%MP12.price%%</span></p>
             <p class="vbp-days">%%MP12.days%% <span data-i18n="pv_days_from_first">days from your first visit</span></p>
-            <div class="vbp-cmp" style="--w: calc(%%MP12.topup_vibes%% / %%MP12.vibes%% * 100%)">
-              <p class="vbp-lbl" data-i18n="vb_bar_topup">Standard top-up</p>
-              <p class="vbp-line"><span class="vbp-track" aria-hidden="true"><span class="vbp-bar vbp-bar--base"></span></span><strong>%%MP12.topup_vibes%% VIBES</strong></p>
-              <p class="vbp-lbl vbp-lbl--on" data-i18n="vb_bar_pass">With a Class Pass</p>
-              <p class="vbp-line vbp-line--on"><span class="vbp-track" aria-hidden="true"><span class="vbp-bar vbp-bar--pass"></span></span><strong>%%MP12.vibes%% VIBES</strong></p>
+            <div class="vbp-cmp">
+              <p class="vb-bar-label"><span data-i18n="vb_bar_topup">Standard top-up</span><strong>%%MP12.topup_vibes%% VIBES</strong></p>
+              <div class="vb-lotus" aria-hidden="true" data-base="%%MP12.topup_vibes%%" data-have="%%MP12.topup_vibes%%" data-of="%%MP12.vibes%%" data-class="%%class%%"></div>
+              <p class="vb-bar-label vb-bar-label--on"><span data-i18n="vb_bar_pass">With a Class Pass</span><strong>%%MP12.vibes%% VIBES</strong></p>
+              <div class="vb-lotus" aria-hidden="true" data-base="%%MP12.topup_vibes%%" data-have="%%MP12.vibes%%" data-of="%%MP12.vibes%%" data-class="%%class%%"></div>
             </div>
             <div class="vbp-gain"><span class="vbp-extra">+%%MP12.extra_vibes%% VIBES</span><span class="vbp-save"><span data-i18n="vb_save_word">Save</span> %%MP12.save%%</span></div>
             <p class="vbp-per"><strong data-price="MP12.per">%%MP12.per%%</strong> <span data-i18n="vb_per_class_instead">per class instead of</span> <s data-price="dropin">%%dropin%%</s></p>
@@ -482,16 +490,17 @@
             <div class="vbp-top"><span class="vp-code">MP20</span><span class="vbp-badge" data-i18n="vb_badge_best">Best price</span></div>
             <p class="vbp-price"><span data-price="MP20.price">%%MP20.price%%</span></p>
             <p class="vbp-days">%%MP20.days%% <span data-i18n="pv_days_from_first">days from your first visit</span></p>
-            <div class="vbp-cmp" style="--w: calc(%%MP20.topup_vibes%% / %%MP20.vibes%% * 100%)">
-              <p class="vbp-lbl" data-i18n="vb_bar_topup">Standard top-up</p>
-              <p class="vbp-line"><span class="vbp-track" aria-hidden="true"><span class="vbp-bar vbp-bar--base"></span></span><strong>%%MP20.topup_vibes%% VIBES</strong></p>
-              <p class="vbp-lbl vbp-lbl--on" data-i18n="vb_bar_pass">With a Class Pass</p>
-              <p class="vbp-line vbp-line--on"><span class="vbp-track" aria-hidden="true"><span class="vbp-bar vbp-bar--pass"></span></span><strong>%%MP20.vibes%% VIBES</strong></p>
+            <div class="vbp-cmp">
+              <p class="vb-bar-label"><span data-i18n="vb_bar_topup">Standard top-up</span><strong>%%MP20.topup_vibes%% VIBES</strong></p>
+              <div class="vb-lotus" aria-hidden="true" data-base="%%MP20.topup_vibes%%" data-have="%%MP20.topup_vibes%%" data-of="%%MP20.vibes%%" data-class="%%class%%"></div>
+              <p class="vb-bar-label vb-bar-label--on"><span data-i18n="vb_bar_pass">With a Class Pass</span><strong>%%MP20.vibes%% VIBES</strong></p>
+              <div class="vb-lotus" aria-hidden="true" data-base="%%MP20.topup_vibes%%" data-have="%%MP20.vibes%%" data-of="%%MP20.vibes%%" data-class="%%class%%"></div>
             </div>
             <div class="vbp-gain"><span class="vbp-extra">+%%MP20.extra_vibes%% VIBES</span><span class="vbp-save"><span data-i18n="vb_save_word">Save</span> %%MP20.save%%</span></div>
             <p class="vbp-per"><strong data-price="MP20.per">%%MP20.per%%</strong> <span data-i18n="vb_per_class_instead">per class instead of</span> <s data-price="dropin">%%dropin%%</s></p>
           </article>
         </div>
+        <p class="vb-bar-note"><span class="lt lt--1" aria-hidden="true"></span><span data-i18n="vb_bar_note">One lotus = one regular class (%%class%% VIBES).</span></p>
         <p class="vb-note" data-i18n="vb_passes_note">The price per class assumes you use all the VIBES in your Class Pass.</p>
       </section>
 
@@ -505,11 +514,11 @@
             <p class="vbp-price"><span data-price="SP1.price">%%SP1.price%%</span></p>
             <p class="vbp-days">%%SP1.days%% <span data-i18n="pv_days_from_first">days from your first visit</span></p>
             <p class="vbp-once" data-i18n="vb_sp_once">Once, for new guests</p>
-            <div class="vbp-cmp" style="--w: calc(%%SP1.topup_vibes%% / %%SP1.vibes%% * 100%)">
-              <p class="vbp-lbl" data-i18n="vb_bar_topup">Standard top-up</p>
-              <p class="vbp-line"><span class="vbp-track" aria-hidden="true"><span class="vbp-bar vbp-bar--base"></span></span><strong>%%SP1.topup_vibes%% VIBES</strong></p>
-              <p class="vbp-lbl vbp-lbl--on" data-i18n="vb_bar_starter">With a Starter Pack</p>
-              <p class="vbp-line vbp-line--on"><span class="vbp-track" aria-hidden="true"><span class="vbp-bar vbp-bar--pass"></span></span><strong>%%SP1.vibes%% VIBES</strong></p>
+            <div class="vbp-cmp">
+              <p class="vb-bar-label"><span data-i18n="vb_bar_topup">Standard top-up</span><strong>%%SP1.topup_vibes%% VIBES</strong></p>
+              <div class="vb-lotus" aria-hidden="true" data-base="%%SP1.topup_vibes%%" data-have="%%SP1.topup_vibes%%" data-of="%%SP1.vibes%%" data-class="%%class%%"></div>
+              <p class="vb-bar-label vb-bar-label--on"><span data-i18n="vb_bar_starter">With a Starter Pack</span><strong>%%SP1.vibes%% VIBES</strong></p>
+              <div class="vb-lotus" aria-hidden="true" data-base="%%SP1.topup_vibes%%" data-have="%%SP1.vibes%%" data-of="%%SP1.vibes%%" data-class="%%class%%"></div>
             </div>
             <div class="vbp-gain"><span class="vbp-extra">+%%SP1.extra_vibes%% VIBES</span><span class="vbp-save"><span data-i18n="vb_save_word">Save</span> %%SP1.save%%</span></div>
             <p class="vbp-per"><strong data-price="SP1.per">%%SP1.per%%</strong> <span data-i18n="vb_per_class_instead">per class instead of</span> <s data-price="dropin">%%dropin%%</s></p>
@@ -519,11 +528,11 @@
             <p class="vbp-price"><span data-price="SP2.price">%%SP2.price%%</span></p>
             <p class="vbp-days">%%SP2.days%% <span data-i18n="pv_days_from_first">days from your first visit</span></p>
             <p class="vbp-once" data-i18n="vb_sp_once">Once, for new guests</p>
-            <div class="vbp-cmp" style="--w: calc(%%SP2.topup_vibes%% / %%SP2.vibes%% * 100%)">
-              <p class="vbp-lbl" data-i18n="vb_bar_topup">Standard top-up</p>
-              <p class="vbp-line"><span class="vbp-track" aria-hidden="true"><span class="vbp-bar vbp-bar--base"></span></span><strong>%%SP2.topup_vibes%% VIBES</strong></p>
-              <p class="vbp-lbl vbp-lbl--on" data-i18n="vb_bar_starter">With a Starter Pack</p>
-              <p class="vbp-line vbp-line--on"><span class="vbp-track" aria-hidden="true"><span class="vbp-bar vbp-bar--pass"></span></span><strong>%%SP2.vibes%% VIBES</strong></p>
+            <div class="vbp-cmp">
+              <p class="vb-bar-label"><span data-i18n="vb_bar_topup">Standard top-up</span><strong>%%SP2.topup_vibes%% VIBES</strong></p>
+              <div class="vb-lotus" aria-hidden="true" data-base="%%SP2.topup_vibes%%" data-have="%%SP2.topup_vibes%%" data-of="%%SP2.vibes%%" data-class="%%class%%"></div>
+              <p class="vb-bar-label vb-bar-label--on"><span data-i18n="vb_bar_starter">With a Starter Pack</span><strong>%%SP2.vibes%% VIBES</strong></p>
+              <div class="vb-lotus" aria-hidden="true" data-base="%%SP2.topup_vibes%%" data-have="%%SP2.vibes%%" data-of="%%SP2.vibes%%" data-class="%%class%%"></div>
             </div>
             <div class="vbp-gain"><span class="vbp-extra">+%%SP2.extra_vibes%% VIBES</span><span class="vbp-save"><span data-i18n="vb_save_word">Save</span> %%SP2.save%%</span></div>
             <p class="vbp-per"><strong data-price="SP2.per">%%SP2.per%%</strong> <span data-i18n="vb_per_class_instead">per class instead of</span> <s data-price="dropin">%%dropin%%</s></p>
@@ -533,17 +542,37 @@
             <p class="vbp-price"><span data-price="SP4.price">%%SP4.price%%</span></p>
             <p class="vbp-days">%%SP4.days%% <span data-i18n="pv_days_from_first">days from your first visit</span></p>
             <p class="vbp-once" data-i18n="vb_sp_once">Once, for new guests</p>
-            <div class="vbp-cmp" style="--w: calc(%%SP4.topup_vibes%% / %%SP4.vibes%% * 100%)">
-              <p class="vbp-lbl" data-i18n="vb_bar_topup">Standard top-up</p>
-              <p class="vbp-line"><span class="vbp-track" aria-hidden="true"><span class="vbp-bar vbp-bar--base"></span></span><strong>%%SP4.topup_vibes%% VIBES</strong></p>
-              <p class="vbp-lbl vbp-lbl--on" data-i18n="vb_bar_starter">With a Starter Pack</p>
-              <p class="vbp-line vbp-line--on"><span class="vbp-track" aria-hidden="true"><span class="vbp-bar vbp-bar--pass"></span></span><strong>%%SP4.vibes%% VIBES</strong></p>
+            <div class="vbp-cmp">
+              <p class="vb-bar-label"><span data-i18n="vb_bar_topup">Standard top-up</span><strong>%%SP4.topup_vibes%% VIBES</strong></p>
+              <div class="vb-lotus" aria-hidden="true" data-base="%%SP4.topup_vibes%%" data-have="%%SP4.topup_vibes%%" data-of="%%SP4.vibes%%" data-class="%%class%%"></div>
+              <p class="vb-bar-label vb-bar-label--on"><span data-i18n="vb_bar_starter">With a Starter Pack</span><strong>%%SP4.vibes%% VIBES</strong></p>
+              <div class="vb-lotus" aria-hidden="true" data-base="%%SP4.topup_vibes%%" data-have="%%SP4.vibes%%" data-of="%%SP4.vibes%%" data-class="%%class%%"></div>
             </div>
             <div class="vbp-gain"><span class="vbp-extra">+%%SP4.extra_vibes%% VIBES</span><span class="vbp-save"><span data-i18n="vb_save_word">Save</span> %%SP4.save%%</span></div>
             <p class="vbp-per"><strong data-price="SP4.per">%%SP4.per%%</strong> <span data-i18n="vb_per_class_instead">per class instead of</span> <s data-price="dropin">%%dropin%%</s></p>
           </article>
         </div>
+        <p class="vb-bar-note"><span class="lt lt--1" aria-hidden="true"></span><span data-i18n="vb_bar_note">One lotus = one regular class (%%class%% VIBES).</span></p>
       </section>
+
+      <script>
+      /* Лотосы VIBES: data-base — сколько VIBES даёт обычное пополнение, data-have — сколько есть, data-of — шкала. */
+      (function () {
+        function draw() {
+          document.querySelectorAll('.vb-lotus').forEach(function (el) {
+            var c = +el.dataset.class || 20, base = +el.dataset.base, have = +el.dataset.have, n = Math.ceil(+el.dataset.of / c), h = '';
+            if (!c || !n || el.dataset.done) return;
+            for (var i = 0; i < n; i++) {
+              var f1 = Math.max(0, Math.min(base - i * c, c)) / c, f2 = Math.max(0, Math.min(have - i * c, c)) / c;
+              var a = Math.min(f1, f2) * 100, b = f2 * 100;
+              h += '<span class="lt" style="--a:' + a + '%;--b:' + b + '%"></span>';
+            }
+            el.innerHTML = h; el.dataset.done = '1';
+          });
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', draw); else draw();
+      })();
+      </script>
 
       <!-- ── VIBES В ПОДАРОК ЗА РЕГУЛЯРНОСТЬ ── -->
       <!-- Бонус за активность: выпускать вместе с логикой начисления (первое — 1 декабря). -->
