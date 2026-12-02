@@ -486,39 +486,89 @@
 
     /* ── Mobile ── */
     @media (max-width: 600px) {
-      /* time | title + teacher + badge
-         ────────────────────────────────
-         price (wraps)        [ Book ]   — CTA row spans the full card width */
+      .schedule-page { padding-top: 10px; }
+      .schedule-page .page-eyebrow,
+      .schedule-page .page-subtitle,
+      .schedule-meta { display: none; }
+      .schedule-head-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+      .schedule-head-bar .page-title {
+        font-size: 1.18rem;
+        margin-bottom: 0;
+        line-height: 1.15;
+        min-width: 0;
+      }
+      .schedule-head-bar .schedule-view-toggle {
+        display: inline-flex;
+        width: auto;
+        margin-bottom: 0;
+        padding: 2px;
+        gap: 2px;
+        flex-shrink: 0;
+      }
+      .schedule-head-bar .schedule-view-btn {
+        flex: 0 0 auto;
+        min-width: 0;
+        min-height: 28px;
+        padding: 3px 10px;
+        font-size: .7rem;
+        letter-spacing: .02em;
+      }
+      .schedule-filters { gap: 6px; margin-bottom: 10px; }
+      .filter-label { display: none; }
+      .filter-pills { gap: 5px; }
+      .filter-pill { font-size: .72rem; padding: 4px 10px; }
+      .filter-pill-tag { font-size: .58rem; padding: 1px 6px; }
+      .date-strip { gap: 6px; margin-bottom: 12px; padding: 2px 0 4px; }
+      .date-chip { min-width: 44px; padding: 5px 4px; border-radius: 11px; }
+      .date-chip-num { font-size: .92rem; }
+      .day-header { margin: 10px 0 8px; padding-bottom: 6px; }
+      .schedule-day { margin-bottom: 16px; }
+
+      /* Compact card: time | thumb + title + badge, tight price + Book row below */
       .slot-card {
-        grid-template-columns: 56px minmax(0, 1fr);
+        grid-template-columns: 48px minmax(0, 1fr);
         grid-template-rows: auto auto;
-        gap: 0 14px;
-        padding: 14px;
+        gap: 0 10px;
+        padding: 10px 12px;
+        border-radius: 12px;
         max-width: 100%;
       }
-      .card-time { align-items: flex-start; justify-content: flex-start; padding-top: 2px; }
+      .card-time { align-items: flex-start; justify-content: flex-start; padding-top: 1px; }
+      .card-time-start { font-size: .88rem; }
+      .card-time-end { font-size: .7rem; }
+      .card-time-dur { font-size: .64rem; margin-top: 3px; padding: 1px 5px; }
+      .card-info-row { gap: 9px; align-items: flex-start; }
+      .card-thumb { width: 42px; height: 42px; border-radius: 9px; }
+      .card-name { font-size: .92rem; margin-bottom: 3px; line-height: 1.22; }
+      .card-category-badge { font-size: .64rem; padding: 1px 6px; }
       .card-cta {
         grid-column: 1 / -1;
         grid-row: 2;
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
-        gap: 12px;
+        gap: 10px;
         min-width: 0;
-        margin-top: 12px;
-        padding-top: 12px;
-        border-top: 1px dashed var(--border);
+        margin-top: 7px;
+        padding-top: 7px;
+        border-top: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
       }
-      .card-cta .card-price { flex: 1 1 auto; min-width: 0; }
-      .card-cta .card-book-btn { flex: 0 0 auto; padding: 0 20px; }
-      .card-name { font-size: .95rem; }
-      .card-info-row { gap: 10px; align-items: flex-start; }
-      .card-thumb { width: 48px; height: 48px; border-radius: 10px; }
-      .filter-label { display: none; }
-      .schedule-filters { gap: 8px; }
-      /* Keep floating WhatsApp clear of the right-aligned Book buttons */
-      .svs-wa { right: auto !important; left: 14px !important; bottom: 72px !important; }
-      .schedule-grid { padding-bottom: 72px; }
+      .card-cta .card-price { flex: 1 1 auto; min-width: 0; font-size: .78rem; }
+      .card-cta .price-hint { display: none; }
+      .card-cta .card-book-btn {
+        flex: 0 0 auto;
+        min-height: 34px;
+        line-height: 34px;
+        padding: 0 16px;
+        font-size: .74rem;
+      }
+      .schedule-grid { padding-bottom: 24px; }
     }
   
     /* ── Drop-in price in plain words (was "€20*" with a hover tooltip) ── */
@@ -662,8 +712,6 @@
 
     /* Mobile month: compact grid with dots + list of the selected day */
     @media (max-width: 600px) {
-      .schedule-view-toggle { display: flex; width: 100%; }
-      .schedule-view-btn { flex: 1; min-height: 40px; }
       .mcal { border-radius: 12px; }
       .mcal-head { font-size: .62rem; letter-spacing: .04em; padding: 8px 0; }
       .mcal-cell {
@@ -847,13 +895,14 @@
     <div class="container">
 
       <p class="page-eyebrow" data-i18n="schedule_eyebrow">Live Schedule</p>
-      <h1 class="page-title" data-i18n="schedule_title">Weekly Classes</h1>
-      <p class="page-subtitle" data-i18n="schedule_subtitle">Real-time from our studio — updated automatically.</p>
-
-      <!-- View toggle: Upcoming (next 30 days, default) / Calendar (month grid) -->
-      <div class="schedule-view-toggle" role="group" data-i18n-aria="schedule_view_aria" aria-label="Schedule view">
-        <button type="button" class="schedule-view-btn active" data-schedule-view="upcoming" aria-pressed="true" data-i18n="schedule_view_upcoming">Upcoming</button>
-        <button type="button" class="schedule-view-btn" data-schedule-view="month" aria-pressed="false" data-i18n="schedule_view_calendar">Calendar</button>
+      <div class="schedule-head-bar">
+        <h1 class="page-title" data-i18n="schedule_title">Weekly Classes</h1>
+        <p class="page-subtitle" data-i18n="schedule_subtitle">Real-time from our studio — updated automatically.</p>
+        <!-- View toggle: Upcoming (next 30 days, default) / Calendar (month grid) -->
+        <div class="schedule-view-toggle" role="group" data-i18n-aria="schedule_view_aria" aria-label="Schedule view">
+          <button type="button" class="schedule-view-btn active" data-schedule-view="upcoming" aria-pressed="true" data-i18n="schedule_view_upcoming">Upcoming</button>
+          <button type="button" class="schedule-view-btn" data-schedule-view="month" aria-pressed="false" data-i18n="schedule_view_calendar">Calendar</button>
+        </div>
       </div>
 
       <!-- Month navigation (Calendar view only) -->

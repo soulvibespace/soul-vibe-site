@@ -207,7 +207,11 @@
       .gc-hero .gc-photo { max-width: none; }
       .gc-gallery { grid-template-columns: 1fr; }
       .gc-how { padding: 28px 22px; }
-      .gc-btns .btn { width: 100%; justify-content: center; }
+      .gc-lead { margin-bottom: 16px; font-size: .96rem; line-height: 1.55; }
+      .gc-btns { gap: 8px; }
+      .gc-btns #gcHeroBuy { flex: 1 1 100%; width: 100%; justify-content: center; }
+      .gc-btns .btn:not(#gcHeroBuy) { flex: 1 1 calc(50% - 4px); width: auto; min-width: 0; justify-content: center; padding: 10px 6px; font-size: .68rem; gap: 4px; white-space: nowrap; }
+      .gc-btns .btn svg { flex-shrink: 0; width: 15px; height: 15px; }
     }
   </style>  <link rel="stylesheet" href="/compact.css" />
 </head>

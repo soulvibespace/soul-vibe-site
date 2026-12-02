@@ -3439,12 +3439,35 @@ a.bm-confirm-btn:hover { color: #fff; }
   .svs-wa:hover .svs-wa-tip, .svs-wa:focus-visible .svs-wa-tip { opacity: 1; visibility: visible; transform: translate(0, -50%); }
 }
 @media (max-width: 900px) {
-  .svs-wa { right: 14px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 48px; height: 48px; }
-  .svs-wa svg { width: 26px; height: 26px; }
-  .svs-wa-tip { display: none; }
-  html.svs-tabs .svs-wa { bottom: calc(var(--svs-tabbar-h) + 16px + env(safe-area-inset-bottom, 0px)); }
-  /* Последняя строка подвала не уходит под кнопку WhatsApp. */
-  body:has(#svsWa) .footer { padding-bottom: 64px; }
+  /* На телефоне WhatsApp живёт в шапке (.header-wa-btn), поэтому плавающий бабл скрыт и не перекрывает карточки. */
+  .svs-wa { display: none !important; }
+  .header-actions > a.icon-btn.header-wa-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    margin-right: 4px;
+    border-radius: 50%;
+    background: #25D366;
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(18, 140, 70, .24);
+    flex-shrink: 0;
+  }
+  .header-actions > a.icon-btn.header-wa-btn svg { width: 18px; height: 18px; }
+  .header-actions > a.icon-btn.header-wa-btn:hover { background: #1ebe5a; color: #fff; }
+}
+@media (max-width: 600px) {
+  :root {
+    --page-pt: 1rem;
+    --head-gap: 1rem;
+    --svs-tabbar-h: 52px;
+  }
+  .header-inner { padding-block: 6px; min-height: 54px; }
+  .logo-full { height: 40px; width: auto; }
+  .svs-tab { min-height: 48px; padding: 4px 1px; gap: 2px; font-size: 10.5px; }
+  .svs-tab svg { width: 22px; height: 22px; }
+  .g_id_signin, .acc-google-wrap, .google-signin-wrap { max-width: 100%; overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { .svs-wa, .svs-wa-tip { transition: none; } }
 
