@@ -1224,19 +1224,21 @@ const SVS_I18N = (function() {
     } catch(e) { return null; }
   })();
 
+  const ACTIVE_LANGS = ['en', 'ru']; // 'el' paused; translations preserved
+
   function getLang() {
-    if (_store) return _store.getItem(STORE_KEY) || 'en';
-    return current;
+    const saved = _store ? _store.getItem(STORE_KEY) : current;
+    return ACTIVE_LANGS.includes(saved) ? saved : 'en';
   }
 
   function setLang(lang) {
-    if (!SVS_TRANSLATIONS[lang]) return;
+    if (!ACTIVE_LANGS.includes(lang) || !SVS_TRANSLATIONS[lang]) lang = 'en';
     current = lang;
     if (_store) _store.setItem(STORE_KEY, lang);
     applyLang(lang);
     updateLangButtons(lang);
     // Update html lang attribute
-    document.documentElement.lang = lang === 'el' ? 'el' : lang === 'ru' ? 'ru' : 'en';
+    document.documentElement.lang = lang === 'ru' ? 'ru' : 'en';
     // Signal language change to other modules (schedule re-render)
     window.dispatchEvent(new CustomEvent('svs:langchange', { detail: { lang } }));
   }
@@ -1293,10 +1295,10 @@ const SVS_I18N = (function() {
   }
 
   function init() {
-    const saved = getLang();
-    // Detect browser language as fallback
+    const saved = _store ? _store.getItem(STORE_KEY) : null;
+    // Detect browser language as fallback (only among active languages)
     const detected = navigator.language ? navigator.language.slice(0, 2) : 'en';
-    const lang = saved || (['en','ru','el'].includes(detected) ? detected : 'en');
+    const lang = ACTIVE_LANGS.includes(saved) ? saved : (ACTIVE_LANGS.includes(detected) ? detected : 'en');
     setLang(lang);
   }
 
