@@ -297,9 +297,11 @@ function showDashboard(client) {
   if (authEl) authEl.style.display = 'none';
   if (dashEl) dashEl.classList.add('visible');
 
-  // Widen the right panel for dashboard
+  // Switch layout from 50/50 login split to full-width 2-column dashboard on desktop
+  const bodyEl = document.querySelector('.acc-body');
+  if (bodyEl) bodyEl.classList.add('is-dashboard');
   const rightEl = document.getElementById('accRight');
-  if (rightEl) rightEl.style.alignItems = 'flex-start';
+  if (rightEl) rightEl.style.alignItems = '';
 
   const firstName = (client.name || '').split(' ')[0];
   const fullName  = client.name || firstName;
@@ -1028,9 +1030,11 @@ function logout() {
   var vs = document.getElementById('vibesSection'); if (vs) vs.hidden = true;
   if (typeof resetBirthday === 'function') resetBirthday();
   if (typeof resetActivity === 'function') resetActivity();
+  const bodyEl  = document.querySelector('.acc-body');
   const dashEl  = document.getElementById('accDashboard');
   const authEl  = document.getElementById('accAuth');
   const rightEl = document.getElementById('accRight');
+  if (bodyEl)  bodyEl.classList.remove('is-dashboard');
   if (dashEl)  dashEl.classList.remove('visible');
   if (authEl)  authEl.style.display = '';
   if (rightEl) rightEl.style.alignItems = '';
