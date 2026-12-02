@@ -1642,18 +1642,27 @@
       }
 
       let catLabel = '';
+      let catKey = '';
       if (s.category_ids && s.category_ids.length && _categories.length) {
         const cat = _categories.find(c =>
           s.category_ids.some(cid => c.category_ids.includes(String(cid)))
         );
-        if (cat) catLabel = cat[`label_${lang}`] || cat.label_en;
+        if (cat) {
+          catLabel = cat[`label_${lang}`] || cat.label_en;
+          catKey = cat.key || '';
+        }
       }
 
       // Drop-in price in plain words instead of "€20*": «Разово €20 · с абонементом дешевле».
-      const priceLabel = s.price > 0
-        ? `€${s.price}`
-        : `<span class="price-dropin">${escapeHtml(t('sched_price_dropin'))}</span><a class="price-hint" href="/pricing" onclick="event.stopPropagation()">${escapeHtml(t('sched_price_hint'))}</a>`;
-      const priceClass = s.price > 0 ? '' : 'drop-in';
+      // Open Yoga Day (13.12) classes are free.
+      const isYogaDay = catKey === 'YogaDay';
+      const freeWord = { en: 'Free', ru: 'Бесплатно', el: 'Δωρεάν' }[lang] || 'Free';
+      const priceLabel = isYogaDay
+        ? escapeHtml(freeWord)
+        : (s.price > 0
+          ? `€${s.price}`
+          : `<span class="price-dropin">${escapeHtml(t('sched_price_dropin'))}</span><a class="price-hint" href="/pricing" onclick="event.stopPropagation()">${escapeHtml(t('sched_price_hint'))}</a>`);
+      const priceClass = isYogaDay ? 'free' : (s.price > 0 ? '' : 'drop-in');
 
       const bookLabel = isPast
         ? { en: 'Past', ru: 'Прошло', el: 'Πέρασε' }[lang]
