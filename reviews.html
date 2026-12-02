@@ -67,7 +67,73 @@
     .rv-card-stars { color: var(--accent); display: flex; gap: 2px; }
     .rv-card-subject { font-family: var(--font-serif); font-size: 1.1rem; font-weight: 400; color: var(--text-primary); line-height: 1.3; }
     .rv-card-text { font-size: .9rem; color: var(--text-secondary); line-height: 1.6; flex: 1; }
+    .rv-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .rv-card-source {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      background: var(--bg-soft, #f7f4fb);
+      white-space: nowrap;
+    }
+    .rv-card-source--google {
+      background: #f8f9fa;
+      color: #4a5568;
+    }
+    .rv-summary-cta {
+      margin-left: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+    .rv-write-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--accent, #6B4FA0);
+      color: #fff;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: opacity 0.15s ease;
+    }
+    .rv-write-btn:hover { opacity: 0.9; }
+    .rv-write-bonus {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+    @media (max-width: 720px) {
+      .rv-summary { flex-wrap: wrap; }
+      .rv-summary-cta { margin-left: 0; align-items: flex-start; width: 100%; padding-top: 8px; border-top: 1px solid var(--border); }
+    }
     .rv-card-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 4px; }
+    .rv-card-reply {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: var(--bg-soft, #f7f4fb);
+      border-left: 3px solid var(--accent, #6B4FA0);
+      border-radius: 0 8px 8px 0;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+    .rv-card-reply-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent, #6B4FA0);
+      margin-bottom: 3px;
+    }
     .rv-card-name { font-family: var(--font-sans); font-size: .85rem; font-weight: 600; color: var(--text-primary); }
     .rv-card-date { font-size: .76rem; color: var(--text-secondary); }
 
@@ -285,64 +351,130 @@
     })();
   </script>
 
-  <!-- Reviews content: data-driven, editable via /admin -->
+  <!-- Reviews content: live SimplyBook reviews in original language (fallback: /data/reviews.json) -->
   <script>
     (function () {
       let DATA = null;
       const STAR_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>';
+      const API_BASE = window.SVS_API_BASE
+        || (location.hostname === 'localhost' || location.hostname === '127.0.0.1'
+            ? 'http://localhost:3001'
+            : 'https://soul-vibe-api.onrender.com');
+      const DEFAULT_META = {
+        eyebrow: { en: 'CLIENT VOICES', ru: 'ОТЗЫВЫ КЛИЕНТОВ', el: 'ΦΩΝΕΣ ΠΕΛΑΤΩΝ' },
+        title: { en: 'What People Say About Us', ru: 'Что говорят о нас клиенты', el: 'Τι Λένε οι Πελάτες μας' },
+        lead: {
+          en: 'Verified reviews from our students and guests in their original language — from our booking platform and Google.',
+          ru: 'Проверенные отзывы наших учеников и гостей на языке оригинала — из системы записи и Google.',
+          el: 'Επαληθευμένες αξιολογήσεις από τους μαθητές και τους επισκέπτες μας.'
+        },
+        source_note: {
+          en: 'Verified client reviews from our booking platform and Google.',
+          ru: 'Проверенные отзывы клиентов из системы онлайн-записи и Google.',
+          el: 'Επαληθευμένες αξιολογήσεις πελατών από το SimplyBook και το Google.'
+        }
+      };
 
       function lang() {
         return (SVS_I18N && SVS_I18N.getLang) ? SVS_I18N.getLang() : 'en';
       }
+      function esc(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
       function tr(field) {
         if (!field) return '';
+        if (typeof field === 'string') return field;
         const l = lang();
         return field[l] || field.en || '';
+      }
+      function orig(field) {
+        if (!field) return '';
+        if (typeof field === 'string') return field;
+        return field.en || field.ru || field.el || '';
       }
       function stars(n) {
         return Array.from({ length: 5 }).map((_, i) => `<span style="opacity:${i < n ? 1 : .25}">${STAR_ICON}</span>`).join('');
       }
       function formatDate(iso) {
+        if (!iso) return '';
         const d = new Date(iso + 'T00:00:00');
+        if (isNaN(d.getTime())) return '';
         const l = lang();
         const locale = l === 'ru' ? 'ru-RU' : (l === 'el' ? 'el-GR' : 'en-GB');
         return d.toLocaleDateString(locale, { year: 'numeric', month: 'short' });
+      }
+      function countWord(n) {
+        const l = lang();
+        if (l === 'el') return 'αξιολογήσεις';
+        if (l !== 'ru') return n === 1 ? 'review' : 'reviews';
+        const m10 = n % 10, m100 = n % 100;
+        if (m10 === 1 && m100 !== 11) return 'отзыв';
+        if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return 'отзыва';
+        return 'отзывов';
       }
 
       function render() {
         const root = document.getElementById('reviewsRoot');
         if (!DATA || !root) return;
         const d = DATA;
+        const meta = d.meta || DEFAULT_META;
+        const reviews = d.reviews || [];
+        const avg = typeof d.avg_rating === 'number' ? d.avg_rating : (meta.avg_rating || 5.0);
+        const count = typeof d.count === 'number' ? d.count : (meta.count || reviews.length);
+        const replyLabel = lang() === 'ru' ? 'Ответ студии' : (lang() === 'el' ? 'Απάντηση στούντιο' : 'Studio reply');
+        const writeBtnLabel = lang() === 'ru' ? 'Оставить отзыв на сайте' : 'Leave a review on our website';
+        const writeBonusLabel = lang() === 'ru'
+          ? '+5 VIBES за честный отзыв на сайте студии'
+          : '+5 VIBES for an honest review on our website';
 
-        const cards = d.reviews.map(r => `
+        const cards = reviews.map(r => {
+          const subj = orig(r.subject);
+          const body = orig(r.text);
+          const reply = r.reply ? `<div class="rv-card-reply"><span class="rv-card-reply-label">${replyLabel}</span>${esc(r.reply)}</div>` : '';
+          const srcLabel = r.source === 'google' ? 'Google' : (r.source === 'simplybook' ? 'SimplyBook' : '');
+          const srcBadge = srcLabel
+            ? `<span class="rv-card-source${r.source === 'google' ? ' rv-card-source--google' : ''}">${srcLabel}</span>`
+            : '';
+          return `
           <div class="rv-card">
-            <div class="rv-card-stars">${stars(r.rating)}</div>
-            <p class="rv-card-subject">${tr(r.subject)}</p>
-            <p class="rv-card-text">${tr(r.text)}</p>
-            <div class="rv-card-footer">
-              <span class="rv-card-name">${r.name}</span>
-              <span class="rv-card-date">${formatDate(r.date)}</span>
+            <div class="rv-card-top">
+              <div class="rv-card-stars">${stars(r.rating)}</div>
+              ${srcBadge}
             </div>
-          </div>`).join('');
+            ${subj ? `<p class="rv-card-subject">${esc(subj)}</p>` : ''}
+            ${body ? `<p class="rv-card-text">${esc(body).replace(/\n/g, '<br>')}</p>` : ''}
+            ${reply}
+            <div class="rv-card-footer">
+              <span class="rv-card-name">${esc(r.name)}</span>
+              <span class="rv-card-date">${esc(formatDate(r.date))}</span>
+            </div>
+          </div>`;
+        }).join('');
 
         root.innerHTML = `
           <div style="margin-bottom: 8px;">
-            <p class="page-eyebrow">${tr(d.meta.eyebrow)}</p>
-            <h1 class="page-title">${tr(d.meta.title)}</h1>
-            <p class="page-lead">${tr(d.meta.lead)}</p>
+            <p class="page-eyebrow">${esc(tr(meta.eyebrow || DEFAULT_META.eyebrow))}</p>
+            <h1 class="page-title">${esc(tr(meta.title || DEFAULT_META.title))}</h1>
+            <p class="page-lead">${esc(tr(meta.lead || DEFAULT_META.lead))}</p>
           </div>
 
           <div class="rv-summary">
-            <div class="rv-summary-score">${d.meta.avg_rating.toFixed(1)}<span> / 5</span></div>
+            <div class="rv-summary-score">${Number(avg).toFixed(1)}<span> / 5</span></div>
             <div>
-              <div class="rv-stars">${stars(Math.round(d.meta.avg_rating))}</div>
-              <p class="rv-summary-meta">${d.meta.count} ${lang()==='ru'?'отзывов':(lang()==='el'?'αξιολογήσεις':'reviews')}</p>
+              <div class="rv-stars">${stars(Math.round(avg))}</div>
+              <p class="rv-summary-meta">${count} ${countWord(count)}</p>
+            </div>
+            <div class="rv-summary-cta">
+              <a class="rv-write-btn" href="https://book.soulvibespace.com/v2/reviews/" target="_blank" rel="noopener">${writeBtnLabel}</a>
+              <p class="rv-write-bonus">${writeBonusLabel}</p>
             </div>
           </div>
 
           <div class="rv-grid">${cards}</div>
 
-          <p class="rv-source-note">${tr(d.meta.source_note)}</p>
+          <p class="rv-source-note">${esc(tr(meta.source_note || DEFAULT_META.source_note))}</p>
         `;
         if (SVS_I18N && SVS_I18N.t) {
           root.querySelectorAll('[data-i18n]').forEach(el => {
@@ -353,13 +485,26 @@
         }
       }
 
-      fetch('/data/reviews.json', { cache: 'no-store' })
-        .then(r => r.json())
-        .then(json => { DATA = json; render(); })
-        .catch(() => {
+      function loadFallback() {
+        return fetch('/data/reviews.json', { cache: 'no-store' })
+          .then(r => r.json())
+          .then(json => { DATA = json; render(); });
+      }
+
+      fetch(API_BASE + '/api/reviews')
+        .then(r => r.ok ? r.json() : Promise.reject(new Error('api')))
+        .then(json => {
+          if (json && json.ok && Array.isArray(json.reviews) && json.reviews.length) {
+            DATA = { meta: DEFAULT_META, avg_rating: json.avg_rating, count: json.count, reviews: json.reviews };
+            render();
+          } else {
+            return loadFallback();
+          }
+        })
+        .catch(() => loadFallback().catch(() => {
           const root = document.getElementById('reviewsRoot');
           if (root) root.innerHTML = '<p class="rlist-skeleton">Could not load reviews. Please try again later.</p>';
-        });
+        }));
 
       window.addEventListener('svs:langchange', render);
     })();
