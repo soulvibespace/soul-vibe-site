@@ -1482,17 +1482,21 @@ Object.assign(SVS_TRANSLATIONS.en, {
 
   pricing_eyebrow:      'Pricing',
   pricing_h1:           'Classes and prices',
-  pricing_lead:         'Drop in for a class or choose a {{pass}} for regular practice. New here? You can also choose a {{Starter}}. When you buy any {{pass}} or {{Starter}}, VIBES are added to your balance automatically.',
+  pricing_lead:         'Clear prices in euros for drop-in classes, {{Starter}} for new guests, {{pass:pl}}, personal programmes and studio services.',
   pv_path_drop:          'Drop-in class',
   pv_path_new_val:       '{{Starter}}',
   pv_path_new:           'New to the studio',
   pv_path_pass_val:      'For regular practice',
   pv_path_pass:          '{{Pass:pl}}',
 
-  // Drop-in
+  // Drop-in & special classes
   pricing_drop_label:   'DROP-IN',
-  pricing_drop_name:    'Single Class',
-  pricing_drop_desc:    'Try any class without commitment. Perfect for visitors or a spontaneous practice.',
+  pricing_drop_name:    'Regular schedule class',
+  pricing_drop_desc:    'Any class on the regular schedule without a pass. Pay at the studio or with %%class%% VIBES.',
+  pricing_special_label:'SPECIAL CLASSES & EVENTS',
+  pricing_vibes_banner_title: 'Want to save on your practice?',
+  pricing_vibes_banner_desc:  'With a VIBES balance, classes cost less, co-working between sessions is free, and regular visits earn gift VIBES.',
+  pricing_vibes_banner_cta:   'Discover VIBES →',
 
   // Starter Pack ({{starter}})
   pricing_starter_badge:'NEW STUDENTS ONLY',
@@ -1500,37 +1504,46 @@ Object.assign(SVS_TRANSLATIONS.en, {
   pricing_starter_title:'Begin Your Journey',
   pricing_starter_sub:  'One-time offer for new clients only, purchased once. Choose the {{starter}} that fits your start.',
   pricing_s1_name:      '1 Class',
-  pricing_s1_saving:    '%%SP1.per%% per class instead of %%dropin%% for a drop-in',
+  pricing_s1_saving:    '%%SP1.per%% per class',
   pricing_s2_name:      '2 Classes',
-  pricing_s2_saving:    '%%SP2.per%% per class instead of %%dropin%% for a drop-in',
+  pricing_s2_saving:    '%%SP2.per%% per class',
   pricing_s4_name:      '4 Classes',
-  pricing_s4_saving:    '%%SP4.per%% per class instead of %%dropin%% for a drop-in',
+  pricing_s4_saving:    '%%SP4.per%% per class',
 
   // Class Pass ({{pass}})
-  pricing_multi_badge:  'Best price among passes',
+  pricing_multi_badge:  'Best value',
   pricing_multi_label:  '{{pass}}',
   pricing_multi_title:  'Commit to Your Practice',
   pricing_multi_sub:    'The more you practice, the more you save. Valid for all classes.',
   pricing_m4_name:      '4 Classes',
-  pricing_m4_saving:    '%%MP4.per%% per class instead of %%dropin%% for a drop-in',
+  pricing_m4_saving:    '%%MP4.per%% per class',
   pricing_m8_name:      '8 Classes',
-  pricing_m8_saving:    '%%MP8.per%% per class instead of %%dropin%% for a drop-in',
+  pricing_m8_saving:    '%%MP8.per%% per class',
   pricing_m12_name:     '12 Classes',
-  pricing_m12_saving:   '%%MP12.per%% per class instead of %%dropin%% for a drop-in',
+  pricing_m12_saving:   '%%MP12.per%% per class',
   pricing_m20_name:     '20 Classes',
-  pricing_m20_saving:   '%%MP20.per%% per class instead of %%dropin%% for a drop-in',
+  pricing_m20_saving:   '%%MP20.per%% per class',
 
   // Events
   pricing_events_title: 'Workshops & Special Events',
-  pricing_events_desc:  'Workshops, sound healing and other special classes have their own price in VIBES, set separately for each event. Check the schedule or contact us for details.',
+  pricing_events_desc:  'Sound healing, workshops and guest events. Exact price is in each announcement; payable at the studio or from your VIBES balance.',
 
-  // Studio & space rental teaser
+  // Other studio services navigator
+  pricing_more_title:   'Other studio services',
+  pricing_more_sub:     'Full rate tables, room photos and details live on their dedicated pages.',
+  pricing_rental_short: 'Mirror & White rooms €30/hour, ground floor from €50/hour, entire studio from €100/hour.',
+  pricing_coworking_short: 'From €7/hour solo or from €2/person in a group; free between classes with %%class%%+ VIBES.',
+  pricing_corp_title:   'Private & Corporate Events',
+  pricing_corp_short:   'Ecstatic Dance €30–50/person; sound healing, workshops and team sessions — custom quote.',
+  pricing_corp_go:      'Event formats →',
+  pricing_gift_short:   'Digital or printed certificates for any class or amount — valid for classes and studio services.',
+  pricing_gift_go:      'Choose a certificate →',
 
   // Coworking teaser
-  pricing_coworking_title: 'Coworking',
+  pricing_coworking_title: 'Co-working',
   pricing_coworking_desc:  'Open workspace on the ground floor — Wi-Fi, tea & coffee included.',
-  pricing_coworking_from:  'Co-working is free between classes when your balance is over %%class%% VIBES. Otherwise, standard rates apply.',
-  pricing_coworking_link:  'View rates',
+  pricing_coworking_from:  'Free between classes with %%class%%+ VIBES on your balance. Otherwise, standard co-working rates apply.',
+  pricing_coworking_link:  'View rates →',
 
 
   // How to book
@@ -1551,7 +1564,7 @@ Object.assign(SVS_TRANSLATIONS.ru, {
 
   pricing_eyebrow:      'Цены',
   pricing_h1:           'Занятия и цены',
-  pricing_lead:         'Приходите разово или выберите {{pass}} для регулярной практики. Впервые у нас? Вам доступен и {{starter}}. При покупке любого {{pass:gen}} или {{starter:gen}} VIBES начисляются на ваш баланс автоматически.',
+  pricing_lead:         'Понятные цены в евро на разовые занятия, {{starter}} для новых гостей, {{pass:pl}}, индивидуальные программы и другие услуги студии.',
   pv_path_drop:          'Разовое занятие',
   pv_path_new_val:       '{{starter}}',
   pv_path_new:           'Впервые в студии',
@@ -1559,41 +1572,54 @@ Object.assign(SVS_TRANSLATIONS.ru, {
   pv_path_pass:          '{{Pass:pl}}',
 
   pricing_drop_label:   'РАЗОВОЕ ЗАНЯТИЕ',
-  pricing_drop_name:    'Один класс',
-  pricing_drop_desc:    'Попробуйте любой класс без обязательств. Подойдёт гостям города и для спонтанной практики.',
+  pricing_drop_name:    'Любое занятие по расписанию',
+  pricing_drop_desc:    'Любое регулярное занятие без {{pass:gen}} — оплата в студии или %%class%% VIBES с баланса.',
+  pricing_special_label:'СПЕЦИАЛЬНЫЕ ЗАНЯТИЯ И СОБЫТИЯ',
+  pricing_vibes_banner_title: 'Хотите заниматься выгоднее?',
+  pricing_vibes_banner_desc:  'С балансом VIBES занятия дешевле, между классами бесплатный коворкинг, а за регулярную практику студия дарит VIBES.',
+  pricing_vibes_banner_cta:   'Узнать про VIBES →',
 
   pricing_starter_badge:'ТОЛЬКО ДЛЯ НОВЫХ',
   pricing_starter_label:'{{starter}}',
   pricing_starter_title:'Начните свой путь',
   pricing_starter_sub:  'Разовое предложение только для новых клиентов: купить можно один раз. Выберите {{starter}}, который подходит вам.',
   pricing_s1_name:      '1 занятие',
-  pricing_s1_saving:    '%%SP1.per%% за занятие вместо %%dropin%% при разовой оплате',
+  pricing_s1_saving:    '%%SP1.per%% за занятие',
   pricing_s2_name:      '2 занятия',
-  pricing_s2_saving:    '%%SP2.per%% за занятие вместо %%dropin%% при разовой оплате',
+  pricing_s2_saving:    '%%SP2.per%% за занятие',
   pricing_s4_name:      '4 занятия',
-  pricing_s4_saving:    '%%SP4.per%% за занятие вместо %%dropin%% при разовой оплате',
+  pricing_s4_saving:    '%%SP4.per%% за занятие',
 
-  pricing_multi_badge:  'Лучшая цена среди абонементов',
+  pricing_multi_badge:  'Лучшая цена',
   pricing_multi_label:  '{{Pass}}',
   pricing_multi_title:  'Полная практика',
   pricing_multi_sub:    'Чем больше вы практикуете, тем выгоднее. Действует на все регулярные классы.',
   pricing_m4_name:      '4 занятия',
-  pricing_m4_saving:    '%%MP4.per%% за занятие вместо %%dropin%% при разовой оплате',
+  pricing_m4_saving:    '%%MP4.per%% за занятие',
   pricing_m8_name:      '8 занятий',
-  pricing_m8_saving:    '%%MP8.per%% за занятие вместо %%dropin%% при разовой оплате',
+  pricing_m8_saving:    '%%MP8.per%% за занятие',
   pricing_m12_name:     '12 занятий',
-  pricing_m12_saving:   '%%MP12.per%% за занятие вместо %%dropin%% при разовой оплате',
+  pricing_m12_saving:   '%%MP12.per%% за занятие',
   pricing_m20_name:     '20 занятий',
-  pricing_m20_saving:   '%%MP20.per%% за занятие вместо %%dropin%% при разовой оплате',
+  pricing_m20_saving:   '%%MP20.per%% за занятие',
 
   pricing_events_title: 'Воркшопы и события',
-  pricing_events_desc:  'У воркшопов, звуковых практик и других специальных занятий своя цена в VIBES — она задаётся отдельно для каждого события. Смотрите афишу или напишите нам.',
+  pricing_events_desc:  'Саунд-хилинг, воркшопы и гостевые встречи. Точная цена в анонсе; можно оплатить в студии или с баланса VIBES.',
 
+  pricing_more_title:   'Другие услуги студии',
+  pricing_more_sub:     'Подробные таблицы тарифов, фото залов и условия — на отдельных страницах.',
+  pricing_rental_short: 'Зеркальный и Белый залы €30/час, первый этаж от €50/час, вся студия от €100/час.',
+  pricing_coworking_short: 'От €7/час для одного или от €2/чел. в группе; бесплатно между занятиями при балансе от %%class%% VIBES.',
+  pricing_corp_title:   'Частные и корпоративные события',
+  pricing_corp_short:   'Ecstatic Dance €30–50/чел.; саунд-хилинг, воркшопы и командные встречи — по расчёту.',
+  pricing_corp_go:      'Форматы событий →',
+  pricing_gift_short:   'Электронные и печатные сертификаты на занятия или любую сумму — на практики и услуги студии.',
+  pricing_gift_go:      'Выбрать сертификат →',
 
   pricing_coworking_title: 'Коворкинг',
   pricing_coworking_desc:  'Открытое рабочее пространство на первом этаже — Wi-Fi, чай и кофе включены.',
-  pricing_coworking_from:  'Если на балансе больше %%class%% VIBES, коворкинг между занятиями для вас бесплатный. В остальных случаях — по обычным тарифам.',
-  pricing_coworking_link:  'Посмотреть тарифы',
+  pricing_coworking_from:  'Бесплатно между занятиями при балансе от %%class%% VIBES. В остальных случаях — по тарифам коворкинга.',
+  pricing_coworking_link:  'Тарифы коворкинга →',
 
   pricing_how_title:    'Как это работает',
   pricing_how1_title:   'Выберите класс',
@@ -1773,12 +1799,12 @@ Object.assign(SVS_TRANSLATIONS.en, {
 
 
 
-  pv_mp_title:          '{{Pass}}',
-  pv_mp_sub:            'For regular practice. The more classes in a {{pass}}, the lower the price per class. The price per class assumes you use all classes.',
-  pv_badge_popular:     'Most popular',
+  pv_mp_title:          '{{Pass:pl}}',
+  pv_mp_sub:            'For regular practice — the more classes in a {{pass}}, the lower the price per class.',
+  pv_badge_popular:     'Popular',
   pv_sp_title:          '{{Starter}}',
   pv_sp_badge:          'New clients · once',
-  pv_sp_sub:            'For new guests only: choose one of the three options, once. VIBES are added to your balance automatically after your payment is confirmed.',
+  pv_sp_sub:            'For new guests only — choose one of three options, once. Valid for 30 days from your first attended class.',
 
   pv_eq_1:              'to your balance · 1 class',
   pv_eq_2:              'to your balance · 2 classes',
@@ -1793,8 +1819,8 @@ Object.assign(SVS_TRANSLATIONS.en, {
   pv_drop_name:         'Single visit',
   pv_drop_desc:         'One class. You can pay at the studio without using VIBES.',
 
-  pv_pay_title:         'Payment at the studio',
-  pv_pay_text:          'Online payment is not available yet. {{Pass:pl}}, {{starter:pl}}, top-ups and drop-in classes are paid at the studio. Once the administrator confirms payment for a {{pass}}, {{starter}} or top-up, VIBES are added to your balance.',
+  pv_pay_title:         'Payment at the studio & VIBES',
+  pv_pay_text:          'Online payment is not available yet — drop-ins, {{starter:pl}} and {{pass:pl}} are paid at the studio. {{Pass:pl}} and {{starter:pl}} are credited to your VIBES balance, which also unlocks free co-working between classes and gift VIBES for regular practice.',
 
 
   pv_faq_title:         'Questions & Answers',
@@ -1802,7 +1828,7 @@ Object.assign(SVS_TRANSLATIONS.en, {
   pv_faq4_q:            'Can I buy a {{starter}} more than once?',
   pv_faq4_a:            'No. A {{starter}} is for new clients and can be purchased only once — choose SP1, SP2 or SP4. After that, {{pass:pl}} and top-ups are available.',
   pv_faq5_q:            'Can I top up a small amount?',
-  pv_faq5_a:            'Yes — any amount, at the rate %%topup%% = 1 VIBE.',
+  pv_faq5_a:            'Yes — any amount, %%topup%% = 1 VIBE.',
   pv_faq6_q:            'How much is a special class?',
   pv_faq6_a:            'Special classes, workshops and events have their own price in VIBES, set separately for each one. Check the schedule or ask the administrator.',
   pv_faq7_q:            'Can I come without a {{pass}}?',
@@ -1824,11 +1850,11 @@ Object.assign(SVS_TRANSLATIONS.ru, {
 
 
   pv_mp_title:          '{{Pass:pl}}',
-  pv_mp_sub:            'Для регулярной практики. Чем больше занятий в {{pass:prep}}, тем ниже цена одного занятия. Цена занятия указана при использовании всех занятий.',
+  pv_mp_sub:            'Для регулярной практики: чем больше занятий в {{pass:prep}}, тем ниже цена одного визита.',
   pv_badge_popular:     'Популярный',
   pv_sp_title:          '{{Starter}}',
   pv_sp_badge:          'Для новых · один раз',
-  pv_sp_sub:            'Только новым гостям. Можно выбрать один из трёх вариантов один раз. VIBES начисляются на баланс автоматически после подтверждения оплаты.',
+  pv_sp_sub:            'Только для новых гостей: можно выбрать один из трёх вариантов один раз. Действует 30 дней с первого посещения.',
 
   pv_eq_1:              'на баланс · 1 занятие',
   pv_eq_2:              'на баланс · 2 занятия',
@@ -1843,8 +1869,8 @@ Object.assign(SVS_TRANSLATIONS.ru, {
   pv_drop_name:         'Разовое занятие',
   pv_drop_desc:         'Одно занятие. Можно оплатить в студии, не используя VIBES.',
 
-  pv_pay_title:         'Оплата в студии',
-  pv_pay_text:          'Онлайн-оплата пока недоступна. {{Pass:pl}}, {{starter:pl}}, пополнения и разовые занятия оплачиваются в студии. Когда администратор подтвердит оплату {{pass:gen}}, {{starter:gen}} или пополнения, VIBES поступят на баланс.',
+  pv_pay_title:         'Оплата в студии и баланс VIBES',
+  pv_pay_text:          'Онлайн-оплата пока недоступна — разовые занятия, {{starter:pl}} и {{pass:pl}} оплачиваются в студии. {{Pass:pl}} и {{starter:pl}} зачисляются на ваш баланс VIBES: с ним доступен бесплатный коворкинг между занятиями и VIBES в подарок за регулярную практику.',
 
 
   pv_faq_title:         'Вопросы и ответы',
@@ -1852,7 +1878,7 @@ Object.assign(SVS_TRANSLATIONS.ru, {
   pv_faq4_q:            'Можно купить {{starter}} ещё раз?',
   pv_faq4_a:            'Нет. {{Starter}} — для новых клиентов, купить его можно только один раз: выберите SP1, SP2 или SP4. Дальше доступны {{pass:pl}} и пополнение баланса.',
   pv_faq5_q:            'Можно пополнить баланс на небольшую сумму?',
-  pv_faq5_a:            'Да — на любую сумму по курсу %%topup%% = 1 VIBE.',
+  pv_faq5_a:            'Да — на любую сумму, %%topup%% = 1 VIBE.',
   pv_faq6_q:            'Сколько стоит специальное занятие?',
   pv_faq6_a:            'У специальных занятий, воркшопов и событий своя цена в VIBES, она задаётся отдельно для каждого. Смотрите расписание или уточните у администратора.',
   pv_faq7_q:            'Можно прийти без {{pass:gen}}?',
@@ -1860,7 +1886,7 @@ Object.assign(SVS_TRANSLATIONS.ru, {
   pv_faq8_q:            'Можно оплатить онлайн?',
   pv_faq8_a:            'Пока нет. Оплата проходит в студии. Когда администратор подтвердит оплату {{pass:gen}}, {{starter:gen}} или пополнения, VIBES появятся на балансе.',
   pv_faq11_q:           'Можно ли вернуть деньги за неиспользованные VIBES?',
-  pv_faq11_a:           'По решению студии стоимость неиспользованных купленных VIBES может быть возвращена из расчёта %%refund%% за VIBE. Подаренные VIBES не подлежат возврату.',
+  pv_faq11_a:           'По решению студии стоимость неиспользованных купленных VIBES может быть возвращена из расчёта %%refund%% за VIBE. VIBES в подарок не подлежат возврату.',
 
   pv_rental_title:      'Аренда пространства',
   pv_rental_desc:       'Залы, почасовые тарифы, варианты расстановки и что включено — на отдельной странице.',
