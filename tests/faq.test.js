@@ -68,7 +68,10 @@ t('факты сверены с сайтом', () => {
 t('ссылка «Частые вопросы» в подвале и в мобильном меню рядом с «Контактами»', () => {
   assert.ok(read('tools/footer.html').includes('<a href="/contact#faq" data-i18n="nav_faq">FAQ</a>'));
   const h = read('tools/header.html');
-  assert.ok(/data-i18n="nav_contact">Contact<\/a>\s*<a href="\/contact#faq" class="mobile-nav-link" data-i18n="nav_faq">FAQ<\/a>/.test(h));
+  const mob = h.slice(h.indexOf('id="mobileNav"'));
+  const contactIdx = mob.indexOf('data-i18n="nav_contact">Contact');
+  const faqIdx = mob.indexOf('href="/contact#faq"');
+  assert.ok(contactIdx > 0 && faqIdx > contactIdx && faqIdx - contactIdx < 350);
 });
 t('tools/seo.py собирает FAQPage из блока #faq', () => {
   const seo = read('tools/seo.py');

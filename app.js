@@ -18,21 +18,35 @@
   // ── MOBILE MENU ──────────────────────────────────────────────────
   const menuBtn  = document.getElementById('mobileMenuBtn');
   const mobileNav = document.getElementById('mobileNav');
+  const backdrop  = document.getElementById('mobileNavBackdrop');
 
   if (menuBtn && mobileNav) {
+    const setMenuOpen = (open) => {
+      mobileNav.classList.toggle('is-open', open);
+      menuBtn.classList.toggle('is-open', open);
+      if (backdrop) backdrop.classList.toggle('is-open', open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+      mobileNav.setAttribute('aria-hidden', String(!open));
+    };
+
     menuBtn.addEventListener('click', () => {
-      const isOpen = mobileNav.classList.toggle('is-open');
-      menuBtn.setAttribute('aria-expanded', isOpen);
-      mobileNav.setAttribute('aria-hidden', !isOpen);
+      setMenuOpen(!mobileNav.classList.contains('is-open'));
+    });
+
+    if (backdrop) {
+      backdrop.addEventListener('click', () => setMenuOpen(false));
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileNav.classList.contains('is-open')) {
+        setMenuOpen(false);
+        menuBtn.focus();
+      }
     });
 
     // Close on link click
     mobileNav.querySelectorAll('.mobile-nav-link').forEach(link => {
-      link.addEventListener('click', () => {
-        mobileNav.classList.remove('is-open');
-        menuBtn.setAttribute('aria-expanded', 'false');
-        mobileNav.setAttribute('aria-hidden', 'true');
-      });
+      link.addEventListener('click', () => setMenuOpen(false));
     });
   }
 

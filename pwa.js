@@ -404,7 +404,10 @@
       a.addEventListener('click', function (e) {
         e.preventDefault();
         nav.classList.remove('is-open'); nav.setAttribute('aria-hidden', 'true');
-        var btn = D.getElementById('mobileMenuBtn'); if (btn) btn.setAttribute('aria-expanded', 'false');
+        var btn = D.getElementById('mobileMenuBtn');
+        if (btn) { btn.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); }
+        var bd = D.getElementById('mobileNavBackdrop');
+        if (bd) bd.classList.remove('is-open');
         act('link');
       });
     }
@@ -453,7 +456,29 @@
     a.setAttribute('title', label);
     var tip = a.querySelector('.svs-wa-tip'); if (tip) tip.textContent = t('wa_tip', 'Chat with us');
   }
+  function navBackdropSync() {
+    var nav = D.getElementById('mobileNav');
+    var bd = D.getElementById('svsNavBackdrop');
+    if (nav && !bd && D.body) {
+      bd = D.createElement('div');
+      bd.id = 'svsNavBackdrop'; bd.className = 'mobile-nav-backdrop'; bd.setAttribute('aria-hidden', 'true');
+      D.body.appendChild(bd);
+      var closeNav = function () {
+        var n = D.getElementById('mobileNav');
+        if (n) { n.classList.remove('is-open'); n.setAttribute('aria-hidden', 'true'); }
+        var b = D.getElementById('mobileMenuBtn');
+        if (b) b.setAttribute('aria-expanded', 'false');
+        bd.classList.remove('is-open');
+      };
+      bd.addEventListener('click', closeNav);
+      D.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && bd.classList.contains('is-open')) closeNav();
+      });
+    }
+    if (bd) bd.classList.toggle('is-open', !!(nav && nav.classList.contains('is-open')));
+  }
   function waSync() {
+    navBackdropSync();
     var a = D.getElementById('svsWa'); if (!a) return;
     var hide = waBlocked();
     a.classList.toggle('is-hidden', hide);

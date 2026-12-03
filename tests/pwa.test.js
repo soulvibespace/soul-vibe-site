@@ -245,9 +245,12 @@ t('WhatsApp прячется при окне, меню, cookie и всплыва
 t('мобильное меню: две группы, без «Мой кабинет», соцсети одним рядом', () => {
   const h = read('tools/header.html');
   const mob = h.slice(h.indexOf('id="mobileNav"'));
-  const hrefs = [...mob.matchAll(/class="mobile-nav-link" data-i18n="([a-z_]+)"/g)].map((m) => m[1]);
-  assert.deepStrictEqual(hrefs, ['nav_schedule', 'nav_classes', 'nav_passes', 'nav_vibes', 'footer_gift', 'nav_about', 'nav_rent', 'nav_reviews', 'nav_contact', 'nav_faq']);
+  const hrefs = [...mob.matchAll(/data-i18n="([a-z_]+)"/g)]
+    .map((m) => m[1])
+    .filter((k) => k !== 'nav_group_studio');
+  assert.deepStrictEqual(hrefs, ['nav_schedule', 'nav_classes', 'nav_passes', 'nav_vibes', 'footer_gift', 'nav_rent', 'nav_about', 'nav_reviews', 'nav_contact', 'nav_faq']);
   assert.ok(!mob.includes('nav_account'));
+  assert.ok(mob.includes('/schedule?cat=yogaday') && mob.includes('Open Yoga Day'));
   assert.ok(mob.includes('mobile-nav-group--main') && mob.includes('data-i18n="nav_group_studio"'));
   const social = mob.slice(mob.indexOf('mobile-nav-social'));
   assert.deepStrictEqual([...social.matchAll(/aria-label="([A-Za-z]+)"/g)].map((m) => m[1]), ['Instagram', 'TikTok', 'WhatsApp']);
