@@ -3532,13 +3532,19 @@ a.bm-confirm-btn:hover { color: #fff; }
   }
   .mobile-menu-btn[aria-expanded="true"] { background: var(--color-primary, #6f5f8c); color: #fff; }
   .mobile-nav-backdrop.is-open {
-    display: block; position: fixed; inset: 0; top: 54px; z-index: 98;
+    display: block; position: fixed; inset: 0; top: 54px; z-index: 94;
     background: rgba(45, 38, 56, 0.24);
     backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
   }
+  html.svs-tabs .mobile-nav-backdrop.is-open {
+    bottom: var(--svs-tabbar-full);
+  }
+  html.svs-nav-open .svs-pop {
+    opacity: 0 !important; pointer-events: none !important;
+  }
   .mobile-nav {
     position: fixed; top: 64px; right: 12px; left: auto; z-index: 3;
-    width: min(272px, calc(100vw - 24px));
+    width: min(296px, calc(100vw - 24px));
     padding: 8px; border-radius: 20px;
     border: 1px solid rgba(111, 95, 140, 0.14);
     background: rgba(250, 248, 244, 0.94);
