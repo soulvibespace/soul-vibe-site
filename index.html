@@ -141,8 +141,54 @@
     <span data-i18n="btn_book_float">Book now</span>
   </a>
 
-  <!-- ═══════════════════════════════════════ HERO ═══════════════════════════════════════ -->
-  <section class="hero" id="home">
+  <!-- ═══════════════════════════════════════ MOBILE APP HOME (<=900px ONLY) ═══════════════════════════════════════ -->
+  <section class="mobile-home-app" aria-label="Home">
+    <div class="mob-hero">
+      <img src="images/hero.webp" alt="Yoga class at Soul Vibe Space studio in Limassol" class="mob-hero-img" width="1400" height="788" fetchpriority="high"/>
+      <div class="mob-hero-overlay"></div>
+      <div class="mob-hero-content container">
+        <p class="mob-hero-eyebrow" data-i18n="home_mob_eyebrow">Yoga Studio · Limassol</p>
+        <p class="mob-hero-title" data-i18n="home_mob_title">Daily yoga in the heart of Limassol</p>
+        <p class="mob-hero-trust" data-i18n="home_mob_trust">★ 5.0 · 700+ guests · classes in EN &amp; RU</p>
+      </div>
+    </div>
+    <div class="mob-hub container">
+      <div class="mob-cta-wrap">
+        <a href="/schedule" class="mob-primary-cta" data-i18n="home_mob_cta">Book a class</a>
+        <a href="/pricing#starter" class="mob-starter-note">
+          <span data-i18n="home_starter_prefix">New here?</span>
+          <strong data-i18n="home_starter_link">Starter Pack from €10 per class</strong>
+          <span aria-hidden="true">›</span>
+        </a>
+      </div>
+
+      <a href="/schedule?cat=yogaday" class="mob-oyd-card">
+        <span class="mob-oyd-date" aria-hidden="true">
+          <span class="mob-oyd-day" data-i18n="home_oyd_day">13</span>
+          <span class="mob-oyd-month" data-i18n="home_oyd_month">DEC</span>
+        </span>
+        <span class="mob-oyd-body">
+          <span class="mob-oyd-title">Open Yoga Day</span>
+          <span class="mob-oyd-meta">
+            <span data-i18n="home_oyd_meta">14 classes ·</span>
+            <span class="mob-oyd-free" data-i18n="home_oyd_free">Free</span>
+          </span>
+        </span>
+        <span class="mob-oyd-btn" data-i18n="home_oyd_btn">Choose</span>
+      </a>
+
+      <div class="mob-upcoming-head">
+        <h2 class="mob-upcoming-title" data-i18n="schedule_title">Upcoming classes</h2>
+        <a href="/schedule" class="mob-upcoming-all" data-i18n="home_upcoming_all">Full schedule</a>
+      </div>
+      <div id="mobile-schedule-days" class="mob-upcoming-list">
+        <!-- Populated by app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ HERO (DESKTOP) ═══════════════════════════════════════ -->
+  <section class="hero desktop-only-home" id="home">
     <div class="hero-image-wrap">
       <img src="images/hero.webp" alt="Yoga class at Soul Vibe Space studio in Limassol" class="hero-img" width="1400" height="788" fetchpriority="high"
                srcset="images/hero.webp 1400w, images/hero.webp 700w"
@@ -222,8 +268,8 @@
     </div>
   </section>
 
-  <!-- ═══════════════════════════════════════ SCHEDULE ═══════════════════════════════════════ -->
-  <section class="schedule-section section" id="schedule">
+  <!-- ═══════════════════════════════════════ SCHEDULE (DESKTOP) ═══════════════════════════════════════ -->
+  <section class="schedule-section section desktop-only-home" id="schedule">
     <div class="container">
       <div class="section-header">
         <p class="section-eyebrow" data-i18n="schedule_eyebrow">Live schedule</p>

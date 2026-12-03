@@ -139,10 +139,10 @@
       padding-bottom: 2px;
     }
     .filter-pills::-webkit-scrollbar { display: none; }
-    @media (max-width: 480px) {
+    @media (max-width: 600px) {
       .filter-group { flex: 1 1 100%; }
-      .filter-pills { flex-wrap: wrap; overflow-x: visible; min-width: 0; max-width: 100%; }
-      .filter-pill { font-size: .74rem; padding: 5px 11px; }
+      .filter-pills { flex-wrap: nowrap; overflow-x: auto; min-width: 0; max-width: 100%; padding-bottom: 4px; }
+      .filter-pill { font-size: .78rem; padding: 6px 13px; flex-shrink: 0; }
     }
     .filter-pill {
       font-family: var(--font-sans);
@@ -484,7 +484,11 @@
     }
     .schedule-meta strong { color: var(--text-primary); }
 
-    /* ── Mobile ── */
+    .mob-card-time,
+    .mob-card-meta,
+    .mob-card-price { display: none; }
+
+    /* ── Mobile (app-style UX <= 600px; desktop untouched) ── */
     @media (max-width: 600px) {
       .schedule-page { padding-top: 10px; }
       .schedule-page .page-eyebrow,
@@ -498,7 +502,7 @@
         margin-bottom: 10px;
       }
       .schedule-head-bar .page-title {
-        font-size: 1.18rem;
+        font-size: 1.32rem;
         margin-bottom: 0;
         line-height: 1.15;
         min-width: 0;
@@ -507,67 +511,95 @@
         display: inline-flex;
         width: auto;
         margin-bottom: 0;
-        padding: 2px;
+        padding: 3px;
         gap: 2px;
         flex-shrink: 0;
+        background: #efece6;
+        border: 1px solid rgba(111, 95, 140, 0.14);
       }
       .schedule-head-bar .schedule-view-btn {
         flex: 0 0 auto;
         min-width: 0;
-        min-height: 28px;
-        padding: 3px 10px;
-        font-size: .7rem;
-        letter-spacing: .02em;
+        min-height: 30px;
+        padding: 3px 12px;
+        font-size: .76rem;
+        letter-spacing: 0;
+        color: var(--color-primary, #6f5f8c);
+      }
+      .schedule-head-bar .schedule-view-btn.active {
+        background: #fff;
+        color: #2d2638;
+        box-shadow: 0 2px 6px rgba(45, 38, 56, 0.08);
       }
       .schedule-filters { gap: 6px; margin-bottom: 10px; }
       .filter-label { display: none; }
-      .filter-pills { gap: 5px; }
-      .filter-pill { font-size: .72rem; padding: 4px 10px; }
+      .filter-pills { gap: 6px; }
       .filter-pill-tag { font-size: .58rem; padding: 1px 6px; }
       .date-strip { gap: 6px; margin-bottom: 12px; padding: 2px 0 4px; }
-      .date-chip { min-width: 44px; padding: 5px 4px; border-radius: 11px; }
-      .date-chip-num { font-size: .92rem; }
-      .day-header { margin: 10px 0 8px; padding-bottom: 6px; }
+      .date-chip { min-width: 46px; padding: 6px 4px; border-radius: 12px; }
+      .date-chip-num { font-size: .94rem; }
+      .day-header { margin: 12px 0 8px; padding-bottom: 6px; }
       .schedule-day { margin-bottom: 16px; }
 
-      /* Compact card: time | thumb + title + badge, tight price + Book row below */
+      /* Clean 3-column mobile app card: class photo | time + title + meta | Book + price */
       .slot-card {
-        grid-template-columns: 48px minmax(0, 1fr);
-        grid-template-rows: auto auto;
-        gap: 0 10px;
-        padding: 10px 12px;
-        border-radius: 12px;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-rows: auto;
+        align-items: center;
+        gap: 10px;
+        padding: 11px 12px;
+        border-radius: 16px;
+        border: 1px solid rgba(111, 95, 140, 0.14);
+        background: #fff;
+        box-shadow: 0 2px 8px rgba(45, 38, 56, 0.04);
         max-width: 100%;
       }
-      .card-time { align-items: flex-start; justify-content: flex-start; padding-top: 1px; }
-      .card-time-start { font-size: .88rem; }
-      .card-time-end { font-size: .7rem; }
-      .card-time-dur { font-size: .64rem; margin-top: 3px; padding: 1px 5px; }
-      .card-info-row { gap: 9px; align-items: flex-start; }
-      .card-thumb { width: 42px; height: 42px; border-radius: 9px; }
-      .card-name { font-size: .92rem; margin-bottom: 3px; line-height: 1.22; }
-      .card-category-badge { font-size: .64rem; padding: 1px 6px; }
-      .card-cta {
-        grid-column: 1 / -1;
-        grid-row: 2;
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        min-width: 0;
-        margin-top: 7px;
-        padding-top: 7px;
-        border-top: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+      .card-time,
+      .card-meta,
+      .card-cta > .card-price { display: none !important; }
+      .card-info-row { gap: 10px; align-items: center; }
+      .card-thumb { width: 52px; height: 52px; border-radius: 12px; border: none; background: #f1eef6; }
+      .mob-card-time {
+        display: flex;
+        align-items: baseline;
+        gap: 2px;
+        margin-bottom: 2px;
+        line-height: 1.2;
       }
-      .card-cta .card-price { flex: 1 1 auto; min-width: 0; font-size: .78rem; }
-      .card-cta .price-hint { display: none; }
+      .mob-card-time strong { font-size: .92rem; font-weight: 700; color: #2d2638; }
+      .mob-card-time span { font-size: .78rem; color: #827a8e; }
+      .card-name { font-size: .95rem; margin-bottom: 2px; line-height: 1.22; color: #2d2638; }
+      .mob-card-meta { display: block; font-size: .74rem; color: #766e82; }
+      .card-cta {
+        grid-column: auto;
+        grid-row: auto;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        margin-top: 0;
+        padding-top: 0;
+        border-top: none;
+      }
       .card-cta .card-book-btn {
         flex: 0 0 auto;
-        min-height: 34px;
-        line-height: 34px;
-        padding: 0 16px;
-        font-size: .74rem;
+        min-height: 36px;
+        line-height: 36px;
+        padding: 0 15px;
+        font-size: .8rem;
+        font-weight: 600;
+        letter-spacing: 0;
+        text-transform: none;
       }
+      .mob-card-price {
+        display: block;
+        font-size: .7rem;
+        font-weight: 500;
+        color: #766e82;
+        text-align: center;
+        white-space: nowrap;
+      }
+      .mob-card-price.free { color: #3a5e3c; font-weight: 600; }
       .schedule-grid { padding-bottom: 24px; }
     }
   
@@ -1829,6 +1861,13 @@
         ? `<img class="card-thumb" src="${escapeHtml(s.service_picture)}" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'">`
         : '';
 
+      const vibesLabel = (t('sched_price_vibes') && t('sched_price_vibes') !== 'sched_price_vibes')
+        ? t('sched_price_vibes')
+        : '€20 · 20 VIBES';
+      const mobPriceLabel = isYogaDay ? escapeHtml(freeWord) : (s.price > 0 ? `€${s.price}` : escapeHtml(vibesLabel));
+      const mobMetaParts = [durLabel];
+      if (teacher) mobMetaParts.push(teacher);
+
       return `
         <div class="slot-card">
           <div class="card-time">
@@ -1840,7 +1879,9 @@
             <div class="card-info-row">
               ${thumbHtml}
               <div class="card-info-text">
+                <div class="mob-card-time"><strong>${timeStart}</strong>${timeEnd ? `<span>–${timeEnd}</span>` : ''}</div>
                 <div class="card-name" title="${escapeHtml(info.title)}">${escapeHtml(info.title)}</div>
+                <div class="mob-card-meta">${escapeHtml(mobMetaParts.join(' · '))}</div>
                 <div class="card-meta">
                   ${teacher ? `<span class="card-instructor">${avatarHtml}${escapeHtml(teacher)}</span>` : ''}
                   ${catLabel ? `<span class="card-category-badge">${catLabel}</span>` : ''}
@@ -1858,6 +1899,7 @@
               aria-label="${escapeHtml(t('sched_book_aria').replace('{name}', classFullName(s, lang)).replace('{date}', s.date).replace('{time}', timeStart))}">
               ${bookLabel}
             </button>
+            <span class="mob-card-price ${isYogaDay ? 'free' : ''}">${mobPriceLabel}</span>
           </div>
         </div>`;
     }

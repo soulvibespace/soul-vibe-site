@@ -99,6 +99,7 @@
 
   // == UPCOMING CLASSES ON HOMEPAGE ==================================
   var scheduleDaysWrap = document.getElementById('schedule-days');
+  var mobileScheduleDaysWrap = document.getElementById('mobile-schedule-days');
   var classesGridWrap  = document.getElementById('classes-grid');
 
   var API_BASE_HOME = window.SVS_API_BASE || 'https://soul-vibe-api.onrender.com';
@@ -226,6 +227,123 @@
           scheduleDaysWrap.innerHTML = '<p style="color:var(--text-secondary);font-size:.9rem;padding:16px 0 0"><a href="schedule.html" style="color:var(--accent)">View full schedule</a></p>';
           console.error('Homepage schedule:', err);
         });
+    })();
+  }
+
+  if (mobileScheduleDaysWrap) {
+    mobileScheduleDaysWrap.innerHTML = [1,2,3].map(function() {
+      return '<div class="mob-slot-skeleton"></div>';
+    }).join('');
+    (function() {
+      var today = new Date();
+      var endDay = new Date(today); endDay.setDate(today.getDate() + 5);
+      var from = today.toISOString().slice(0,10);
+      var to   = endDay.toISOString().slice(0,10);
+      var cachedUpcoming = [];
+
+      function formatShortDay(dateStr, now, lang) {
+        var dt = new Date(dateStr + 'T12:00:00');
+        if (dt.toDateString() === now.toDateString()) {
+          return lang === 'ru' ? '\u0421\u0415\u0413\u041e\u0414\u041d\u042f' : 'TODAY';
+        }
+        var wd = dt.toLocaleDateString(lang === 'ru' ? 'ru-RU' : 'en-GB', { weekday: 'short' }).replace('.', '').toUpperCase();
+        var d = dt.getDate();
+        var m = dt.getMonth() + 1;
+        return wd + ' ' + d + '.' + (m < 10 ? '0' + m : m);
+      }
+
+      function detectClassLang(rawName) {
+        var s = String(rawName || '');
+        if (/\b(english|eng|en)\b/i.test(s) || /\(\u0430\u043d\u0433\u043b\.?\)/i.test(s)) return 'EN';
+        if (/\b(russian|rus|ru)\b/i.test(s) || /\(\u0440\u0443\u0441\.?\)/i.test(s)) return 'RU';
+        return '';
+      }
+
+      function cleanClassName(rawName) {
+        return String(rawName || '')
+          .replace(/\s*\((English|Russian|Eng|Rus|\u0430\u043d\u0433\u043b\.?|\u0440\u0443\u0441\.?)\)\s*/gi, ' ')
+          .replace(/,\s*\d+\s*(min|\u043c\u0438\u043d)\b/gi, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function renderMobileUpcoming() {
+        var lang = getHomeLang();
+        var now = new Date();
+        mobileScheduleDaysWrap.innerHTML = '';
+
+        if (!cachedUpcoming.length) {
+          mobileScheduleDaysWrap.innerHTML = '<p class="mob-upcoming-empty"><a href="/schedule">'
+            + (lang === 'ru' ? '\u041e\u0442\u043a\u0440\u044b\u0442\u044c \u0440\u0430\u0441\u043f\u0438\u0441\u0430\u043d\u0438\u0435' : 'View full schedule')
+            + '</a></p>';
+          return;
+        }
+
+        var bookLabel = lang === 'ru' ? '\u0417\u0430\u043f\u0438\u0441\u0430\u0442\u044c\u0441\u044f' : 'Book';
+        var minWord   = lang === 'ru' ? '\u043c\u0438\u043d' : 'min';
+
+        cachedUpcoming.forEach(function(slot) {
+          var time = (slot.start_time || slot.time || '').slice(0, 5);
+          var rawName = slot.service_name || slot.name || '';
+          var title = cleanClassName(rawName) || rawName;
+          var clsLang = detectClassLang(rawName);
+          var dur = slot.duration ? (slot.duration + ' ' + minWord) : ('60 ' + minWord);
+          var metaParts = [dur];
+          if (clsLang) metaParts.push(clsLang);
+          var pic = slot.service_picture || svcPhotoHome(slot) || '';
+          var sid = String(slot.service_id || '');
+          var sdate = String(slot.date || '');
+          var stime = String(slot.start_time || slot.time || '');
+
+          var card = document.createElement('div');
+          card.className = 'mob-slot-card';
+          card.innerHTML =
+            '<div class="mob-slot-when">'
+              + '<span class="mob-slot-day">' + escH(formatShortDay(sdate, now, lang)) + '</span>'
+              + '<span class="mob-slot-time">' + escH(time) + '</span>'
+            + '</div>'
+            + (pic
+                ? '<img class="mob-slot-thumb" src="' + escH(pic) + '" alt="" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">'
+                : '<span class="mob-slot-thumb" aria-hidden="true"></span>')
+            + '<div class="mob-slot-info">'
+              + '<p class="mob-slot-title">' + escH(title) + '</p>'
+              + '<p class="mob-slot-meta">' + escH(metaParts.join(' \u00b7 ')) + '</p>'
+            + '</div>'
+            + '<button type="button" class="mob-slot-btn">' + escH(bookLabel) + '</button>';
+
+          var btn = card.querySelector('.mob-slot-btn');
+          if (btn) {
+            btn.addEventListener('click', function() {
+              if (typeof ClassModal !== 'undefined' && ClassModal.open) {
+                ClassModal.open(sid, sdate, stime);
+              } else {
+                window.location.href = '/schedule';
+              }
+            });
+          }
+          mobileScheduleDaysWrap.appendChild(card);
+        });
+      }
+
+      fetchRetryHome(API_BASE_HOME + '/api/schedule?from=' + from + '&to=' + to, 2)
+        .then(function(data) {
+          var slots = Array.isArray(data) ? data : (data.schedule || data.slots || []);
+          var now = new Date();
+          cachedUpcoming = slots.filter(function(s) {
+            var dt = new Date(s.date + 'T' + (s.start_time || s.time || '00:00'));
+            return dt > now;
+          }).slice(0, 3);
+          renderMobileUpcoming();
+        })
+        .catch(function(err) {
+          cachedUpcoming = [];
+          renderMobileUpcoming();
+          console.error('Mobile homepage schedule:', err);
+        });
+
+      window.addEventListener('svs:langchange', function() {
+        if (cachedUpcoming.length) renderMobileUpcoming();
+      });
     })();
   }
 
