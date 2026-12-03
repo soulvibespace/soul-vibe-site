@@ -59,7 +59,7 @@ t('факты сверены с сайтом', () => {
   assert.ok(/first visit/.test(a(4)) && /when you attend, not when you book/.test(a(4)));
   assert.ok(a(5).includes('%%freeze%%') && a(5).includes('/account'));
   assert.ok(a(6).includes('50 Agias Zonis, Limassol 3090'));
-  assert.ok(a(7).includes('6 months') && a(7).includes('€20 to €240'));
+  assert.ok(a(7).includes('1 year') && a(7).includes('€20 to €240'));
   const rooms = JSON.parse(read('data/rental.json')).rooms;
   assert.deepStrictEqual(rooms.map((r) => r.size_m2), [35, 35, 100, 170]);
   assert.ok(a(8).includes('170 m²') && a(8).includes('two 35 m² halls') && a(8).includes('100 m²') && a(8).includes('up to 50 guests'));
