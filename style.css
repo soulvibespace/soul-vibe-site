@@ -44,12 +44,12 @@
   --hero-min-h:      clamp(460px, 66vh, 700px);     /* home hero (was 92vh) */
   --hero-min-h-sm:   min(68svh, 560px);             /* home hero on phones */
 
-  /* Brand Purple palette */
-  --color-primary:           #6B4FA0;
-  --color-primary-hover:     #5a3f8a;
-  --color-primary-active:    #4a3070;
-  --color-primary-light:     #f0ebfb;
-  --color-primary-highlight: #d8cdf0;
+  /* Brand Purple palette — soft logo lavender (#6f5f8c) */
+  --color-primary:           #6f5f8c;
+  --color-primary-hover:     #5e4f7a;
+  --color-primary-active:    #50426a;
+  --color-primary-light:     #f1eef6;
+  --color-primary-highlight: #ddd6e8;
 
   /* Warm beige surfaces */
   --color-bg:             #f8f7f4;
@@ -2480,7 +2480,7 @@ button { cursor: pointer; background: none; border: none; }
 }
 .bm-success-icon {
   width: 64px; height: 64px;
-  background: linear-gradient(135deg, #6B4FA0, #8B6FC0);
+  background: linear-gradient(135deg, #6f5f8c, #8c7ca8);
   color: #fff;
   border-radius: 50%;
   display: flex;
@@ -3530,20 +3530,20 @@ a.bm-confirm-btn:hover { color: #fff; }
     width: 36px; height: 36px; min-width: 36px; min-height: 36px; margin: 0;
     border-radius: 50%; transition: background .18s ease, color .18s ease;
   }
-  .mobile-menu-btn[aria-expanded="true"] { background: #46326e; color: #fff; }
+  .mobile-menu-btn[aria-expanded="true"] { background: var(--color-primary, #6f5f8c); color: #fff; }
   .mobile-nav-backdrop.is-open {
     display: block; position: fixed; inset: 0; top: 54px; z-index: 98;
-    background: rgba(45, 33, 70, 0.24);
+    background: rgba(45, 38, 56, 0.24);
     backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
   }
   .mobile-nav {
     position: fixed; top: 64px; right: 12px; left: auto; z-index: 3;
     width: min(272px, calc(100vw - 24px));
     padding: 8px; border-radius: 20px;
-    border: 1px solid rgba(70, 50, 110, 0.12);
+    border: 1px solid rgba(111, 95, 140, 0.14);
     background: rgba(250, 248, 244, 0.94);
     backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-    box-shadow: 0 20px 48px rgba(45, 33, 70, 0.18), 0 2px 8px rgba(45, 33, 70, 0.08);
+    box-shadow: 0 20px 48px rgba(45, 38, 56, 0.16), 0 2px 8px rgba(45, 38, 56, 0.08);
   }
   html.svs-tabs .mobile-nav.is-open {
     max-height: calc(100vh - 76px - var(--svs-tabbar-full));
@@ -3555,9 +3555,9 @@ a.bm-confirm-btn:hover { color: #fff; }
   .mobile-nav-social { display: none; }
   .mobile-nav .mobile-nav-group--studio .mobile-nav-link {
     padding: 11px 12px; font-size: .95rem; font-weight: 500;
-    color: #2d2146; border-bottom: 1px solid rgba(70, 50, 110, 0.08);
+    color: #2d2638; border-bottom: 1px solid rgba(111, 95, 140, 0.10);
   }
-  .mobile-nav .mobile-nav-group--studio .mobile-nav-link:hover { color: #46326e; }
+  .mobile-nav .mobile-nav-group--studio .mobile-nav-link:hover { color: var(--color-primary, #6f5f8c); }
   .mobile-nav .mobile-nav-group--studio .mobile-nav-link--featured {
     background: rgba(78, 107, 79, 0.11); border-radius: 13px; border-bottom: none;
     margin-bottom: 4px; color: #2b412c; font-weight: 600;
@@ -3566,9 +3566,9 @@ a.bm-confirm-btn:hover { color: #fff; }
   .mobile-nav .mobile-nav-group--studio .mobile-nav-link:last-child { border-bottom: none; }
   .mobile-nav-install {
     margin-top: 6px; padding: 0 14px; min-height: 44px; border-radius: 13px;
-    border: none; background: #46326e; color: #fff; font-size: .9rem; font-weight: 600;
+    border: none; background: var(--color-primary, #6f5f8c); color: #fff; font-size: .9rem; font-weight: 600;
   }
-  .mobile-nav-install:hover { background: #372559; color: #fff; }
+  .mobile-nav-install:hover { background: var(--color-primary-hover, #5e4f7a); color: #fff; }
 }
 
 /* Подсказка «Установить приложение» (/account) */
