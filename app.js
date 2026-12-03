@@ -133,99 +133,120 @@
 
   if (scheduleDaysWrap) {
     scheduleDaysWrap.innerHTML = '<style>@keyframes svspulse{0%,100%{opacity:1}50%{opacity:.45}}</style>'
-      + [1,2,3,4,5].map(function() {
-          return '<div style="height:72px;border-radius:12px;background:var(--border);animation:svspulse 1.5s infinite;margin-bottom:8px"></div>';
+      + [1,2,3].map(function() {
+          return '<div class="home-slot-skeleton"></div>';
         }).join('');
 
     (function() {
       var today = new Date();
-      var tomorrow = new Date(today); tomorrow.setDate(today.getDate() + 1);
+      var endDay = new Date(today); endDay.setDate(today.getDate() + 5);
       var from = today.toISOString().slice(0,10);
-      var to   = tomorrow.toISOString().slice(0,10);
+      var to   = endDay.toISOString().slice(0,10);
+      var cachedUpcoming = [];
+
+      function formatShortDay(dateStr, now, lang) {
+        var dt = new Date(dateStr + 'T12:00:00');
+        if (dt.toDateString() === now.toDateString()) {
+          return lang === 'ru' ? '\u0421\u0415\u0413\u041e\u0414\u041d\u042f' : 'TODAY';
+        }
+        var wd = dt.toLocaleDateString(lang === 'ru' ? 'ru-RU' : 'en-GB', { weekday: 'short' }).replace('.', '').toUpperCase();
+        var d = dt.getDate();
+        var m = dt.getMonth() + 1;
+        return wd + ' ' + d + '.' + (m < 10 ? '0' + m : m);
+      }
+
+      function detectClassLang(rawName) {
+        var s = String(rawName || '');
+        if (/\b(english|eng|en)\b/i.test(s) || /\(\u0430\u043d\u0433\u043b\.?\)/i.test(s)) return 'EN';
+        if (/\b(russian|rus|ru)\b/i.test(s) || /\(\u0440\u0443\u0441\.?\)/i.test(s)) return 'RU';
+        return '';
+      }
+
+      function cleanClassName(rawName) {
+        return String(rawName || '')
+          .replace(/\s*\((English|Russian|Eng|Rus|\u0430\u043d\u0433\u043b\.?|\u0440\u0443\u0441\.?)\)\s*/gi, ' ')
+          .replace(/,\s*\d+\s*(min|\u043c\u0438\u043d)\b/gi, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function renderHomeUpcoming() {
+        var lang = getHomeLang();
+        var now = new Date();
+        scheduleDaysWrap.innerHTML = '';
+
+        if (!cachedUpcoming.length) {
+          scheduleDaysWrap.innerHTML = '<p class="home-upcoming-empty"><a href="/schedule">'
+            + (lang === 'ru' ? '\u041e\u0442\u043a\u0440\u044b\u0442\u044c \u0440\u0430\u0441\u043f\u0438\u0441\u0430\u043d\u0438\u0435' : 'View full schedule')
+            + '</a></p>';
+          return;
+        }
+
+        var bookLabel = lang === 'ru' ? '\u0417\u0430\u043f\u0438\u0441\u0430\u0442\u044c\u0441\u044f' : 'Book';
+        var minWord   = lang === 'ru' ? '\u043c\u0438\u043d' : 'min';
+
+        cachedUpcoming.forEach(function(slot) {
+          var time = (slot.start_time || slot.time || '').slice(0, 5);
+          var rawName = slot.service_name || slot.name || '';
+          var title = cleanClassName(rawName) || rawName;
+          var clsLang = detectClassLang(rawName);
+          var dur = slot.duration ? (slot.duration + ' ' + minWord) : ('60 ' + minWord);
+          var metaParts = [dur];
+          if (clsLang) metaParts.push(clsLang);
+          var pic = slot.service_picture || svcPhotoHome(slot) || '';
+          var sid = String(slot.service_id || '');
+          var sdate = String(slot.date || '');
+          var stime = String(slot.start_time || slot.time || '');
+
+          var card = document.createElement('div');
+          card.className = 'home-slot-card';
+          card.innerHTML =
+            '<div class="home-slot-when">'
+              + '<span class="home-slot-day">' + escH(formatShortDay(sdate, now, lang)) + '</span>'
+              + '<span class="home-slot-time">' + escH(time) + '</span>'
+            + '</div>'
+            + (pic
+                ? '<img class="home-slot-thumb" src="' + escH(pic) + '" alt="" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">'
+                : '<span class="home-slot-thumb home-slot-thumb--empty" aria-hidden="true"></span>')
+            + '<div class="home-slot-info">'
+              + '<p class="home-slot-title">' + escH(title) + '</p>'
+              + '<p class="home-slot-meta">' + escH(metaParts.join(' \u00b7 ')) + '</p>'
+            + '</div>'
+            + '<button type="button" class="home-slot-btn" data-sid="' + escH(sid) + '" data-date="' + escH(sdate) + '" data-time="' + escH(stime) + '">' + escH(bookLabel) + '</button>';
+
+          var btn = card.querySelector('.home-slot-btn');
+          if (btn) {
+            btn.addEventListener('click', function() {
+              if (typeof ClassModal !== 'undefined' && ClassModal.open) {
+                ClassModal.open(sid, sdate, stime);
+              } else {
+                window.location.href = '/schedule';
+              }
+            });
+          }
+          scheduleDaysWrap.appendChild(card);
+        });
+      }
 
       fetchRetryHome(API_BASE_HOME + '/api/schedule?from=' + from + '&to=' + to, 2)
         .then(function(data) {
           var slots = Array.isArray(data) ? data : (data.schedule || data.slots || []);
           var now = new Date();
-          var upcoming = slots.filter(function(s) {
+          cachedUpcoming = slots.filter(function(s) {
             var dt = new Date(s.date + 'T' + (s.start_time || s.time || '00:00'));
             return dt > now;
-          }).slice(0, 8);
-
-          scheduleDaysWrap.innerHTML = '';
-
-          if (!upcoming.length) {
-            scheduleDaysWrap.innerHTML = '<p style="color:var(--text-secondary);font-size:.9rem;padding:16px 0 0"><a href="schedule.html" style="color:var(--accent)">View full schedule</a></p>';
-            return;
-          }
-
-          var byDay = {};
-          upcoming.forEach(function(s) {
-            if (!byDay[s.date]) byDay[s.date] = [];
-            byDay[s.date].push(s);
-          });
-
-          Object.keys(byDay).forEach(function(date) {
-            var daySlots = byDay[date];
-            var dt = new Date(date + 'T12:00:00');
-            var isToday = dt.toDateString() === now.toDateString();
-            var isTomorrow = dt.toDateString() === tomorrow.toDateString();
-            var lang = getHomeLang();
-            var dayLabel = isToday ? (lang==='ru'?'\u0421\u0435\u0433\u043e\u0434\u043d\u044f':lang==='el'?'\u03a3\u03ae\u03bc\u03b5\u03c1\u03b1':'Today')
-                         : isTomorrow ? (lang==='ru'?'\u0417\u0430\u0432\u0442\u0440\u0430':lang==='el'?'\u0391\u03cd\u03c1\u03b9\u03bf':'Tomorrow')
-                         : dt.toLocaleDateString(lang==='ru'?'ru-RU':lang==='el'?'el-GR':'en-GB', {weekday:'long',day:'numeric',month:'short'});
-
-            var dayEl = document.createElement('div');
-            dayEl.style.cssText = 'margin-bottom:24px';
-            dayEl.innerHTML = '<p style="font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:10px">' + escH(dayLabel) + '</p>';
-
-            var list = document.createElement('div');
-            list.style.cssText = 'display:flex;flex-direction:column;gap:8px';
-
-            daySlots.forEach(function(slot) {
-              var catId = slot.category_id ? Number(slot.category_id) : null;
-              var group = catId ? CAT_MAP_HOME[catId] : null;
-              var color = (CAT_COLORS_HOME[group] || CAT_COLORS_HOME['default']);
-              var time = (slot.start_time || slot.time || '').slice(0,5);
-              var instructor = slot.instructor_name || slot.unit_name || '';
-              var isPast = new Date(slot.date + 'T' + (slot.start_time || slot.time || '00:00')) <= now;
-              var bookLabel = isPast ? (lang==='ru'?'\u041f\u0440\u043e\u0448\u043b\u043e':lang==='el'?'\u03a0\u03ad\u03c1\u03b1\u03c3\u03b5':'Done')
-                                     : (lang==='ru'?'\u0417\u0430\u043f\u0438\u0441\u0430\u0442\u044c\u0441\u044f':lang==='el'?'\u039a\u03c1\u03ac\u03c4\u03b7\u03c3\u03b7':'Book');
-
-              var card = document.createElement('div');
-              card.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;background:var(--surface);border:1px solid var(--border);border-radius:12px';
-              var sid = slot.service_id || '';
-              var sdate = slot.date || '';
-              var stime = slot.start_time || slot.time || '';
-              card.innerHTML =
-                '<div style="display:flex;align-items:center;gap:12px;min-width:0;flex:1">'
-                + '<span style="width:3px;height:36px;background:' + color + ';border-radius:2px;flex-shrink:0"></span>'
-                + '<div style="min-width:0">'
-                  + '<p style="font-family:var(--font-serif);font-size:.97rem;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + escH(slot.service_name || slot.name || '') + '</p>'
-                  + '<p style="font-size:.78rem;color:var(--text-secondary);margin-top:2px">' + time + (instructor ? ' \u00b7 ' + escH(instructor) : '') + '</p>'
-                + '</div></div>'
-                + '<button style="padding:8px 16px;border-radius:100px;background:' + (isPast ? 'var(--border)' : 'var(--accent)') + ';color:' + (isPast ? 'var(--text-secondary)' : '#fff') + ';border:none;font-family:var(--font-sans);font-size:.78rem;font-weight:600;cursor:' + (isPast ? 'default' : 'pointer') + ';white-space:nowrap;flex-shrink:0"'
-                + (isPast ? ' disabled' : ' onclick="ClassModal.open(\'' + sid + '\',\'' + sdate + '\',\'' + stime + '\')"') + '>' + bookLabel + '</button>';
-
-              list.appendChild(card);
-            });
-
-            dayEl.appendChild(list);
-            scheduleDaysWrap.appendChild(dayEl);
-          });
-
-          var lang = getHomeLang();
-          var more = document.createElement('div');
-          more.style.cssText = 'text-align:center;margin-top:20px';
-          more.innerHTML = '<a href="schedule.html" class="btn btn-outline" style="display:inline-flex">'
-            + (lang==='ru'?'\u041f\u043e\u043b\u043d\u043e\u0435 \u0440\u0430\u0441\u043f\u0438\u0441\u0430\u043d\u0438\u0435 \u2192':lang==='el'?'\u03a0\u03bb\u03ae\u03c1\u03b5\u03c2 \u03c0\u03c1\u03cc\u03b3\u03c1\u03b1\u03bc\u03bc\u03b1 \u2192':'View full schedule \u2192')
-            + '</a>';
-          scheduleDaysWrap.appendChild(more);
+          }).slice(0, 3);
+          renderHomeUpcoming();
         })
         .catch(function(err) {
-          scheduleDaysWrap.innerHTML = '<p style="color:var(--text-secondary);font-size:.9rem;padding:16px 0 0"><a href="schedule.html" style="color:var(--accent)">View full schedule</a></p>';
+          cachedUpcoming = [];
+          renderHomeUpcoming();
           console.error('Homepage schedule:', err);
         });
+
+      window.addEventListener('svs:langchange', function() {
+        if (cachedUpcoming.length) renderHomeUpcoming();
+      });
     })();
   }
 

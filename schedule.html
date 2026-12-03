@@ -139,10 +139,10 @@
       padding-bottom: 2px;
     }
     .filter-pills::-webkit-scrollbar { display: none; }
-    @media (max-width: 480px) {
+    @media (max-width: 600px) {
       .filter-group { flex: 1 1 100%; }
-      .filter-pills { flex-wrap: wrap; overflow-x: visible; min-width: 0; max-width: 100%; }
-      .filter-pill { font-size: .74rem; padding: 5px 11px; }
+      .filter-pills { flex-wrap: nowrap; overflow-x: auto; min-width: 0; max-width: 100%; padding-bottom: 4px; }
+      .filter-pill { font-size: .78rem; padding: 6px 13px; flex-shrink: 0; }
     }
     .filter-pill {
       font-family: var(--font-sans);
@@ -413,26 +413,27 @@
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 6px;
+      gap: 4px;
       flex-shrink: 0;
     }
     .card-price {
       font-family: var(--font-sans);
-      font-size: .8rem;
-      font-weight: 600;
+      font-size: .76rem;
+      font-weight: 500;
       color: var(--text-secondary);
+      text-align: right;
     }
-    .card-price.free { color: #22a06b; }
+    .card-price.free { color: #3a5e3c; font-weight: 600; }
     .card-book-btn {
       font-family: var(--font-sans);
-      font-size: .82rem;
-      font-weight: 700;
-      letter-spacing: .04em;
-      text-transform: uppercase;
-      padding: 0 18px;
-      min-height: 44px;
-      line-height: 44px;
-      border-radius: 22px;
+      font-size: .86rem;
+      font-weight: 600;
+      letter-spacing: 0;
+      text-transform: none;
+      padding: 0 20px;
+      min-height: 40px;
+      line-height: 40px;
+      border-radius: 999px;
       background: var(--color-primary, #6f5f8c);
       color: #fff !important;
       border: none;
@@ -441,14 +442,62 @@
       white-space: nowrap;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       text-decoration: none;
     }
-    .card-book-btn:hover { background: var(--color-primary-hover, #5e4f7a); transform: scale(1.03); }
+    .card-book-btn:hover { background: var(--color-primary-hover, #5e4f7a); transform: translateY(-1px); }
     .card-book-btn:disabled {
-      background: #d0ccd8;
-      color: #888 !important;
+      background: #d8d4e0;
+      color: #7c7786 !important;
       cursor: default;
       transform: none;
+    }
+    .card-time-inline {
+      display: flex;
+      align-items: baseline;
+      gap: 2px;
+      margin-bottom: 2px;
+      line-height: 1.2;
+    }
+    .card-time-inline .card-time-start {
+      font-size: .96rem;
+      font-weight: 700;
+      color: #2d2638;
+    }
+    .card-time-inline .card-time-end {
+      font-size: .82rem;
+      font-weight: 400;
+      color: #827a8e;
+    }
+    .slot-card--ux {
+      grid-template-columns: 58px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(111, 95, 140, 0.14);
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(45, 38, 56, 0.04);
+    }
+    .slot-card--ux .card-thumb {
+      width: 58px;
+      height: 58px;
+      border-radius: 12px;
+      border: none;
+      background: #f1eef6;
+    }
+    .slot-card--ux .card-name {
+      font-family: var(--font-serif);
+      font-size: 1.04rem;
+      font-weight: 500;
+      color: #2d2638;
+      margin-bottom: 3px;
+      line-height: 1.25;
+    }
+    .slot-card--ux .card-meta {
+      font-size: .8rem;
+      color: #766e82;
+      gap: 6px;
     }
 
     /* ── Loading / empty states ── */
@@ -530,43 +579,41 @@
       .day-header { margin: 10px 0 8px; padding-bottom: 6px; }
       .schedule-day { margin-bottom: 16px; }
 
-      /* Compact card: time | thumb + title + badge, tight price + Book row below */
-      .slot-card {
-        grid-template-columns: 48px minmax(0, 1fr);
-        grid-template-rows: auto auto;
-        gap: 0 10px;
-        padding: 10px 12px;
-        border-radius: 12px;
+      /* Clean 3-column UX card on mobile: class photo | time + title + meta | Book + price */
+      .slot-card,
+      .slot-card--ux {
+        grid-template-columns: 52px minmax(0, 1fr) auto;
+        grid-template-rows: auto;
+        align-items: center;
+        gap: 10px;
+        padding: 11px 12px;
+        border-radius: 16px;
         max-width: 100%;
       }
-      .card-time { align-items: flex-start; justify-content: flex-start; padding-top: 1px; }
-      .card-time-start { font-size: .88rem; }
-      .card-time-end { font-size: .7rem; }
-      .card-time-dur { font-size: .64rem; margin-top: 3px; padding: 1px 5px; }
-      .card-info-row { gap: 9px; align-items: flex-start; }
-      .card-thumb { width: 42px; height: 42px; border-radius: 9px; }
-      .card-name { font-size: .92rem; margin-bottom: 3px; line-height: 1.22; }
-      .card-category-badge { font-size: .64rem; padding: 1px 6px; }
+      .slot-card--ux .card-thumb { width: 52px; height: 52px; border-radius: 12px; }
+      .card-time-inline .card-time-start { font-size: .92rem; }
+      .card-time-inline .card-time-end { font-size: .78rem; }
+      .slot-card--ux .card-name { font-size: .95rem; margin-bottom: 2px; line-height: 1.22; }
+      .slot-card--ux .card-meta { font-size: .74rem; gap: 4px; }
       .card-cta {
-        grid-column: 1 / -1;
-        grid-row: 2;
-        flex-direction: row;
+        grid-column: auto;
+        grid-row: auto;
+        flex-direction: column;
         align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        min-width: 0;
-        margin-top: 7px;
-        padding-top: 7px;
-        border-top: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+        justify-content: center;
+        gap: 4px;
+        margin-top: 0;
+        padding-top: 0;
+        border-top: none;
       }
-      .card-cta .card-price { flex: 1 1 auto; min-width: 0; font-size: .78rem; }
+      .card-cta .card-price { flex: 0 0 auto; font-size: .7rem; text-align: center; }
       .card-cta .price-hint { display: none; }
       .card-cta .card-book-btn {
         flex: 0 0 auto;
-        min-height: 34px;
-        line-height: 34px;
-        padding: 0 16px;
-        font-size: .74rem;
+        min-height: 36px;
+        line-height: 36px;
+        padding: 0 15px;
+        font-size: .8rem;
       }
       .schedule-grid { padding-bottom: 24px; }
     }
@@ -584,34 +631,38 @@
       .card-price.drop-in .price-dropin, .card-price.drop-in .price-hint { white-space: normal; }
     }
 
-    /* ── View toggle (Week / Month) ── */
+    /* ── View toggle (List / Calendar) ── */
     .schedule-view-toggle {
       display: inline-flex;
-      padding: 4px;
+      padding: 3px;
       gap: 2px;
-      border: 1.5px solid var(--border);
+      border: 1px solid rgba(111, 95, 140, 0.14);
       border-radius: 999px;
-      background: var(--bg-card);
+      background: #efece6;
       margin-bottom: 20px;
     }
     .schedule-view-btn {
       font-family: var(--font-sans);
       font-size: .82rem;
       font-weight: 600;
-      letter-spacing: .04em;
-      min-width: 96px;
-      min-height: 36px;
-      padding: 6px 18px;
+      letter-spacing: 0;
+      min-width: 88px;
+      min-height: 34px;
+      padding: 5px 16px;
       border: 0;
       border-radius: 999px;
       background: transparent;
-      color: var(--text-secondary);
+      color: var(--color-primary, #6f5f8c);
       cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      transition: background .18s, color .18s;
+      transition: background .18s, color .18s, box-shadow .18s;
     }
-    .schedule-view-btn:hover { color: var(--accent); }
-    .schedule-view-btn.active { background: var(--accent); color: #fff; }
+    .schedule-view-btn:hover { color: #2d2638; }
+    .schedule-view-btn.active {
+      background: #fff;
+      color: #2d2638;
+      box-shadow: 0 2px 6px rgba(45, 38, 56, 0.08);
+    }
     .schedule-view-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
     /* ── Month calendar ── */
@@ -921,11 +972,11 @@
 
       <p class="page-eyebrow" data-i18n="schedule_eyebrow">Live Schedule</p>
       <div class="schedule-head-bar">
-        <h1 class="page-title" data-i18n="schedule_title">Weekly Classes</h1>
+        <h1 class="page-title" data-i18n="sched_title_short">Schedule</h1>
         <p class="page-subtitle" data-i18n="schedule_subtitle">Real-time from our studio — updated automatically.</p>
-        <!-- View toggle: Upcoming (next 30 days, default) / Calendar (month grid) -->
+        <!-- View toggle: List (next 30 days, default) / Calendar (month grid) -->
         <div class="schedule-view-toggle" role="group" data-i18n-aria="schedule_view_aria" aria-label="Schedule view">
-          <button type="button" class="schedule-view-btn active" data-schedule-view="upcoming" aria-pressed="true" data-i18n="schedule_view_upcoming">Upcoming</button>
+          <button type="button" class="schedule-view-btn active" data-schedule-view="upcoming" aria-pressed="true" data-i18n="sched_view_list">List</button>
           <button type="button" class="schedule-view-btn" data-schedule-view="month" aria-pressed="false" data-i18n="schedule_view_calendar">Calendar</button>
         </div>
       </div>
@@ -1814,42 +1865,37 @@
       // Open Yoga Day (13.12) classes are free.
       const isYogaDay = catKey === 'YogaDay';
       const freeWord = { en: 'Free', ru: 'Бесплатно', el: 'Δωρεάν' }[lang] || 'Free';
+      const vibesLabel = (t('sched_price_vibes') && t('sched_price_vibes') !== 'sched_price_vibes')
+        ? t('sched_price_vibes')
+        : '€20 · 20 VIBES';
       const priceLabel = isYogaDay
         ? escapeHtml(freeWord)
-        : (s.price > 0
-          ? `€${s.price}`
-          : `<span class="price-dropin">${escapeHtml(t('sched_price_dropin'))}</span><a class="price-hint" href="/pricing" onclick="event.stopPropagation()">${escapeHtml(t('sched_price_hint'))}</a>`);
-      const priceClass = isYogaDay ? 'free' : (s.price > 0 ? '' : 'drop-in');
+        : (s.price > 0 ? `€${s.price}` : escapeHtml(vibesLabel));
+      const priceClass = isYogaDay ? 'free' : '';
 
       const bookLabel = isPast
         ? { en: 'Past', ru: 'Прошло', el: 'Πέρασε' }[lang]
         : { en: 'Book', ru: 'Записаться', el: 'Κράτηση' }[lang];
 
       const thumbHtml = s.service_picture
-        ? `<img class="card-thumb" src="${escapeHtml(s.service_picture)}" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'">`
-        : '';
+        ? `<img class="card-thumb" src="${escapeHtml(s.service_picture)}" alt="" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">`
+        : `<span class="card-thumb" aria-hidden="true"></span>`;
+
+      const metaParts = [durLabel];
+      if (teacher) metaParts.push(teacher);
 
       return `
-        <div class="slot-card">
-          <div class="card-time">
-            <span class="card-time-start">${timeStart}</span>
-            ${timeEnd ? `<span class="card-time-end">${timeEnd}</span>` : ''}
-            <span class="card-time-dur">${durLabel}</span>
-          </div>
+        <div class="slot-card slot-card--ux">
+          ${thumbHtml}
           <div class="card-info">
-            <div class="card-info-row">
-              ${thumbHtml}
-              <div class="card-info-text">
-                <div class="card-name" title="${escapeHtml(info.title)}">${escapeHtml(info.title)}</div>
-                <div class="card-meta">
-                  ${teacher ? `<span class="card-instructor">${avatarHtml}${escapeHtml(teacher)}</span>` : ''}
-                  ${catLabel ? `<span class="card-category-badge">${catLabel}</span>` : ''}
-                </div>
-              </div>
+            <div class="card-time-inline">
+              <span class="card-time-start">${timeStart}</span>
+              ${timeEnd ? `<span class="card-time-end">–${timeEnd}</span>` : ''}
             </div>
+            <div class="card-name" title="${escapeHtml(info.title)}">${escapeHtml(info.title)}</div>
+            <div class="card-meta">${escapeHtml(metaParts.join(' · '))}</div>
           </div>
           <div class="card-cta">
-            <span class="card-price ${priceClass}">${priceLabel}</span>
             <button class="card-book-btn"
               ${isPast ? 'disabled' : ''}
               data-service="${escapeHtml(s.service_id)}"
@@ -1858,6 +1904,7 @@
               aria-label="${escapeHtml(t('sched_book_aria').replace('{name}', classFullName(s, lang)).replace('{date}', s.date).replace('{time}', timeStart))}">
               ${bookLabel}
             </button>
+            <span class="card-price ${priceClass}">${priceLabel}</span>
           </div>
         </div>`;
     }

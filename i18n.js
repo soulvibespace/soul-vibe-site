@@ -178,11 +178,22 @@ const SVS_TRANSLATIONS = {
     btn_book_float: 'Book now',
 
     // ── Hero ──
-    hero_eyebrow:   'Yoga Studio in Limassol, Cyprus',
-    hero_title:     'Yoga &amp;<br>Co-working',
-    hero_subtitle:  'Daily yoga, sound healing and co-working in the heart of Limassol.',
+    hero_eyebrow:   'Yoga Studio · Limassol',
+    hero_title:     'Daily yoga in the heart of Limassol',
+    hero_subtitle:  '★ 5.0 · 700+ guests · classes in EN & RU',
     hero_cta1:      'Explore practices',
     hero_cta2:      'Book a class',
+    home_starter_prefix: 'New here?',
+    home_starter_link:   'Starter Pack from €10 per class',
+    home_oyd_day:        '13',
+    home_oyd_month:      'DEC',
+    home_oyd_meta:       '14 classes ·',
+    home_oyd_free:       'Free',
+    home_oyd_btn:        'Choose',
+    home_upcoming_all:   'Full schedule',
+    sched_title_short:   'Schedule',
+    sched_view_list:     'List',
+    sched_price_vibes:   '%%dropin%% · 20 VIBES',
 
     // ── About ──
     about_eyebrow:      'Who we are',
@@ -526,11 +537,22 @@ const SVS_TRANSLATIONS = {
     btn_book_float: 'Записаться',
 
     // ── Hero ──
-    hero_eyebrow:   'Йога-студия в Лимасоле, Кипр',
-    hero_title:     'Йога и<br>коворкинг',
-    hero_subtitle:  'Йога каждый день, звуковые практики и коворкинг в центре Лимасола.',
+    hero_eyebrow:   'Йога-студия · Лимассол',
+    hero_title:     'Йога каждый день в центре Лимассола',
+    hero_subtitle:  '★ 5.0 · 700+ гостей · занятия на RU и EN',
     hero_cta1:      'Наши практики',
-    hero_cta2:      'Записаться',
+    hero_cta2:      'Записаться на занятие',
+    home_starter_prefix: 'Впервые у нас?',
+    home_starter_link:   'Стартер пак от €10 за занятие',
+    home_oyd_day:        '13',
+    home_oyd_month:      'ДЕК',
+    home_oyd_meta:       '14 практик ·',
+    home_oyd_free:       'Бесплатно',
+    home_oyd_btn:        'Выбрать',
+    home_upcoming_all:   'Всё расписание',
+    sched_title_short:   'Расписание',
+    sched_view_list:     'Список',
+    sched_price_vibes:   '%%dropin%% · 20 VIBES',
 
     // ── About ──
     about_eyebrow:      'Кто мы',
