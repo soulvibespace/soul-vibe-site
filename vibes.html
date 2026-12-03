@@ -341,62 +341,58 @@
         gap: 14px;
         margin-bottom: 28px;
       }
-      .vm-eyebrow {
-        margin: 0;
-        font-size: .72rem;
-        font-weight: 700;
-        letter-spacing: .12em;
-        text-transform: uppercase;
-        color: #4e6b4f;
+      .vm-hero-card {
+        text-align: center;
+        padding: 24px 18px 20px;
+        border-radius: 24px;
+        background:
+          radial-gradient(70% 72% at 50% 0%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 72%),
+          radial-gradient(54% 60% at 90% 100%, color-mix(in srgb, #5f8a6a 11%, transparent), transparent 72%),
+          #ffffff;
+        border: 1px solid rgba(111, 95, 140, 0.16);
+        box-shadow: 0 6px 20px rgba(45, 38, 56, 0.04);
+      }
+      .vm-wordmark {
+        display: block;
+        height: 44px;
+        width: auto;
+        margin: 0 auto 10px;
       }
       .vm-title {
-        margin: -6px 0 0;
+        margin: 0;
         font-family: var(--font-serif);
-        font-size: 1.9rem;
+        font-size: 1.55rem;
         font-weight: 400;
-        line-height: 1.12;
+        line-height: 1.14;
         color: #2d2638;
+        text-wrap: balance;
       }
       .vm-sub {
-        margin: -6px 0 0;
-        font-size: .88rem;
-        line-height: 1.42;
-        color: #6b6375;
+        margin: 10px auto 0;
+        max-width: 340px;
+        font-size: .86rem;
+        line-height: 1.48;
+        color: #5d5568;
       }
-      .vm-rate-card {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        align-items: center;
-        gap: 12px;
-        padding: 18px 18px;
-        border-radius: 22px;
-        background: var(--color-primary, #6f5f8c);
-        color: #fff;
-        box-shadow: 0 10px 26px rgba(111, 95, 140, 0.24);
+      .vm-rate-info {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 12px 14px;
+        border-radius: 16px;
+        background: #f1eef6;
+        border: 1px solid rgba(111, 95, 140, 0.14);
+        color: #4b3f63;
+        font-size: .78rem;
+        line-height: 1.4;
       }
-      .vm-rate-big {
-        margin: 0;
-        font-family: var(--font-serif);
-        font-size: 1.65rem;
-        font-weight: 400;
-        line-height: 1.1;
+      .vm-rate-info .lt {
+        width: 16px;
+        margin-top: 1px;
       }
-      .vm-rate-small {
-        margin: 4px 0 0;
-        font-size: .8rem;
-        color: rgba(255, 255, 255, 0.86);
-      }
-      .vm-rate-right { text-align: right; }
-      .vm-rate-eq {
-        margin: 0;
-        font-size: .95rem;
+      .vm-rate-info strong {
+        color: #2d2638;
         font-weight: 700;
-      }
-      .vm-rate-note {
-        margin: 4px 0 0;
-        font-size: .76rem;
-        line-height: 1.32;
-        color: rgba(255, 255, 255, 0.88);
       }
       .vm-steps {
         display: grid;
@@ -723,18 +719,10 @@
 
       <!-- Mobile-only app VIBES overview (<= 768px; desktop untouched) -->
       <section class="mob-vibes-app" aria-label="VIBES studio balance">
-        <p class="vm-eyebrow" data-i18n="vm_eyebrow">VIBES · STUDIO BALANCE</p>
-        <h2 class="vm-title" data-i18n="vm_title">One balance for every practice</h2>
-        <p class="vm-sub" data-i18n="vm_sub">Book classes from your VIBES balance and earn gift VIBES as you practice.</p>
-        <div class="vm-rate-card">
-          <div>
-            <p class="vm-rate-big">%%class%% VIBES</p>
-            <p class="vm-rate-small" data-i18n="vm_rate_left">= 1 class</p>
-          </div>
-          <div class="vm-rate-right">
-            <p class="vm-rate-eq">€1 = 1 VIBE</p>
-            <p class="vm-rate-note" data-i18n="vm_rate_right">and a Class Pass gives you extra VIBES for the same price</p>
-          </div>
+        <div class="vm-hero-card">
+          <img class="vm-wordmark" src="images/vibes-wordmark.svg" alt="VIBES" width="882" height="240" decoding="async" />
+          <h2 class="vm-title" data-i18n="vb_h1">Your balance for classes.</h2>
+          <p class="vm-sub" data-i18n="vb_lead">One simple studio balance for every class you love — so you practise freely, get gift classes along the way, and enjoy Soul Vibe Space at your own pace.</p>
         </div>
         <div class="vm-steps">
           <div class="vm-step">
@@ -783,6 +771,10 @@
               <p class="vm-gift-desc" data-i18n="vm_g4_d">With 20+ VIBES on your balance</p>
             </div>
           </div>
+        </div>
+        <div class="vm-rate-info">
+          <span class="lt lt--2" aria-hidden="true"></span>
+          <span><strong>%%class%% VIBES</strong> <span data-i18n="vm_rate_left">= 1 class</span> · <strong>€1 = 1 VIBE</strong>, <span data-i18n="vm_rate_right">and a Class Pass gives you extra VIBES for the same price</span></span>
         </div>
       </section>
 
