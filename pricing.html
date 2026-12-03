@@ -546,6 +546,266 @@
     #personal { scroll-margin-top: 110px; }
     #personal .dropin-name { margin-top: 0; }
     .pv-personal-price { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 400; color: var(--accent); white-space: nowrap; margin: 0; }
+
+    /* ── Mobile App Pricing Picker (<= 768px ONLY; desktop 100% untouched) ── */
+    .mob-pricing-app,
+    .mob-pricing-bar { display: none; }
+    @media (max-width: 768px) {
+      .pricing-page { padding-top: 14px; padding-bottom: 120px; }
+      .desktop-pricing-head,
+      .desktop-pricing-core {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        pointer-events: none;
+      }
+      .mob-pricing-app {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .pm-title {
+        font-family: var(--font-serif);
+        font-size: 1.95rem;
+        font-weight: 400;
+        color: #2d2638;
+        margin: 0;
+        line-height: 1.12;
+      }
+      .pm-sub {
+        font-size: .88rem;
+        color: #6b6375;
+        margin: -6px 0 2px;
+        line-height: 1.4;
+      }
+      .pm-seg {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4px;
+        padding: 4px;
+        border-radius: 999px;
+        background: #efece6;
+        border: 1px solid rgba(111, 95, 140, 0.12);
+      }
+      .pm-seg-btn {
+        border: none;
+        background: transparent;
+        border-radius: 999px;
+        min-height: 40px;
+        font-family: var(--font-sans);
+        font-size: .86rem;
+        font-weight: 600;
+        color: var(--color-primary, #6f5f8c);
+        cursor: pointer;
+        transition: background .18s, color .18s, box-shadow .18s;
+      }
+      .pm-seg-btn.active {
+        background: #fff;
+        color: #2d2638;
+        box-shadow: 0 2px 8px rgba(45, 38, 56, 0.08);
+      }
+      .pm-freq-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .pm-freq-row[hidden] { display: none; }
+      .pm-freq-label {
+        font-size: .84rem;
+        color: #4b4456;
+      }
+      .pm-freq-pills {
+        display: inline-flex;
+        gap: 8px;
+      }
+      .pm-freq-btn {
+        min-width: 38px;
+        height: 36px;
+        padding: 0 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(111, 95, 140, 0.24);
+        background: #fff;
+        font-family: var(--font-sans);
+        font-size: .84rem;
+        font-weight: 600;
+        color: #2d2638;
+        cursor: pointer;
+      }
+      .pm-freq-btn.active {
+        background: var(--color-primary, #6f5f8c);
+        border-color: var(--color-primary, #6f5f8c);
+        color: #fff;
+      }
+      .pm-hero-card {
+        background: var(--color-primary, #6f5f8c);
+        color: #fff;
+        border-radius: 22px;
+        padding: 18px 18px 16px;
+        box-shadow: 0 10px 26px rgba(111, 95, 140, 0.24);
+      }
+      .pm-hero-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+      .pm-hero-badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.18);
+        font-size: .68rem;
+        font-weight: 700;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        color: #fff;
+      }
+      .pm-hero-bonus {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: #e7efe4;
+        color: #2f5131;
+        font-size: .74rem;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .pm-hero-meta {
+        font-size: .88rem;
+        color: rgba(255, 255, 255, 0.9);
+        margin: 0 0 6px;
+      }
+      .pm-hero-price-row {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        margin-bottom: 6px;
+      }
+      .pm-hero-price {
+        font-family: var(--font-serif);
+        font-size: 2.35rem;
+        font-weight: 400;
+        line-height: 1;
+      }
+      .pm-hero-per {
+        font-size: .92rem;
+        color: rgba(255, 255, 255, 0.92);
+      }
+      .pm-hero-save {
+        font-size: .8rem;
+        color: rgba(255, 255, 255, 0.84);
+        margin: 0;
+      }
+      .pm-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .pm-row {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 13px 16px;
+        border-radius: 16px;
+        background: #fff;
+        border: 1px solid rgba(111, 95, 140, 0.16);
+        text-align: left;
+        cursor: pointer;
+        font-family: var(--font-sans);
+      }
+      .pm-row-name {
+        display: block;
+        font-size: .95rem;
+        font-weight: 700;
+        color: #2d2638;
+      }
+      .pm-row-meta {
+        display: block;
+        font-size: .78rem;
+        color: #766e82;
+        margin-top: 2px;
+      }
+      .pm-row-right {
+        text-align: right;
+        flex-shrink: 0;
+      }
+      .pm-row-price {
+        display: block;
+        font-size: 1rem;
+        font-weight: 700;
+        color: #2d2638;
+      }
+      .pm-row-per {
+        display: block;
+        font-size: .74rem;
+        color: #766e82;
+        margin-top: 2px;
+      }
+      .pm-vibes-note {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 13px 14px;
+        border-radius: 16px;
+        background: #e7efe4;
+        border: 1px solid rgba(78, 107, 79, 0.18);
+        color: #2f4331;
+        font-size: .8rem;
+        line-height: 1.42;
+      }
+      .pm-vibes-note svg { flex-shrink: 0; margin-top: 2px; color: #4e6b4f; }
+      .mob-pricing-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: var(--svs-tabbar-full, 64px);
+        z-index: 88;
+        padding: 10px 16px;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-top: 1px solid rgba(111, 95, 140, 0.15);
+        box-shadow: 0 -4px 16px rgba(45, 38, 56, 0.06);
+      }
+      .pm-bar-title {
+        font-size: .95rem;
+        font-weight: 700;
+        color: #2d2638;
+        margin: 0;
+      }
+      .pm-bar-sub {
+        font-size: .74rem;
+        color: #766e82;
+        margin: 2px 0 0;
+      }
+      .pm-bar-buy {
+        border: none;
+        border-radius: 999px;
+        background: var(--color-primary, #6f5f8c);
+        color: #fff;
+        min-height: 44px;
+        padding: 0 26px;
+        font-family: var(--font-sans);
+        font-size: .92rem;
+        font-weight: 600;
+        cursor: pointer;
+        flex-shrink: 0;
+        box-shadow: 0 6px 16px rgba(111, 95, 140, 0.24);
+      }
+      .pm-bar-buy:active { background: #50426a; }
+    }
   </style>
   <link rel="stylesheet" href="/compact.css" />
 </head>
@@ -652,13 +912,38 @@
   <main class="pricing-page">
     <div class="container">
 
+      <!-- Mobile-only interactive pass picker (<= 768px; desktop untouched) -->
+      <section class="mob-pricing-app" id="mobPricingApp" aria-label="Choose a Class Pass">
+        <h2 class="pm-title" data-i18n="nav_pricing">Prices</h2>
+        <p class="pm-sub" data-i18n="pm_dropin_line">Single drop-in class — %%dropin%%, paid at the studio.</p>
+        <div class="pm-seg" role="tablist">
+          <button type="button" class="pm-seg-btn" id="pmTabNew" role="tab" aria-selected="false" data-i18n="pm_tab_new">First time</button>
+          <button type="button" class="pm-seg-btn active" id="pmTabReg" role="tab" aria-selected="true" data-i18n="pm_tab_reg">Regular practice</button>
+        </div>
+        <div class="pm-freq-row" id="pmFreqRow">
+          <span class="pm-freq-label" data-i18n="pm_freq_label">How often per week?</span>
+          <div class="pm-freq-pills">
+            <button type="button" class="pm-freq-btn" data-freq="1">1</button>
+            <button type="button" class="pm-freq-btn active" data-freq="2">2</button>
+            <button type="button" class="pm-freq-btn" data-freq="3">3+</button>
+          </div>
+        </div>
+        <div class="pm-hero-card" id="pmHeroCard"></div>
+        <div class="pm-list" id="pmList"></div>
+        <div class="pm-vibes-note">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c-4.5-2.5-7-6.5-7-11 2.8 0 5.3 1.4 7 4 1.7-2.6 4.2-4 7-4 0 4.5-2.5 8.5-7 11Z"/><path d="M12 14V4"/></svg>
+          <span id="pmNoteText" data-i18n="pm_vibes_note">Your Class Pass tops up your VIBES balance: 20 VIBES = 1 class. Validity starts from your first visit; freeze up to 90 days.</span>
+        </div>
+      </section>
+
       <!-- Page header -->
-      <div style="margin-bottom: var(--head-gap);">
+      <div class="desktop-pricing-head" style="margin-bottom: var(--head-gap);">
         <p class="page-eyebrow" data-i18n="pricing_eyebrow">Pricing</p>
         <h1 class="page-title" data-i18n="pricing_h1">Classes and prices</h1>
         <p class="page-lead" data-i18n="pricing_lead">All studio prices in one place — drop-in classes, Starter Pack for new guests, Class Passes, personal programmes and studio services.</p>
       </div>
 
+      <div class="desktop-pricing-core">
       <!-- ── SINGLE CLASSES (REGULAR + SPECIAL) ── -->
       <section id="drop-in" class="vp-pair" aria-label="Single classes">
         <div class="dropin-row">
@@ -825,6 +1110,7 @@
           <a href="/contact#faq" class="btn btn-outline btn-sm" data-i18n="nav_faq">FAQ</a>
         </div>
       </div>
+      </div><!-- /.desktop-pricing-core -->
 
       <hr class="pricing-divider">
 
@@ -1132,6 +1418,139 @@
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (d) { if (d && d.personal) { P = d.personal; render(); } })
         .catch(function () {});
+      window.addEventListener('svs:langchange', render);
+    })();
+  </script>
+  <!-- Mobile sticky buy bar (<= 768px only) -->
+  <div class="mob-pricing-bar" id="mobPricingBar">
+    <div>
+      <p class="pm-bar-title" id="pmBarTitle">Multi Pass 8 · €130</p>
+      <p class="pm-bar-sub" data-i18n="pm_card_sub">Online card payment</p>
+    </div>
+    <button type="button" class="pm-bar-buy" id="pmBarBuy" data-i18n="pm_buy_btn">Buy</button>
+  </div>
+
+  <!-- Mobile pass picker controller -->
+  <script>
+    (function () {
+      var MP = [
+        { code: 'MP4',  name: 'Multi Pass 4',  classes: 4,  days: 30,  price: 70,  per: '€17.50', perRu: '€17,50', bonus: 10, save: 10 },
+        { code: 'MP8',  name: 'Multi Pass 8',  classes: 8,  days: 60,  price: 130, per: '€16.25', perRu: '€16,25', bonus: 30, save: 30 },
+        { code: 'MP12', name: 'Multi Pass 12', classes: 12, days: 90,  price: 190, per: '€15.83', perRu: '€15,83', bonus: 50, save: 50 },
+        { code: 'MP20', name: 'Multi Pass 20', classes: 20, days: 120, price: 300, per: '€15',    perRu: '€15',    bonus: 100, save: 100 }
+      ];
+      var SP = [
+        { code: 'SP4', name: 'Starter Pack 4', classes: 4, days: 30, price: 40, per: '€10', perRu: '€10', bonus: 40, save: 40 },
+        { code: 'SP2', name: 'Starter Pack 2', classes: 2, days: 30, price: 26, per: '€13', perRu: '€13', bonus: 14, save: 14 },
+        { code: 'SP1', name: 'Starter Pack 1', classes: 1, days: 30, price: 15, per: '€15', perRu: '€15', bonus: 5,  save: 5 }
+      ];
+      var mode = 'reg';
+      var selected = 'MP8';
+
+      function lang() { return (window.SVS_I18N && SVS_I18N.getLang) ? SVS_I18N.getLang() : 'en'; }
+      function tr(k, fb) { var v = (window.SVS_I18N && SVS_I18N.t) ? SVS_I18N.t(k) : fb; return (v && v !== k) ? v : fb; }
+      function classesLabel(n, d) {
+        var l = lang();
+        if (l === 'ru') {
+          var w = n === 1 ? 'занятие' : (n >= 2 && n <= 4 ? 'занятия' : 'занятий');
+          return n + ' ' + w + ' · ' + d + ' дней';
+        }
+        return n + (n === 1 ? ' class' : ' classes') + ' · ' + d + ' days';
+      }
+
+      function render() {
+        var list = mode === 'new' ? SP : MP;
+        var cur = list.find(function (p) { return p.code === selected; }) || list[0];
+        selected = cur.code;
+        var l = lang();
+        var perVal = l === 'ru' ? cur.perRu : cur.per;
+        var full = cur.classes * 20;
+        var saveText = tr('pm_save_tpl', 'Instead of €{full} drop-in — save €{save}')
+          .replace('{full}', full).replace('{save}', cur.save);
+        var bonusText = tr('pm_bonus_tpl', '+{vibes} bonus VIBES').replace('{vibes}', cur.bonus);
+
+        var hero = document.getElementById('pmHeroCard');
+        if (hero) {
+          hero.innerHTML =
+            '<div class="pm-hero-top">' +
+              '<span class="pm-hero-badge">' + tr('pm_rec_badge', 'Best fit') + '</span>' +
+              '<span class="pm-hero-bonus">' + bonusText + '</span>' +
+            '</div>' +
+            '<p class="pm-hero-meta">' + cur.name + ' · ' + classesLabel(cur.classes, cur.days) + '</p>' +
+            '<div class="pm-hero-price-row">' +
+              '<span class="pm-hero-price">€' + cur.price + '</span>' +
+              '<span class="pm-hero-per">' + perVal + ' ' + tr('pm_per_class', 'per class') + '</span>' +
+            '</div>' +
+            '<p class="pm-hero-save">' + saveText + '</p>';
+        }
+
+        var listEl = document.getElementById('pmList');
+        if (listEl) {
+          listEl.innerHTML = list.filter(function (p) { return p.code !== cur.code; }).map(function (p) {
+            var pv = l === 'ru' ? p.perRu : p.per;
+            return '<button type="button" class="pm-row" data-code="' + p.code + '">' +
+              '<span><span class="pm-row-name">' + p.name + '</span>' +
+              '<span class="pm-row-meta">' + classesLabel(p.classes, p.days) + '</span></span>' +
+              '<span class="pm-row-right"><span class="pm-row-price">€' + p.price + '</span>' +
+              '<span class="pm-row-per">' + pv + ' / ' + (l === 'ru' ? 'занятие' : 'class') + '</span></span>' +
+            '</button>';
+          }).join('');
+          listEl.querySelectorAll('.pm-row').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              selected = btn.getAttribute('data-code');
+              render();
+            });
+          });
+        }
+
+        var barTitle = document.getElementById('pmBarTitle');
+        if (barTitle) barTitle.textContent = cur.name + ' · €' + cur.price;
+        var note = document.getElementById('pmNoteText');
+        if (note) note.textContent = tr(mode === 'new' ? 'pm_sp_note' : 'pm_vibes_note', '');
+        var freqRow = document.getElementById('pmFreqRow');
+        if (freqRow) freqRow.hidden = (mode === 'new');
+      }
+
+      var tabNew = document.getElementById('pmTabNew');
+      var tabReg = document.getElementById('pmTabReg');
+      if (tabNew && tabReg) {
+        tabNew.addEventListener('click', function () {
+          mode = 'new'; selected = 'SP4';
+          tabNew.classList.add('active'); tabNew.setAttribute('aria-selected', 'true');
+          tabReg.classList.remove('active'); tabReg.setAttribute('aria-selected', 'false');
+          render();
+        });
+        tabReg.addEventListener('click', function () {
+          mode = 'reg'; selected = 'MP8';
+          tabReg.classList.add('active'); tabReg.setAttribute('aria-selected', 'true');
+          tabNew.classList.remove('active'); tabNew.setAttribute('aria-selected', 'false');
+          render();
+        });
+      }
+      document.querySelectorAll('.pm-freq-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.pm-freq-btn').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          var f = btn.getAttribute('data-freq');
+          selected = f === '1' ? 'MP4' : (f === '3' ? 'MP12' : 'MP8');
+          render();
+        });
+      });
+
+      var buyBtn = document.getElementById('pmBarBuy');
+      if (buyBtn) {
+        buyBtn.addEventListener('click', function () {
+          var codeEl = document.querySelector('.vp-code[data-code="' + selected + '"]');
+          var card = codeEl && codeEl.closest('.vp-card');
+          var realBuy = card && card.querySelector('.vp-buy');
+          if (realBuy) { realBuy.click(); return; }
+          if (typeof AuthModal !== 'undefined') AuthModal.open('login');
+          else location.href = '/account';
+        });
+      }
+
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render);
+      else render();
       window.addEventListener('svs:langchange', render);
     })();
   </script>
