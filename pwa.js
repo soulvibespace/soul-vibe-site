@@ -469,13 +469,16 @@
         var b = D.getElementById('mobileMenuBtn');
         if (b) b.setAttribute('aria-expanded', 'false');
         bd.classList.remove('is-open');
+        D.documentElement.classList.remove('svs-nav-open');
       };
       bd.addEventListener('click', closeNav);
       D.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' && bd.classList.contains('is-open')) closeNav();
       });
     }
-    if (bd) bd.classList.toggle('is-open', !!(nav && nav.classList.contains('is-open')));
+    var open = !!(nav && nav.classList.contains('is-open'));
+    if (bd) bd.classList.toggle('is-open', open);
+    D.documentElement.classList.toggle('svs-nav-open', open);
   }
   function waSync() {
     navBackdropSync();
