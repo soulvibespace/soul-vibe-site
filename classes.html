@@ -1147,8 +1147,7 @@
     // ── Init i18n ──────────────────────────────────────────────────
     document.addEventListener('DOMContentLoaded', () => {
       if (window.SVS_I18N) {
-        const saved = localStorage.getItem('svs_lang') || 'en';
-        SVS_I18N.setLang(saved);
+        SVS_I18N.setLang(SVS_I18N.getLang());
       }
       updateHeaderAuth();
       init();

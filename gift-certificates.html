@@ -733,7 +733,7 @@
     const header = document.getElementById('header');
     window.addEventListener('scroll', () => { header?.classList.toggle('scrolled', window.scrollY > 40); }, { passive: true });
     document.addEventListener('DOMContentLoaded', () => {
-      if (window.SVS_I18N) { const s = localStorage.getItem('svs_lang') || 'en'; SVS_I18N.setLang(s); }
+      if (window.SVS_I18N) { SVS_I18N.setLang(SVS_I18N.getLang()); }
       updateHeaderAuth();
       const barBtn = document.getElementById('m3GcBarBtn');
       const syncBar = () => {
