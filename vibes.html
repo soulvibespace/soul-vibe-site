@@ -61,50 +61,77 @@
     .lt--2 { background: var(--lt-2); }
     .lt--sage { background: #4a7c59; }
 
-    /* ── HERO: чистый, воздушный, продаёт именно VIBES ── */
+    /* ── HERO: компактный, насыщенный сутью на первом экране десктопа ── */
     .vb-hero {
-      position: relative; overflow: hidden; text-align: center;
-      padding: clamp(36px, 5.5vw, 66px) clamp(20px, 4vw, 48px) clamp(30px, 4.8vw, 52px);
-      border-radius: 28px;
+      position: relative; overflow: hidden; text-align: left;
+      padding: clamp(26px, 3.2vw, 38px) clamp(22px, 3.4vw, 42px);
+      border-radius: 26px;
       background:
-        radial-gradient(62% 72% at 50% 0%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 72%),
-        radial-gradient(48% 58% at 88% 100%, color-mix(in srgb, #5f8a6a 11%, transparent), transparent 70%),
+        radial-gradient(56% 78% at 18% 0%, color-mix(in srgb, var(--accent) 11%, transparent), transparent 72%),
+        radial-gradient(48% 68% at 92% 100%, color-mix(in srgb, #5f8a6a 10%, transparent), transparent 70%),
         var(--surface);
-      border: 1px solid color-mix(in srgb, var(--accent) 14%, var(--border));
+      border: 1px solid color-mix(in srgb, var(--accent) 16%, var(--border));
     }
-    .vb-hero-inner { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+    .vb-hero-grid {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: clamp(22px, 3vw, 38px); align-items: center;
+    }
+    .vb-hero-inner { display: flex; flex-direction: column; align-items: flex-start; }
     .vb-pill {
-      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
-      background: color-mix(in srgb, var(--surface) 88%, var(--accent) 12%);
+      display: inline-flex; align-items: center; gap: 8px; padding: 5px 13px; border-radius: 999px;
+      background: color-mix(in srgb, var(--surface) 86%, var(--accent) 14%);
       border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--border));
-      font-size: .82rem; font-weight: 600; color: var(--accent); margin: 0 0 18px;
+      font-size: .8rem; font-weight: 600; color: var(--accent); margin: 0 0 14px;
     }
-    .vb-pill .lt { width: 17px; }
-    .vb-title { margin: 0; display: flex; flex-direction: column; align-items: center; }
-    .vb-wordmark { display: block; height: clamp(48px, 6.8vw, 76px); width: auto; margin-bottom: 10px; }
+    .vb-pill .lt { width: 16px; }
+    .vb-title { margin: 0; display: flex; flex-direction: column; align-items: flex-start; }
+    .vb-wordmark { display: block; height: clamp(42px, 5vw, 60px); width: auto; margin-bottom: 8px; }
     .vb-title-line {
-      font-family: var(--font-serif); font-size: clamp(1.9rem, 4.2vw, 3.15rem); font-weight: 400;
+      font-family: var(--font-serif); font-size: clamp(1.75rem, 3.1vw, 2.55rem); font-weight: 400;
       color: var(--text-primary); line-height: 1.08; letter-spacing: -.02em; text-wrap: balance;
     }
     .vb-lead {
-      margin: 14px 0 0; max-width: 560px;
-      font-size: clamp(.98rem, 1.45vw, 1.08rem); color: var(--text-secondary); line-height: 1.55;
+      margin: 12px 0 0; max-width: 500px;
+      font-size: .96rem; color: var(--text-secondary); line-height: 1.55;
     }
-    .vb-cta { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; margin-top: 26px; }
-    .vb-cta .btn-primary { padding: 13px 28px; font-size: .88rem; }
+    .vb-cta { display: flex; align-items: center; justify-content: flex-start; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+    .vb-cta .btn-primary { padding: 12px 26px; font-size: .86rem; }
     .vb-link-ghost {
-      font-size: .9rem; font-weight: 600; color: var(--text-primary); text-decoration: none;
+      font-size: .88rem; font-weight: 600; color: var(--text-primary); text-decoration: none;
       padding: 10px 14px; border-radius: 999px; transition: color .18s, background .18s;
     }
     .vb-link-ghost:hover { color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
-    .vb-trust {
-      list-style: none; margin: 26px 0 0; padding: 18px 0 0; width: 100%;
-      border-top: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
-      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 24px;
-      font-size: .84rem; color: var(--text-secondary);
+    .vb-hero-card {
+      background: #f6f3fa;
+      border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--border));
+      border-radius: 20px; padding: 20px 22px;
+      display: flex; flex-direction: column; gap: 12px;
     }
-    .vb-trust li { display: inline-flex; align-items: center; gap: 7px; }
-    .vb-trust .lt { width: 15px; }
+    .vb-hero-card-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding-bottom: 10px; border-bottom: 1px solid color-mix(in srgb, var(--accent) 16%, transparent);
+    }
+    .vb-hero-card-title { font-size: .82rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); margin: 0; }
+    .vb-hero-card-rate {
+      font-size: .78rem; font-weight: 600; color: #50426a;
+      background: #ffffff; border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
+      padding: 3px 10px; border-radius: 999px; white-space: nowrap;
+    }
+    .vb-hero-facts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 11px; }
+    .vb-hero-facts li { display: flex; align-items: flex-start; gap: 10px; }
+    .vb-hero-fact-ico {
+      flex: 0 0 auto; width: 26px; height: 26px; margin-top: 1px; border-radius: 999px;
+      background: #ffffff; border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .vb-hero-fact-ico .lt { width: 14px; }
+    .vb-hero-fact-t { display: block; font-size: .9rem; font-weight: 600; color: var(--text-primary); line-height: 1.25; }
+    .vb-hero-fact-d { display: block; font-size: .81rem; color: var(--text-secondary); line-height: 1.4; margin-top: 2px; }
+    .vb-section { margin-top: clamp(32px, 4vw, 48px); }
+    @media (max-width: 900px) {
+      .vb-hero-grid { grid-template-columns: 1fr; }
+    }
 
     /* ── ПОЧЕМУ VIBES ВЫГОДНЕЕ: 4 чистые карточки преимуществ ── */
     .vb-why-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
@@ -778,24 +805,50 @@
         </div>
       </section>
 
-      <!-- ── HERO: продаём сам баланс VIBES ── -->
+      <!-- ── HERO: компактный, сразу раскрывает суть VIBES ── -->
       <section class="vb-hero" aria-labelledby="vbTitle">
-        <div class="vb-hero-inner">
-          <p class="vb-pill"><span class="lt lt--2" aria-hidden="true"></span><span>%%class%% VIBES = <span data-i18n="vb_formula">1 class</span></span></p>
-          <h1 class="vb-title" id="vbTitle">
-            <img class="vb-wordmark" src="images/vibes-wordmark.svg" alt="VIBES" width="882" height="240" decoding="async" />
-            <span class="vb-title-line" data-i18n="vb_h1">Your balance for classes.</span>
-          </h1>
-          <p class="vb-lead" data-i18n="vb_lead">One simple studio balance for every class you love — so you practise freely, get gift classes along the way, and enjoy Soul Vibe Space at your own pace.</p>
-          <div class="vb-cta">
-            <a href="#passes" class="btn btn-primary" data-i18n="vb_cta_pass">Top up VIBES</a>
-            <a href="/account" class="vb-link-ghost" data-i18n="vb_cta_mybal">My balance →</a>
+        <div class="vb-hero-grid">
+          <div class="vb-hero-inner">
+            <p class="vb-pill"><span class="lt lt--2" aria-hidden="true"></span><span>%%class%% VIBES = <span data-i18n="vb_formula">1 class</span></span></p>
+            <h1 class="vb-title" id="vbTitle">
+              <img class="vb-wordmark" src="images/vibes-wordmark.svg" alt="VIBES" width="882" height="240" decoding="async" />
+              <span class="vb-title-line" data-i18n="vb_h1">Your balance for classes.</span>
+            </h1>
+            <p class="vb-lead" data-i18n="vb_lead">One simple studio balance for every class you love — so you practise freely, get gift classes along the way, and enjoy Soul Vibe Space at your own pace.</p>
+            <div class="vb-cta">
+              <a href="#passes" class="btn btn-primary" data-i18n="vb_cta_pass">Top up VIBES</a>
+              <a href="/account" class="vb-link-ghost" data-i18n="vb_cta_mybal">My balance →</a>
+            </div>
           </div>
-          <ul class="vb-trust">
-            <li><span class="lt lt--2" aria-hidden="true"></span><span data-i18n="vb_t1">Valid for all classes</span></li>
-            <li><span class="lt lt--2" aria-hidden="true"></span><span data-i18n="vb_t2">Gift VIBES every month</span></li>
-            <li><span class="lt lt--2" aria-hidden="true"></span><span data-i18n="vb_t3">Freeze up to %%freeze%% days</span></li>
-          </ul>
+          <aside class="vb-hero-card" aria-label="How VIBES works">
+            <div class="vb-hero-card-head">
+              <p class="vb-hero-card-title" data-i18n="vb_desk_card_title">How VIBES works</p>
+              <span class="vb-hero-card-rate">€1 = 1 VIBE</span>
+            </div>
+            <ul class="vb-hero-facts">
+              <li>
+                <span class="vb-hero-fact-ico" aria-hidden="true"><span class="lt lt--sage"></span></span>
+                <span>
+                  <strong class="vb-hero-fact-t" data-i18n="vb_desk_b1_t">Up to +%%MP20.extra_vibes%% gift VIBES</strong>
+                  <span class="vb-hero-fact-d" data-i18n="vb_desk_b1_d">With a Multi Pass — from %%MP20.per%% a class instead of %%dropin%%</span>
+                </span>
+              </li>
+              <li>
+                <span class="vb-hero-fact-ico" aria-hidden="true"><span class="lt lt--2"></span></span>
+                <span>
+                  <strong class="vb-hero-fact-t" data-i18n="vb_desk_b2_t">Monthly activity bonus</strong>
+                  <span class="vb-hero-fact-d" data-i18n="vb_desk_b2_d">+10 or +20 VIBES on the 1st of the month — never expire</span>
+                </span>
+              </li>
+              <li>
+                <span class="vb-hero-fact-ico" aria-hidden="true"><span class="lt lt--2"></span></span>
+                <span>
+                  <strong class="vb-hero-fact-t" data-i18n="vb_desk_b3_t">Flexible &amp; more than classes</strong>
+                  <span class="vb-hero-fact-d" data-i18n="vb_desk_b3_d">Freeze up to %%freeze%% days + free coworking with 20+ VIBES</span>
+                </span>
+              </li>
+            </ul>
+          </aside>
         </div>
       </section>
 
