@@ -266,17 +266,9 @@
     @media (max-width: 768px) {
       .pricing-page { padding: 14px 0 144px !important; }
       #rentalSection > div:first-child { margin-bottom: 12px !important; }
-      #rentalSection > div:first-child .page-eyebrow { display: none; }
-      #rentalSection > div:first-child .page-title { font-size: 1.72rem; line-height: 1.12; margin: 0 0 4px; }
-      #rentalSection > div:first-child .page-lead {
-        font-size: .86rem;
-        line-height: 1.4;
-        margin: 0;
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-      }
+      #rentalSection > div:first-child .page-eyebrow,
+      #rentalSection > div:first-child .page-lead { display: none; }
+      #rentalSection > div:first-child .page-title { font-size: 1.65rem; line-height: 1.12; margin: 0 0 2px; }
       .m3-rent-seg {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -400,12 +392,10 @@
         position: fixed;
         left: 0;
         right: 0;
-        bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+        bottom: calc(58px + env(safe-area-inset-bottom, 0px));
         z-index: 95;
-        padding: 10px 16px;
-        background: rgba(250, 249, 247, .96);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
+        padding: 10px 16px 12px;
+        background: #faf9f7;
         border-top: 1px solid rgba(111, 95, 140, .14);
       }
       .m3-rent-bar-btn {
