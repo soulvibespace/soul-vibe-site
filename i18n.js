@@ -1365,7 +1365,7 @@ const SVS_I18N = (function() {
   const STORE_KEY = 'svs_lang';
   let current = 'en';
 
-  // Persistent storage with fallback
+  // Persistent storage with multi-layer fallback for iOS Safari (localStorage → sessionStorage → cookie)
   const _store = (function() {
     try {
       var s = window['local' + 'Storage'];
@@ -1374,17 +1374,52 @@ const SVS_I18N = (function() {
     } catch(e) { return null; }
   })();
 
+  const _session = (function() {
+    try {
+      var s = window['session' + 'Storage'];
+      s.setItem('_svs_l','1'); s.removeItem('_svs_l');
+      return s;
+    } catch(e) { return null; }
+  })();
+
+  function readCookieLang() {
+    try {
+      var m = (document.cookie || '').match(/(?:^|;\s*)svs_lang=([a-z]{2})(?:;|$)/i);
+      return m ? m[1].toLowerCase() : null;
+    } catch(e) { return null; }
+  }
+
+  function readSavedLang() {
+    var v = null;
+    try { if (_store) v = _store.getItem(STORE_KEY); } catch(e) {}
+    if (ACTIVE_LANGS.includes(v)) return v;
+    try { if (_session) v = _session.getItem(STORE_KEY); } catch(e) {}
+    if (ACTIVE_LANGS.includes(v)) return v;
+    v = readCookieLang();
+    if (ACTIVE_LANGS.includes(v)) return v;
+    return null;
+  }
+
+  function writeSavedLang(lang) {
+    try { if (_store) _store.setItem(STORE_KEY, lang); } catch(e) {}
+    try { if (_session) _session.setItem(STORE_KEY, lang); } catch(e) {}
+    try {
+      document.cookie = STORE_KEY + '=' + encodeURIComponent(lang) + '; path=/; max-age=31536000; SameSite=Lax';
+    } catch(e) {}
+  }
+
   const ACTIVE_LANGS = ['en', 'ru']; // 'el' paused; translations preserved
 
   function getLang() {
-    const saved = _store ? _store.getItem(STORE_KEY) : current;
-    return ACTIVE_LANGS.includes(saved) ? saved : 'en';
+    const saved = readSavedLang();
+    if (saved) return saved;
+    return ACTIVE_LANGS.includes(current) ? current : 'en';
   }
 
   function setLang(lang) {
     if (!ACTIVE_LANGS.includes(lang) || !SVS_TRANSLATIONS[lang]) lang = 'en';
     current = lang;
-    if (_store) _store.setItem(STORE_KEY, lang);
+    writeSavedLang(lang);
     applyLang(lang);
     updateLangButtons(lang);
     // Update html lang attribute
@@ -1445,11 +1480,31 @@ const SVS_I18N = (function() {
   }
 
   function init() {
-    const saved = _store ? _store.getItem(STORE_KEY) : null;
-    // Detect browser language as fallback (only among active languages)
-    const detected = navigator.language ? navigator.language.slice(0, 2) : 'en';
-    const lang = ACTIVE_LANGS.includes(saved) ? saved : (ACTIVE_LANGS.includes(detected) ? detected : 'en');
+    let urlLang = null;
+    try {
+      const p = new URLSearchParams(window.location.search).get('lang');
+      if (p && ACTIVE_LANGS.includes(p.toLowerCase())) urlLang = p.toLowerCase();
+    } catch(e) {}
+    const saved = readSavedLang();
+    // Default to EN on first visit (avoid overriding to RU from Russian iOS browser locale)
+    const lang = urlLang || saved || 'en';
     setLang(lang);
+  }
+
+  // Sync language when iOS Safari restores a page from bfcache (back/forward swipe)
+  if (typeof window !== 'undefined' && window.addEventListener) {
+    window.addEventListener('pageshow', function (ev) {
+      const saved = readSavedLang();
+      if (saved && (ev.persisted || saved !== current || document.documentElement.lang !== saved)) {
+        setLang(saved);
+      }
+    });
+
+    window.addEventListener('storage', function (ev) {
+      if (ev.key === STORE_KEY && ev.newValue && ACTIVE_LANGS.includes(ev.newValue) && ev.newValue !== current) {
+        setLang(ev.newValue);
+      }
+    });
   }
 
   return { init, setLang, t, term, getLang };
