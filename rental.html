@@ -262,6 +262,175 @@
       table.cw-table th { font-size: .66rem; letter-spacing: .04em; }
       table.cw-table td .pp-note { display: block; margin-left: 0; }
     }
+    .m3-rent-seg, .m3-rent-stats, .m3-rent-bar { display: none; }
+    @media (max-width: 768px) {
+      .pricing-page { padding: 14px 0 144px !important; }
+      #rentalSection > div:first-child { margin-bottom: 12px !important; }
+      #rentalSection > div:first-child .page-eyebrow { display: none; }
+      #rentalSection > div:first-child .page-title { font-size: 1.72rem; line-height: 1.12; margin: 0 0 4px; }
+      #rentalSection > div:first-child .page-lead {
+        font-size: .86rem;
+        line-height: 1.4;
+        margin: 0;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .m3-rent-seg {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4px;
+        padding: 4px;
+        border-radius: 999px;
+        background: #f0ede8;
+        margin: 12px 0;
+      }
+      .m3-rent-seg button {
+        border: none;
+        background: transparent;
+        border-radius: 999px;
+        padding: 9px 10px;
+        font-size: .82rem;
+        font-weight: 600;
+        color: var(--text-secondary);
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .m3-rent-seg button.is-active {
+        background: #fff;
+        color: var(--text-primary);
+        box-shadow: 0 2px 6px rgba(0,0,0,.07);
+      }
+      .m3-rent-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+      .m3-rent-stat {
+        background: var(--accent-light, #f1eef6);
+        border-radius: 14px;
+        padding: 10px 8px;
+        text-align: center;
+      }
+      .m3-rent-stat strong {
+        display: block;
+        font-family: var(--font-serif);
+        font-size: 1.15rem;
+        font-weight: 500;
+        color: var(--text-primary);
+        line-height: 1.15;
+      }
+      .m3-rent-stat span {
+        font-size: .72rem;
+        color: var(--text-secondary);
+      }
+      #rooms, #rooms + .rental-subhead-sub { display: none; }
+      .room-grid {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 10px !important;
+        overflow: visible !important;
+        scroll-snap-type: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .room-card {
+        display: grid !important;
+        grid-template-columns: 76px 1fr !important;
+        align-items: center !important;
+        gap: 12px !important;
+        padding: 10px 12px !important;
+        border-radius: 16px !important;
+        min-width: 0 !important;
+        width: 100% !important;
+      }
+      .room-card-img-wrap {
+        width: 76px !important;
+        height: 76px !important;
+        border-radius: 12px !important;
+        overflow: hidden !important;
+        aspect-ratio: 1/1 !important;
+      }
+      .room-card-img { width: 100%; height: 100%; object-fit: cover; }
+      .room-card-body {
+        padding: 0 !important;
+        display: grid !important;
+        grid-template-columns: 1fr auto !important;
+        grid-template-areas: "name price" "meta price" !important;
+        align-items: center !important;
+        column-gap: 8px !important;
+        row-gap: 3px !important;
+      }
+      .room-size { display: none; }
+      .room-name {
+        grid-area: name;
+        font-size: .96rem !important;
+        font-weight: 600 !important;
+        font-family: var(--font-sans) !important;
+        margin: 0 !important;
+      }
+      .room-price {
+        grid-area: price;
+        text-align: right;
+        font-size: 1.08rem !important;
+        font-weight: 700 !important;
+        font-family: var(--font-sans) !important;
+        margin: 0 !important;
+        line-height: 1.15 !important;
+      }
+      .room-price span {
+        display: block;
+        font-size: .72rem !important;
+        font-weight: 400 !important;
+        color: var(--text-secondary);
+      }
+      .room-meta {
+        grid-area: meta;
+        font-size: .75rem !important;
+        margin: 0 !important;
+        gap: 6px !important;
+      }
+      .room-desc { display: none !important; }
+      .m3-rent-bar {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+        z-index: 95;
+        padding: 10px 16px;
+        background: rgba(250, 249, 247, .96);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-top: 1px solid rgba(111, 95, 140, .14);
+      }
+      .m3-rent-bar-btn {
+        flex: 1;
+        padding: 13px 18px;
+        border-radius: 999px;
+        background: var(--accent, #6f5f8c);
+        color: #fff;
+        font-size: .95rem;
+        font-weight: 600;
+        text-align: center;
+        text-decoration: none;
+      }
+      .m3-rent-bar-wa {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        background: #25d366;
+        color: #fff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+    }
   </style>
   <link rel="stylesheet" href="/compact.css" />
 </head>
@@ -733,11 +902,22 @@
             <p class="cw-free" data-i18n="pricing_coworking_from">Co-working is free between classes when your balance is over the cost of a class in VIBES. Otherwise, standard rates apply.</p>
           </section>` : '';
 
+        const isRu = rlang() === 'ru';
         root.innerHTML = `
           <div style="margin-bottom: var(--block-gap);">
             ${rtr(d.meta.eyebrow) ? `<p class="page-eyebrow">${rtr(d.meta.eyebrow)}</p>` : ''}
             <h1 class="page-title">${rtr(d.meta.title)}</h1>
             <p class="page-lead">${rtr(d.meta.lead)}</p>
+          </div>
+
+          <div class="m3-rent-seg" role="tablist">
+            <button type="button" class="is-active" data-rent-tab="rooms" data-i18n="m3_rent_tab_halls">${isRu ? 'Аренда залов' : 'Hall rental'}</button>
+            <button type="button" data-rent-tab="coworking" data-i18n="m3_rent_tab_cowork">${isRu ? 'Коворкинг · от €2/ч' : 'Coworking · from €2/h'}</button>
+          </div>
+          <div class="m3-rent-stats">
+            <div class="m3-rent-stat"><strong>170 м²</strong><span>${isRu ? '2 этажа' : '2 floors'}</span></div>
+            <div class="m3-rent-stat"><strong>${isRu ? 'до 50' : 'up to 50'}</strong><span>${isRu ? 'гостей' : 'guests'}</span></div>
+            <div class="m3-rent-stat"><strong>${d.rooms.length}</strong><span>${isRu ? 'варианта' : 'options'}</span></div>
           </div>
 
           <h2 id="rooms" class="rental-subhead" style="scroll-margin-top: 110px;" data-i18n="rental_rooms_title">Rooms & Rates</h2>
@@ -790,7 +970,18 @@
               </div>
             </div>
           </div>
+          <div class="m3-rent-bar">
+            <a href="https://wa.me/35795642888" target="_blank" rel="noopener" class="m3-rent-bar-btn" data-i18n="m3_rent_cta">${isRu ? 'Запросить даты' : 'Request dates'}</a>
+            <a href="https://wa.me/35795642888" target="_blank" rel="noopener" class="m3-rent-bar-wa" aria-label="WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-2.99 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.83 2.02.9 2.17.07.15.12.32.02.51-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.23 1.61 1.99 1.11.98 2.04 1.29 2.33 1.43.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg></a>
+          </div>
         `;
+        root.querySelectorAll('[data-rent-tab]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            root.querySelectorAll('[data-rent-tab]').forEach(b => b.classList.toggle('is-active', b === btn));
+            const tgt = document.getElementById(btn.getAttribute('data-rent-tab'));
+            if (tgt) tgt.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        });
         if (SVS_I18N && SVS_I18N.t) {
           root.querySelectorAll('[data-i18n]').forEach(el => {
             const key = el.getAttribute('data-i18n');

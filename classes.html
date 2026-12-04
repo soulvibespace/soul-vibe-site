@@ -339,10 +339,96 @@
       text-underline-offset: 2px;
     }
 
-    @media (max-width: 600px) {
-      .classes-grid, .classes-skeleton { grid-template-columns: 1fr; gap: 14px; }
-      .class-card-img, .class-card-img-placeholder, .skel-class-img { aspect-ratio: 16/9; }
-      .classes-page { padding: var(--page-pt) 0 var(--page-pb); }
+    .m3-classes-head { display: contents; }
+    .m3-sched-chip { display: none; }
+    @media (max-width: 768px) {
+      .classes-page { padding: 14px 0 100px !important; }
+      .classes-page .page-eyebrow { display: none; }
+      .m3-classes-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 6px;
+      }
+      .classes-page .page-title {
+        font-size: 1.75rem;
+        line-height: 1.1;
+        margin: 0;
+      }
+      .m3-sched-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 12px;
+        border-radius: 999px;
+        background: var(--accent-light, #f1eef6);
+        color: var(--accent, #6f5f8c);
+        font-size: .78rem;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .classes-page .page-subtitle {
+        font-size: .85rem;
+        line-height: 1.4;
+        margin-bottom: 12px;
+      }
+      .classes-filters {
+        margin-bottom: 10px;
+        gap: 6px;
+      }
+      .classes-meta {
+        font-size: .76rem;
+        margin-bottom: 10px;
+      }
+      .classes-grid, .classes-skeleton {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+      }
+      .class-card {
+        border-radius: 16px;
+        overflow: hidden;
+      }
+      .class-card-img, .class-card-img-placeholder, .skel-class-img {
+        aspect-ratio: 4/3 !important;
+        height: auto !important;
+      }
+      .class-card-body {
+        padding: 10px 10px 12px !important;
+        gap: 5px !important;
+      }
+      .class-card-cat { display: none; }
+      .class-card-name {
+        font-size: .92rem !important;
+        line-height: 1.25 !important;
+        font-family: var(--font-sans) !important;
+        font-weight: 600 !important;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .class-card-desc,
+      .class-read-more-btn { display: none !important; }
+      .class-card-meta {
+        border-top: none !important;
+        padding-top: 0 !important;
+        gap: 6px !important;
+        margin-bottom: 4px;
+      }
+      .class-meta-item { font-size: .74rem !important; }
+      .class-card-actions { margin-top: auto; }
+      .class-card-actions .btn:not(.btn-primary) { display: none !important; }
+      .class-card-actions .btn {
+        width: 100%;
+        padding: 8px 10px !important;
+        font-size: .78rem !important;
+        border-radius: 999px !important;
+        justify-content: center;
+      }
     }
   </style>  <link rel="stylesheet" href="/compact.css" />
 </head>
@@ -450,7 +536,13 @@
     <div class="container">
 
       <p class="page-eyebrow" data-i18n="classes_eyebrow">Our practices</p>
-      <h1 class="page-title" data-i18n="classes_title">Classes at Soul Vibe Space</h1>
+      <div class="m3-classes-head">
+        <h1 class="page-title" data-i18n="classes_title">Classes at Soul Vibe Space</h1>
+        <a href="/schedule" class="m3-sched-chip">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span data-i18n="nav_schedule">Schedule</span>
+        </a>
+      </div>
       <p class="page-subtitle" data-i18n="classes_lead">From gentle morning yoga to sound healing and Ecstatic Dance — choose a practice and book your spot.</p>
 
       <!-- Category filter pills -->

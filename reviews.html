@@ -268,6 +268,76 @@
       .rv-grid { grid-template-columns: 1fr; }
       .rv-summary { gap: 14px; padding: 18px 20px; }
     }
+    .m3-rv-banner, .m3-rv-avatar { display: none; }
+    @media (max-width: 768px) {
+      .pricing-page { padding: 14px 0 100px !important; }
+      #reviewsRoot > div:first-child .page-eyebrow,
+      #reviewsRoot > div:first-child .page-lead { display: none; }
+      #reviewsRoot > div:first-child .page-title { font-size: 1.75rem; line-height: 1.12; margin: 0 0 10px; }
+      .rv-summary {
+        padding: 14px 16px !important;
+        border-radius: 18px !important;
+        margin-bottom: 10px !important;
+        gap: 14px !important;
+        flex-wrap: nowrap !important;
+      }
+      .rv-summary-score { font-size: 2.35rem !important; line-height: 1 !important; }
+      .rv-summary-score span { display: none; }
+      .rv-summary-cta { display: none !important; }
+      .m3-rv-banner {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 11px 12px;
+        border-radius: 16px;
+        background: #eaf2eb;
+        border: 1px solid #d4e4d6;
+        margin-bottom: 14px;
+      }
+      .m3-rv-banner-ico {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: #fff;
+        color: #3d6346;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .m3-rv-banner-body { flex: 1; min-width: 0; }
+      .m3-rv-banner-body strong { display: block; font-size: .84rem; color: var(--text-primary); line-height: 1.25; }
+      .m3-rv-banner-body span { font-size: .74rem; color: var(--text-secondary); }
+      .m3-rv-banner-btn {
+        border: none;
+        border-radius: 999px;
+        background: #47684f;
+        color: #fff;
+        padding: 8px 14px;
+        font-size: .8rem;
+        font-weight: 600;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+      .rv-grid { gap: 10px !important; }
+      .rv-card { padding: 14px 15px !important; border-radius: 16px !important; }
+      .rv-card-subject { font-size: .96rem !important; font-family: var(--font-sans) !important; font-weight: 600 !important; margin: 4px 0 !important; }
+      .rv-card-text { font-size: .86rem !important; line-height: 1.48 !important; }
+      .rv-card-author { display: inline-flex; align-items: center; gap: 8px; }
+      .m3-rv-avatar {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--accent-light, #f1eef6);
+        color: var(--accent, #6f5f8c);
+        font-size: .74rem;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+    }
   </style>
   <link rel="stylesheet" href="/compact.css" />
 </head>
@@ -602,7 +672,7 @@
             ${body ? `<p class="rv-card-text">${esc(body).replace(/\n/g, '<br>')}</p>` : ''}
             ${reply}
             <div class="rv-card-footer">
-              <span class="rv-card-name">${esc(r.name)}</span>
+              <span class="rv-card-author"><span class="m3-rv-avatar" aria-hidden="true">${esc((r.name || '?').trim().charAt(0).toUpperCase())}</span><span class="rv-card-name">${esc(r.name)}</span></span>
               <span class="rv-card-date">${esc(formatDate(r.date))}</span>
             </div>
           </div>`;
@@ -627,6 +697,15 @@
             </div>
           </div>
 
+          <div class="m3-rv-banner">
+            <span class="m3-rv-banner-ico" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4.5-3-7-6.5-7-10.5C5 7 7.5 4 12 3c4.5 1 7 4 7 7.5 0 4-2.5 7.5-7 10.5z"/><path d="M12 3v18"/></svg></span>
+            <div class="m3-rv-banner-body">
+              <strong>${lang() === 'ru' ? '+5 VIBES за честный отзыв' : '+5 VIBES for an honest review'}</strong>
+              <span>${lang() === 'ru' ? 'на сайте студии' : 'on our website'}</span>
+            </div>
+            <button type="button" class="m3-rv-banner-btn" id="rvOpenModalBtnMob" data-i18n="m3_rv_write">${lang() === 'ru' ? 'Написать' : 'Write'}</button>
+          </div>
+
           <div class="rv-grid">${cards}</div>
 
           <p class="rv-source-note">${esc(tr(meta.source_note || DEFAULT_META.source_note))}</p>
@@ -640,6 +719,8 @@
         }
         const openBtn = document.getElementById('rvOpenModalBtn');
         if (openBtn) openBtn.addEventListener('click', openReviewModal);
+        const openBtnMob = document.getElementById('rvOpenModalBtnMob');
+        if (openBtnMob) openBtnMob.addEventListener('click', openReviewModal);
       }
 
       /* ─── Inline Review Modal ─── */
