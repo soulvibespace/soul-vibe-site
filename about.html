@@ -305,6 +305,98 @@
       .ab-hero-actions .btn { flex: 1 1 auto; justify-content: center; padding: 12px 18px; }
       .ab-cta { padding: 26px 22px; flex-direction: column; align-items: flex-start; }
     }
+    .m3-about-tabs, .m3-about-overlay { display: none; }
+    @media (max-width: 768px) {
+      .ab-page { padding: 0 0 100px !important; }
+      .ab-page > .container { display: flex; flex-direction: column; }
+      .ab-hero { display: contents !important; }
+      .ab-hero-media {
+        order: 1;
+        margin-inline: -16px;
+        position: relative;
+      }
+      .ab-stats { order: 2; }
+      .m3-about-tabs { order: 3; }
+      .ab-hero-text { order: 4; margin-bottom: 18px; }
+      .ab-page > .container > :not(.ab-hero):not(.ab-stats):not(.m3-about-tabs) { order: 5; }
+      .ab-hero-main {
+        aspect-ratio: 16 / 10.5;
+        border-radius: 0;
+        position: relative;
+        overflow: hidden;
+      }
+      .ab-hero-main::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(24,20,30,.08) 0%, rgba(24,20,30,.68) 100%);
+      }
+      .ab-hero-caption { display: none; }
+      .m3-about-overlay {
+        display: block;
+        position: absolute;
+        left: 16px;
+        right: 16px;
+        bottom: 28px;
+        z-index: 2;
+        color: #fff;
+      }
+      .m3-about-overlay .ab-eyebrow {
+        color: rgba(255,255,255,.88);
+        font-size: .7rem;
+        margin: 0 0 4px;
+      }
+      .m3-about-overlay p {
+        font-family: var(--font-serif);
+        font-size: 1.55rem;
+        line-height: 1.12;
+        margin: 0;
+        color: #fff;
+      }
+      .ab-hero-text .ab-eyebrow,
+      .ab-hero-text h1 { display: none; }
+      .ab-hero-actions { display: flex; gap: 8px; margin-top: 10px !important; }
+      .ab-hero-actions .btn { padding: 10px 12px !important; font-size: .82rem !important; }
+      .ab-hero-lead { font-size: .92rem !important; line-height: 1.48 !important; margin-bottom: 8px; }
+      .ab-hero p.ab-story { font-size: .84rem !important; line-height: 1.5 !important; margin-bottom: 8px; }
+      .ab-stats {
+        position: relative;
+        z-index: 3;
+        margin: -20px 0 14px !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        border-radius: 18px !important;
+        box-shadow: 0 6px 20px rgba(31, 24, 48, .08);
+        background: #fff;
+      }
+      .ab-stats .ab-stat:nth-child(4) { display: none; }
+      .ab-stat { padding: 12px 6px !important; border-top: none !important; min-width: 0; box-sizing: border-box; }
+      .ab-stat:nth-child(2) { border-right: 1px solid var(--border) !important; }
+      .ab-stat:nth-child(3) { border-right: none !important; }
+      .ab-stat-num { font-size: .94rem !important; white-space: nowrap; }
+      .ab-stat-label { font-size: .68rem !important; line-height: 1.25; }
+      .m3-about-tabs {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin: 0 0 16px;
+      }
+      .m3-about-tabs a {
+        text-align: center;
+        padding: 9px 8px;
+        border-radius: 999px;
+        background: #fff;
+        border: 1px solid var(--border);
+        color: var(--text-primary);
+        font-size: .82rem;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .m3-about-tabs a:first-child {
+        background: var(--accent, #6f5f8c);
+        border-color: var(--accent, #6f5f8c);
+        color: #fff;
+      }
+    }
   </style>
   <!-- Организация и основательница — только публичные поля (имя, должность, фото с этой страницы). -->
   <script type="application/ld+json">
@@ -461,6 +553,10 @@
         <div class="ab-hero-media">
           <div class="ab-hero-main">
             <img src="/images/studio-entrance.webp" width="1400" height="1050" alt="Soul Vibe Space studio entrance, 50 Agias Zonis, Limassol" fetchpriority="high" />
+            <div class="m3-about-overlay">
+              <span class="ab-eyebrow" data-i18n="ab_eyebrow">About us</span>
+              <p data-i18n="ab_h1">A home for practice, sound and community in Limassol</p>
+            </div>
           </div>
           <div class="ab-hero-inset">
             <img src="/images/rental-room-mirror.webp" width="800" height="1000" alt="Yoga hall at Soul Vibe Space" loading="lazy" />
@@ -480,6 +576,12 @@
         <!-- Число преподавателей — активные из data/instructors.json -->
         <div class="ab-stat" id="abStatTeachers"><p class="ab-stat-num" id="abTeachersNum">&nbsp;</p><p class="ab-stat-label" id="abTeachersLabel">teachers in the team</p></div>
       </div>
+
+      <nav class="m3-about-tabs" aria-label="Sections">
+        <a href="#abTitle" data-i18n="m3_about_tab_space">Space</a>
+        <a href="#rancho" data-i18n="m3_about_tab_rancho">Rancho</a>
+        <a href="#team" data-i18n="m3_about_tab_team">Team</a>
+      </nav>
 
       <!-- Слово основательницы (из интервью с Ларисой) -->
       <figure class="ab-word" aria-labelledby="abWordTitle">

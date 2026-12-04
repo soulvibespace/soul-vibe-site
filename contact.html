@@ -291,6 +291,111 @@
       .contact-page { padding: var(--page-pt) 0 var(--page-pb); }
       .form-row { grid-template-columns: 1fr; }
     }
+    .m3-contact-wrap { display: none; }
+    @media (max-width: 768px) {
+      .contact-page { padding: 14px 0 100px !important; }
+      .contact-page .page-eyebrow,
+      .contact-page .page-subtitle,
+      .contact-grid { display: none !important; }
+      .contact-page .page-title { font-size: 1.75rem; line-height: 1.12; margin: 0 0 12px; }
+      .m3-contact-wrap { display: block; }
+      .m3-c-card {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        overflow: hidden;
+        margin-bottom: 10px;
+      }
+      .m3-c-photo {
+        width: 100%;
+        aspect-ratio: 16 / 7.5;
+        object-fit: cover;
+        display: block;
+      }
+      .m3-c-loc {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 12px 14px;
+      }
+      .m3-c-loc strong { display: block; font-size: .95rem; color: var(--text-primary); }
+      .m3-c-loc span { font-size: .78rem; color: var(--text-secondary); }
+      .m3-c-route {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 10px 14px;
+        border-radius: 999px;
+        background: var(--accent, #6f5f8c);
+        color: #fff;
+        font-size: .8rem;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .m3-c-hours {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+      .m3-c-hour {
+        background: var(--accent-light, #f1eef6);
+        border-radius: 14px;
+        padding: 10px 12px;
+      }
+      .m3-c-hour span { display: block; font-size: .72rem; color: var(--text-secondary); margin-bottom: 2px; }
+      .m3-c-hour strong { font-size: .96rem; color: var(--text-primary); }
+      .m3-c-pills {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+      .m3-c-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 10px 8px;
+        border-radius: 999px;
+        background: #fff;
+        border: 1px solid var(--border);
+        color: var(--text-primary);
+        font-size: .8rem;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .m3-c-direct {
+        display: flex;
+        justify-content: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        font-size: .78rem;
+        color: var(--text-secondary);
+        margin-bottom: 18px;
+      }
+      .m3-c-direct a { color: var(--text-secondary); text-decoration: none; }
+      .faq-section {
+        margin-top: 8px !important;
+        padding-top: 14px !important;
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+      }
+      .faq-intro h2 { font-size: 1.4rem !important; margin: 0 !important; }
+      .faq-intro p { display: none; }
+      .faq-list {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 4px 14px;
+      }
+      .faq-item { border-bottom: 1px solid var(--border); padding: 2px 0; }
+      .faq-item:last-child { border-bottom: none; }
+      .faq-item summary { padding: 12px 0 !important; font-size: .9rem !important; }
+    }
   </style>  <link rel="stylesheet" href="/compact.css" />
 </head>
 <body>
@@ -399,6 +504,40 @@
       <p class="page-eyebrow" data-i18n="contact_eyebrow">Get in touch</p>
       <h1 class="page-title" data-i18n="contact_title">Ready to begin?</h1>
       <p class="page-subtitle" data-i18n="contact_p">Book a class, ask a question, or just say hello. We'd love to hear from you.</p>
+
+      <!-- Mobile-only app-style contact block -->
+      <div class="m3-contact-wrap">
+        <div class="m3-c-card">
+          <img class="m3-c-photo" src="/images/studio-entrance.webp" width="1400" height="1050" alt="Soul Vibe Space studio entrance" />
+          <div class="m3-c-loc">
+            <div>
+              <strong>Agias Zonis 50</strong>
+              <span>Limassol 3090</span>
+            </div>
+            <a href="https://g.co/kgs/G6ZR1W7" target="_blank" rel="noopener" class="m3-c-route" data-i18n="m3_contact_route">Open route</a>
+          </div>
+        </div>
+        <div class="m3-c-hours">
+          <div class="m3-c-hour">
+            <span data-i18n="contact_hours_classes">Classes: daily</span>
+            <strong>8:00–22:00</strong>
+          </div>
+          <div class="m3-c-hour">
+            <span data-i18n="contact_hours_admin">Administrator at the studio</span>
+            <strong>14:00–22:00</strong>
+          </div>
+        </div>
+        <div class="m3-c-pills">
+          <a href="https://wa.me/35795642888" target="_blank" rel="noopener" class="m3-c-pill">WhatsApp</a>
+          <a href="https://www.instagram.com/soul.vibe.space_cyprus" target="_blank" rel="noopener" class="m3-c-pill">Instagram</a>
+          <a href="https://www.tiktok.com/@soul.vibe.space.y" target="_blank" rel="noopener" class="m3-c-pill">TikTok</a>
+        </div>
+        <div class="m3-c-direct">
+          <a href="tel:+35795642888">+357 95 642 888</a>
+          <span>·</span>
+          <a href="mailto:soulvibespace@gmail.com">soulvibespace@gmail.com</a>
+        </div>
+      </div>
 
       <!-- Main contact grid -->
       <div class="contact-grid">

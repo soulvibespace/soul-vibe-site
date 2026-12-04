@@ -203,15 +203,184 @@
       .gc-hero .gc-photo { justify-self: start; }
       .gc-gallery { grid-template-columns: 1fr 1fr; }
     }
-    @media (max-width: 600px) {
-      .gc-hero .gc-photo { max-width: none; }
-      .gc-gallery { grid-template-columns: 1fr; }
-      .gc-how { padding: 28px 22px; }
-      .gc-lead { margin-bottom: 16px; font-size: .96rem; line-height: 1.55; }
-      .gc-btns { gap: 8px; }
-      .gc-btns #gcHeroBuy { flex: 1 1 100%; width: 100%; justify-content: center; }
-      .gc-btns .btn:not(#gcHeroBuy) { flex: 1 1 calc(50% - 4px); width: auto; min-width: 0; justify-content: center; padding: 10px 6px; font-size: .68rem; gap: 4px; white-space: nowrap; }
-      .gc-btns .btn svg { flex-shrink: 0; width: 15px; height: 15px; }
+    .m3-gc-badges, .m3-gc-personal, .m3-gc-steps, .m3-gc-bar { display: none; }
+    @media (max-width: 768px) {
+      .gc-page { padding: 14px 0 156px !important; }
+      .gc-page > .container { display: flex; flex-direction: column; }
+      .gc-hero {
+        order: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 16px;
+        padding: 0;
+      }
+      .gc-hero .page-eyebrow,
+      .gc-hero .gc-btns { display: none; }
+      .gc-hero .page-title {
+        font-size: 1.75rem;
+        line-height: 1.12;
+        margin: 0 0 4px;
+      }
+      .gc-lead {
+        margin: 0;
+        font-size: .88rem;
+        line-height: 1.4;
+      }
+      .gc-hero .gc-photo {
+        position: relative;
+        max-width: none;
+        width: 100%;
+        border-radius: 18px;
+        overflow: hidden;
+        aspect-ratio: 16 / 9.5;
+      }
+      .gc-hero .gc-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 84%;
+      }
+      .m3-gc-badges {
+        display: flex;
+        gap: 8px;
+        position: absolute;
+        left: 10px;
+        bottom: 10px;
+        z-index: 2;
+        flex-wrap: wrap;
+      }
+      .m3-gc-badge {
+        padding: 5px 10px;
+        border-radius: 999px;
+        font-size: .74rem;
+        font-weight: 600;
+        background: rgba(255, 255, 255, .94);
+        color: var(--text-primary);
+        box-shadow: 0 2px 8px rgba(0,0,0,.1);
+      }
+      .m3-gc-badge--sage {
+        background: rgba(232, 241, 233, .95);
+        color: #2f5b3a;
+      }
+      #buy {
+        order: 2;
+        margin-top: 0;
+        padding-top: 0;
+        border-top: none;
+      }
+      #buy > .page-eyebrow,
+      #buy > h2 { display: none; }
+      #buy .gc-label {
+        font-size: .72rem;
+        letter-spacing: .08em;
+        margin-bottom: 8px;
+      }
+      .gc-amounts {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+        margin-bottom: 12px !important;
+      }
+      .gc-amounts li { width: 100%; }
+      .gc-amt-btn {
+        width: 100%;
+        padding: 12px 6px !important;
+        border-radius: 14px !important;
+        font-size: 1.05rem !important;
+        font-weight: 700 !important;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+      }
+      .gc-amt-btn.is-selected {
+        background: var(--accent-light, #f1eef6) !important;
+        color: var(--accent, #6f5f8c) !important;
+        border-color: var(--accent, #6f5f8c) !important;
+      }
+      .m3-gc-personal {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin: 14px 0;
+        font-size: .82rem;
+        color: var(--text-secondary);
+      }
+      .m3-gc-personal a {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 12px;
+        border-radius: 999px;
+        background: var(--surface, #fff);
+        border: 1px solid var(--border);
+        color: var(--text-primary);
+        font-weight: 600;
+        font-size: .8rem;
+        text-decoration: none;
+      }
+      .m3-gc-steps {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        margin: 14px 0 18px;
+      }
+      .m3-gc-step {
+        background: var(--accent-light, #f1eef6);
+        border-radius: 14px;
+        padding: 10px 10px 12px;
+        font-size: .74rem;
+        line-height: 1.3;
+        color: var(--text-primary);
+      }
+      .m3-gc-step strong {
+        display: block;
+        font-family: var(--font-serif);
+        font-size: 1.05rem;
+        color: var(--accent, #6f5f8c);
+        margin-bottom: 4px;
+      }
+      .gc-section:not(#buy):not(#how) { order: 3; }
+      #how { order: 4; }
+      .gc-section:last-of-type { order: 5; }
+      .gc-formats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .gc-format { padding: 12px 12px; border-radius: 14px; }
+      .gc-format h3 { font-size: .95rem; margin-bottom: 4px; }
+      .gc-format p { font-size: .78rem; line-height: 1.4; }
+      .m3-gc-bar {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+        z-index: 95;
+        padding: 10px 16px 8px;
+        background: rgba(250, 249, 247, .96);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-top: 1px solid rgba(111, 95, 140, .14);
+      }
+      .m3-gc-bar-btn {
+        width: 100%;
+        padding: 13px 18px;
+        border: none;
+        border-radius: 999px;
+        background: var(--accent, #6f5f8c);
+        color: #fff;
+        font-size: .96rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .m3-gc-bar-note {
+        font-size: .72rem;
+        color: var(--text-secondary);
+        margin: 0;
+      }
     }
   </style>  <link rel="stylesheet" href="/compact.css" />
 </head>
@@ -332,6 +501,10 @@
         </div>
         <div class="gc-photo">
           <img src="images/gift-hero-960.webp" srcset="images/gift-hero-560.webp 560w, images/gift-hero-960.webp 960w" sizes="(max-width:900px) 100vw, 460px" width="1122" height="1402" fetchpriority="high" alt="Soul Vibe Space gift certificate in a white envelope with a ribbon" />
+          <div class="m3-gc-badges">
+            <span class="m3-gc-badge" data-i18n="m3_gc_badge_valid">Valid 1 year</span>
+            <span class="m3-gc-badge m3-gc-badge--sage" data-i18n="m3_gc_badge_any">Any class</span>
+          </div>
         </div>
       </section>
 
@@ -359,6 +532,16 @@
         </ul>
         <p data-i18n="gc_fmt_hint">€20 covers one drop-in class. The higher the amount, the more practices they can choose.</p>
         <p class="gc-valid" data-i18n="gc_fmt_valid">Valid for 1 year from the date of purchase.</p>
+        <div class="m3-gc-personal">
+          <span data-i18n="m3_gc_personal">Arrange in person:</span>
+          <a href="https://wa.me/35795642888" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="https://www.instagram.com/soul.vibe.space_cyprus" target="_blank" rel="noopener">Instagram</a>
+        </div>
+        <div class="m3-gc-steps">
+          <div class="m3-gc-step"><strong>1</strong><span data-i18n="m3_gc_s1">Choose an amount</span></div>
+          <div class="m3-gc-step"><strong>2</strong><span data-i18n="m3_gc_s2">Pay by card online</span></div>
+          <div class="m3-gc-step"><strong>3</strong><span data-i18n="m3_gc_s3">Send or hand over</span></div>
+        </div>
         <div class="gc-formats">
           <div class="gc-format gc-fmt-card is-selected" data-format="digital" role="button" tabindex="0" aria-pressed="true"><h3 data-i18n="gc_fmt_e_title">Digital</h3><p data-i18n="gc_fmt_e_desc">Sent to your email. Perfect when you need a gift today.</p></div>
           <div class="gc-format gc-fmt-card" data-format="printed" role="button" tabindex="0" aria-pressed="false"><h3 data-i18n="gc_fmt_p_title">Printed</h3><p data-i18n="gc_fmt_p_desc">A beautifully designed certificate to hand over in person. Pick it up at the studio while the administrator is in: 2:00 pm – 10:00 pm.</p></div>
@@ -552,9 +735,32 @@
     document.addEventListener('DOMContentLoaded', () => {
       if (window.SVS_I18N) { const s = localStorage.getItem('svs_lang') || 'en'; SVS_I18N.setLang(s); }
       updateHeaderAuth();
+      const barBtn = document.getElementById('m3GcBarBtn');
+      const syncBar = () => {
+        if (!barBtn) return;
+        const sel = document.querySelector('.gc-amt-btn.is-selected');
+        const amt = sel ? sel.getAttribute('data-amount') : '60';
+        const lbl = (window.SVS_I18N && SVS_I18N.t('m3_gc_buy_online')) || 'Buy online';
+        barBtn.textContent = lbl + ' · €' + amt;
+      };
+      document.querySelectorAll('.gc-amt-btn').forEach(b => b.addEventListener('click', () => setTimeout(syncBar, 0)));
+      window.addEventListener('svs:langchange', syncBar);
+      if (barBtn) {
+        barBtn.addEventListener('click', () => {
+          const box = document.getElementById('gcBuyBox');
+          if (box) { box.hidden = false; box.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+          const nm = document.getElementById('gcBuyerName');
+          if (nm) setTimeout(() => nm.focus(), 350);
+        });
+      }
+      syncBar();
     });
   })();
   </script>
+  <div class="m3-gc-bar" id="m3GcBar">
+    <button type="button" class="m3-gc-bar-btn" id="m3GcBarBtn">Buy online · €60</button>
+    <p class="m3-gc-bar-note" data-i18n="gc_buy_note">Card, Apple Pay and Google Pay. Valid for 1 year from purchase.</p>
+  </div>
 <script src="/gift-checkout.js" defer></script>
 <script src="/cookie-banner.js" defer></script>
   <script src="/compact.js" defer></script>
