@@ -106,7 +106,7 @@ html {
   text-rendering: optimizeLegibility;
   scroll-behavior: smooth;
   scroll-padding-top: var(--space-20);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -117,7 +117,7 @@ body {
   color: var(--color-text);
   background-color: var(--color-bg);
   transition: background-color 0.3s, color 0.3s;
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100vw;
 }
 
@@ -266,9 +266,18 @@ button { cursor: pointer; background: none; border: none; }
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--color-divider);
-  transition: box-shadow var(--transition), background var(--transition);
+  transition: box-shadow var(--transition), background var(--transition), transform 0.24s ease;
 }
 .header--scrolled { box-shadow: var(--shadow-sm); }
+@media (max-width: 900px) {
+  .header.header--hidden {
+    transform: translateY(-105%);
+    box-shadow: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .header { transition: box-shadow var(--transition), background var(--transition); }
+}
 
 .header-inner {
   display: flex;
