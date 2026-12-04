@@ -751,17 +751,43 @@
       }
       .pm-vibes-note {
         display: flex;
-        align-items: flex-start;
-        gap: 10px;
-        padding: 13px 14px;
+        flex-direction: column;
+        gap: 8px;
+        padding: 14px 15px;
         border-radius: 16px;
-        background: #e7efe4;
-        border: 1px solid rgba(78, 107, 79, 0.18);
-        color: #2f4331;
-        font-size: .8rem;
-        line-height: 1.42;
+        background: #f4f0f9;
+        border: 1px solid rgba(111, 95, 140, 0.22);
+        color: #3f364d;
+        font-size: .82rem;
+        line-height: 1.45;
       }
-      .pm-vibes-note svg { flex-shrink: 0; margin-top: 2px; color: #4e6b4f; }
+      .pm-vibes-note-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .pm-vibes-note-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 600;
+        color: #2d2638;
+        font-size: .86rem;
+      }
+      .pm-vibes-note-brand img { height: 18px; width: auto; display: block; }
+      .pm-vibes-note-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        width: fit-content;
+        font-size: .82rem;
+        font-weight: 600;
+        color: #6f5f8c;
+        text-decoration: none;
+        padding: 4px 0 0;
+      }
+      .pm-vibes-note-link:hover { color: #50426a; text-decoration: underline; }
       .mob-pricing-bar {
         display: flex;
         align-items: center;
@@ -931,8 +957,14 @@
         <div class="pm-hero-card" id="pmHeroCard"></div>
         <div class="pm-list" id="pmList"></div>
         <div class="pm-vibes-note">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c-4.5-2.5-7-6.5-7-11 2.8 0 5.3 1.4 7 4 1.7-2.6 4.2-4 7-4 0 4.5-2.5 8.5-7 11Z"/><path d="M12 14V4"/></svg>
+          <div class="pm-vibes-note-head">
+            <span class="pm-vibes-note-brand">
+              <img src="images/vibes-wordmark.svg" alt="VIBES" width="66" height="18" decoding="async" />
+              <span data-i18n="pm_vibes_link_title">All passes work through VIBES</span>
+            </span>
+          </div>
           <span id="pmNoteText" data-i18n="pm_vibes_note">Your Class Pass tops up your VIBES balance: 20 VIBES = 1 class. Validity starts from your first visit; freeze up to 90 days.</span>
+          <a href="/vibes" class="pm-vibes-note-link" data-i18n="pm_vibes_link_cta">How VIBES works →</a>
         </div>
       </section>
 
@@ -1444,8 +1476,17 @@
         { code: 'SP2', name: 'Starter Pack 2', classes: 2, days: 30, price: 26, per: '€13', perRu: '€13', bonus: 14, save: 14 },
         { code: 'SP1', name: 'Starter Pack 1', classes: 1, days: 30, price: 15, per: '€15', perRu: '€15', bonus: 5,  save: 5 }
       ];
-      var mode = 'reg';
-      var selected = 'MP8';
+      function isSignedIn() {
+        try {
+          var t = localStorage.getItem('svs_token');
+          if (!t) return false;
+          var p = JSON.parse(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+          return !!(p && (!p.exp || p.exp * 1000 > Date.now()));
+        } catch (_) { return false; }
+      }
+      var signedIn = isSignedIn();
+      var mode = signedIn ? 'reg' : 'new';
+      var selected = signedIn ? 'MP8' : 'SP4';
 
       function lang() { return (window.SVS_I18N && SVS_I18N.getLang) ? SVS_I18N.getLang() : 'en'; }
       function tr(k, fb) { var v = (window.SVS_I18N && SVS_I18N.t) ? SVS_I18N.t(k) : fb; return (v && v !== k) ? v : fb; }
@@ -1509,6 +1550,14 @@
         if (note) note.textContent = tr(mode === 'new' ? 'pm_sp_note' : 'pm_vibes_note', '');
         var freqRow = document.getElementById('pmFreqRow');
         if (freqRow) freqRow.hidden = (mode === 'new');
+        var tNew = document.getElementById('pmTabNew');
+        var tReg = document.getElementById('pmTabReg');
+        if (tNew && tReg) {
+          tNew.classList.toggle('active', mode === 'new');
+          tNew.setAttribute('aria-selected', String(mode === 'new'));
+          tReg.classList.toggle('active', mode === 'reg');
+          tReg.setAttribute('aria-selected', String(mode === 'reg'));
+        }
       }
 
       var tabNew = document.getElementById('pmTabNew');
