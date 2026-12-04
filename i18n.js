@@ -1486,9 +1486,22 @@ const SVS_I18N = (function() {
       if (p && ACTIVE_LANGS.includes(p.toLowerCase())) urlLang = p.toLowerCase();
     } catch(e) {}
     const saved = readSavedLang();
-    // Default to EN on first visit (avoid overriding to RU from Russian iOS browser locale)
-    const lang = urlLang || saved || 'en';
-    setLang(lang);
+    if (urlLang) {
+      setLang(urlLang);
+      return;
+    }
+    if (saved) {
+      setLang(saved);
+      return;
+    }
+    // First visit with no explicit choice: match browser language (RU -> ru, others -> en)
+    const detected = navigator.language ? navigator.language.slice(0, 2).toLowerCase() : 'en';
+    const lang = ACTIVE_LANGS.includes(detected) ? detected : 'en';
+    current = lang;
+    applyLang(lang);
+    updateLangButtons(lang);
+    document.documentElement.lang = lang === 'ru' ? 'ru' : 'en';
+    window.dispatchEvent(new CustomEvent('svs:langchange', { detail: { lang } }));
   }
 
   // Sync language when iOS Safari restores a page from bfcache (back/forward swipe)
