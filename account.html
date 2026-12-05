@@ -1528,9 +1528,14 @@
 
               <div id="bookingsContainer">
                 <div class="bookings-loading">
-                  <div class="skeleton"></div>
-                  <div class="skeleton"></div>
-                  <div class="skeleton"></div>
+                  <div class="svs-loader svs-loader--compact" role="status" aria-live="polite">
+                    <div class="svs-loader-orb" aria-hidden="true">
+                      <span class="svs-loader-ring"></span>
+                      <span class="svs-loader-ring svs-loader-ring--inner"></span>
+                      <span class="svs-loader-core"></span>
+                    </div>
+                    <p class="svs-loader-label" data-i18n="loading_bookings">Loading bookings…</p>
+                  </div>
                 </div>
               </div>
             </div>

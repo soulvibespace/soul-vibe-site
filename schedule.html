@@ -995,17 +995,16 @@
 
       <!-- Grid -->
       <div class="schedule-grid" id="scheduleGrid">
-        <!-- Skeleton loader -->
+        <!-- Branded loader -->
         <div class="schedule-loading" id="scheduleSkeleton">
-          <div class="skel-day"></div>
-          <div class="skel-card"></div>
-          <div class="skel-card"></div>
-          <div class="skel-day" style="margin-top:8px"></div>
-          <div class="skel-card"></div>
-          <div class="skel-card"></div>
-          <div class="skel-card"></div>
-          <div class="skel-day" style="margin-top:8px"></div>
-          <div class="skel-card"></div>
+          <div class="svs-loader" role="status" aria-live="polite">
+            <div class="svs-loader-orb" aria-hidden="true">
+              <span class="svs-loader-ring"></span>
+              <span class="svs-loader-ring svs-loader-ring--inner"></span>
+              <span class="svs-loader-core"></span>
+            </div>
+            <p class="svs-loader-label" data-i18n="loading_schedule">Loading schedule…</p>
+          </div>
         </div>
       </div>
 
