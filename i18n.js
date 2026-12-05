@@ -2830,6 +2830,7 @@ Object.assign(SVS_TRANSLATIONS.en, {
   welcome_cta_account:'Sign in to my account',
   welcome_cta_explore:'Explore the site',
   welcome_close:      'Close',
+  welcome_strip:      'New website · Sign in with your usual email →',
 });
 Object.assign(SVS_TRANSLATIONS.ru, {
   ec_hint:            'Без пароля: пришлём на вашу почту 6-значный код для входа.',
@@ -2873,6 +2874,7 @@ Object.assign(SVS_TRANSLATIONS.ru, {
   welcome_cta_account:'Войти в кабинет',
   welcome_cta_explore:'Посмотреть сайт',
   welcome_close:      'Закрыть',
+  welcome_strip:      'Обновлённый сайт · Вход по прежнему email →',
 });
 Object.assign(SVS_TRANSLATIONS.el, {
   ec_hint:            'Χωρίς κωδικό πρόσβασης: θα σας στείλουμε με email έναν 6ψήφιο κωδικό σύνδεσης.',
