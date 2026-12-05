@@ -1432,6 +1432,14 @@ const SVS_I18N = (function() {
     updateLangButtons(lang);
     // Update html lang attribute
     document.documentElement.lang = lang === 'ru' ? 'ru' : 'en';
+    // If user explicitly switches to EN while on a /ru/ URL, update address bar cleanly
+    try {
+      const p = window.location.pathname || '/';
+      if (lang === 'en' && (p === '/ru' || p.startsWith('/ru/'))) {
+        const clean = p.replace(/^\/ru(\/|$)/, '/');
+        window.history.replaceState(null, '', clean + window.location.search + window.location.hash);
+      }
+    } catch(e) {}
     // Signal language change to other modules (schedule re-render)
     window.dispatchEvent(new CustomEvent('svs:langchange', { detail: { lang } }));
   }
@@ -1493,9 +1501,18 @@ const SVS_I18N = (function() {
       const p = new URLSearchParams(window.location.search).get('lang');
       if (p && ACTIVE_LANGS.includes(p.toLowerCase())) urlLang = p.toLowerCase();
     } catch(e) {}
+    let pathLang = null;
+    try {
+      const pn = window.location.pathname || '/';
+      if (pn === '/ru' || pn.startsWith('/ru/')) pathLang = 'ru';
+    } catch(e) {}
     const saved = readSavedLang();
     if (urlLang) {
       setLang(urlLang);
+      return;
+    }
+    if (pathLang) {
+      setLang(pathLang);
       return;
     }
     if (saved) {

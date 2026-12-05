@@ -57,6 +57,9 @@ if command -v python3 >/dev/null 2>&1; then
   python3 tools/pwa.py dist
   # Версии ?v=хеш у локальных js/css — чтобы Safari не брал старые файлы из памяти.
   python3 tools/assetver.py dist
+  # Статические русские страницы dist/ru/*.html (после pwa.py и assetver.py, чтобы унаследовать ?v= и PWA-теги).
+  python3 tools/ru_pages.py dist ${SITE_URL:+--base "$SITE_URL"}
+  python3 tools/ru_pages.py --check dist ${SITE_URL:+--base "$SITE_URL"}
   # Версия service worker = хеш всей сборки: после выкладки телефоны сбросят старый кэш.
   python3 tools/pwa.py --stamp dist
   python3 tools/pwa.py --check dist
