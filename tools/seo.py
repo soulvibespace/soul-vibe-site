@@ -359,14 +359,21 @@ def lastmod(fname):
 
 def sitemap(pages, base):
     rows = ['<?xml version="1.0" encoding="UTF-8"?>',
-            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
+            '        xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for f in pages:
-        rows.append('  <url>')
-        rows.append(f'    <loc>{base}{meta.page_path(f)}</loc>')
+        en_url = f'{base}{meta.page_path(f)}'
+        ru_url = f'{base}{meta.ru_page_path(f)}'
         lm = lastmod(f)
-        if lm:
-            rows.append(f'    <lastmod>{lm}</lastmod>')
-        rows.append('  </url>')
+        for loc in (en_url, ru_url):
+            rows.append('  <url>')
+            rows.append(f'    <loc>{loc}</loc>')
+            if lm:
+                rows.append(f'    <lastmod>{lm}</lastmod>')
+            rows.append(f'    <xhtml:link rel="alternate" hreflang="en" href="{en_url}" />')
+            rows.append(f'    <xhtml:link rel="alternate" hreflang="ru" href="{ru_url}" />')
+            rows.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{en_url}" />')
+            rows.append('  </url>')
     rows.append('</urlset>')
     return '\n'.join(rows) + '\n'
 
