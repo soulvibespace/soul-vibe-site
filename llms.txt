@@ -1,51 +1,64 @@
 # Soul Vibe Space
 
-> Yoga and wellness studio in Limassol, Cyprus. Yoga, meditation, qigong, sound healing and Ecstatic Dance, classes every day from 8:00 to 22:00. A multilingual community: English, Russian and Greek speakers practise side by side. Address: 50 Agias Zonis, Limassol 3090, Cyprus. Phone and WhatsApp: +357 95 642 888.
+> Yoga, movement and wellness studio in central Limassol, Cyprus (50 Agias Zonis). Daily classes 8:00–22:00 across 16+ disciplines (Hatha, Aerial, Kundalini, Vinyasa, Yin, Prenatal, Qigong, Sound Healing, Ecstatic Dance), 5.0 client rating, 170 m² two-floor studio with event space rental and co-working. Multilingual community: English, Russian and Greek. Phone & WhatsApp: +357 95 642 888.
 
-This file is a short guide to the site for AI assistants and search engines. Prices below are generated from the studio's price list at build time.
+This file is a concise guide for AI assistants and search engines. For the full Q&A knowledge base with space dimensions, class catalog and policies, see [llms-full.txt]({{BASE}}/llms-full.txt). Prices below are generated from the studio's live price list at build time.
 
 ## Key facts
 
 - Name: Soul Vibe Space (Soul Vibe Space LTD)
-- Type: yoga studio and wellness space, about 170 m² over two floors, with a co-working area
-- Address: 50 Agias Zonis, Limassol 3090, Cyprus
+- Location: 50 Agias Zonis, Limassol 3090, Cyprus
+- Space: 170 m² over two floors — two 35 m² practice rooms (Mirror Room & White Room) upstairs, plus a 100 m² ground-floor co-working & event hall (up to 50 guests)
+- Rating: 5.0 / 5.0 based on verified client reviews (SimplyBook & Google)
+- Hours: classes daily 8:00–22:00; administrator at the studio 14:00–22:00
+- Languages: English, Russian and Greek speakers (class language is shown on each schedule slot)
+- Props included: yoga mats, blocks, straps, bolsters and blankets are provided free of charge
 - Phone / WhatsApp: +357 95 642 888 (https://wa.me/35795642888)
 - Email: soulvibespace@gmail.com
-- Classes: daily 8:00–22:00. Administrator at the studio: 14:00–22:00
-- Languages: English, Russian and Greek speakers; the language of each class is shown in the schedule
 - Instagram: https://www.instagram.com/soul.vibe.space_cyprus
 - TikTok: https://www.tiktok.com/@soul.vibe.space.y
-- Summer season: open-air classes at Rancho Meadow Paradise
+- Summer open-air venue: Rancho Meadow Paradise (outdoor yoga & sunset sessions)
 
-## Booking
+## Booking & cancellation
 
-- Book a class online from the schedule: {{BASE}}/schedule (with a free studio account)
-- Or message the studio on WhatsApp or Instagram
+- Book online from the live schedule: {{BASE}}/schedule
+- Free cancellation from your studio account: {{BASE}}/account
+- Or message the administrator on WhatsApp: https://wa.me/35795642888
 
 ## Prices (EUR)
 
 - Drop-in class: %%dropin%%
+- Starter Pack for first-time guests (once): 1 class %%SP1.price%%, 2 classes %%SP2.price%%, 4 classes %%SP4.price%% (valid %%SP1.days%% days from the first visit)
 - Class Pass — 4 classes: %%MP4.price%%, valid %%MP4.days%% days from the first visit (%%MP4.per%% per class)
-- Class Pass — 8 classes: %%MP8.price%%, valid %%MP8.days%% days (%%MP8.per%% per class)
-- Class Pass — 12 classes: %%MP12.price%%, valid %%MP12.days%% days (%%MP12.per%% per class)
-- Class Pass — 20 classes: %%MP20.price%%, valid %%MP20.days%% days (%%MP20.per%% per class)
-- Starter Pack for first-time guests (once): 1 class %%SP1.price%%, 2 classes %%SP2.price%%, 4 classes %%SP4.price%%, valid %%SP1.days%% days
-- VIBES: the studio balance. A regular class costs %%class%% VIBES; a Class Pass adds more VIBES than a standard top-up for the same amount. Top-up at the studio: %%topup%% = 1 VIBE
+- Class Pass — 8 classes: %%MP8.price%%, valid %%MP8.days%% days from the first visit (%%MP8.per%% per class)
+- Class Pass — 12 classes: %%MP12.price%%, valid %%MP12.days%% days from the first visit (%%MP12.per%% per class)
+- Class Pass — 20 classes: %%MP20.price%%, valid %%MP20.days%% days from the first visit (%%MP20.per%% per class)
+- VIBES studio balance: 1 regular class = %%class%% VIBES (deducted on attendance, not at booking); Class Passes credit bonus VIBES; passes can be frozen up to %%freeze%% days. Top-up at the studio: %%topup%% = 1 VIBE
+- Gift certificates: €20–€240, buy online at {{BASE}}/gift-certificates (digital email or printed studio pickup), valid 1 year from purchase
+
+## Studio & Event Space Rental (EUR / hour)
+
+- Mirror Room (35 m², 10–20 guests): €30/hour
+- White Room (35 m², 10–15 guests): €30/hour
+- Ground Floor — Coworking & Events (100 m², up to 50 guests): €50/hour
+- Entire Venue — 2 Floors (170 m², up to 50 guests): €100/hour
+- Coworking between classes: free for guests with more than %%class%% VIBES on balance
 
 ## Pages
 
-- [Home]({{BASE}}/): overview of the studio
-- [About us and teachers]({{BASE}}/about): story, founder, team, the studio (photos, amenities), what makes the studio different
-- [Classes]({{BASE}}/classes): all class types (yoga, meditation, qigong, sound healing, Ecstatic Dance)
-- [Schedule]({{BASE}}/schedule): weekly timetable with online booking
+- [Home]({{BASE}}/): studio overview and upcoming classes
+- [Classes]({{BASE}}/classes): all 16+ class styles (Hatha, Aerial, Low Hammock, Kundalini, Vinyasa, Yin, Therapy, Prenatal, Qigong, Sound Healing, Ecstatic Dance, Kids Hip-Hop)
+- [Schedule]({{BASE}}/schedule): live weekly timetable with instant online booking
 - [Prices]({{BASE}}/pricing): Class Passes, Starter Pack, drop-in, individual monthly program
-- [VIBES]({{BASE}}/vibes): how the studio balance and gift VIBES work
-- [Rental & Coworking]({{BASE}}/rental): hourly rates for halls, co-working rates, private and corporate events
-- [Gift certificates]({{BASE}}/gift-certificates)
-- [Reviews]({{BASE}}/reviews)
-- [Contact]({{BASE}}/contact): map, phone, WhatsApp, contact form
+- [VIBES]({{BASE}}/vibes): how the studio balance, pass validity and gift VIBES work
+- [Gift Certificates]({{BASE}}/gift-certificates): online purchase (€20–€240), digital or printed, valid 1 year
+- [Rental & Coworking]({{BASE}}/rental): hourly hall rental rates, corporate & private events, co-working
+- [About & Teachers]({{BASE}}/about): founder, certified teachers, 170 m² space gallery, Rancho Meadow Paradise
+- [Reviews]({{BASE}}/reviews): verified student reviews (5.0 rating)
+- [Contact & FAQ]({{BASE}}/contact): address, map, WhatsApp, 9 frequently asked questions
 
-## Optional
+## Extended reference & legal
 
+- [Full AI reference (llms-full.txt)]({{BASE}}/llms-full.txt)
 - [Terms & Conditions]({{BASE}}/terms)
 - [Privacy Policy]({{BASE}}/privacy)
