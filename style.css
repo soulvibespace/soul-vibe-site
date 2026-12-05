@@ -3957,3 +3957,101 @@ html.svs-standalone .svs-install-link, html.svs-standalone .svs-pop { display: n
   .mob-upcoming-empty a { color: var(--color-primary, #6f5f8c); font-weight: 600; }
 }
 
+/* ── Branded loading indicator (Soul Vibe Space) ───────────────────────────── */
+.svs-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 44px 16px;
+  text-align: center;
+  width: 100%;
+  grid-column: 1 / -1;
+}
+.svs-loader--compact {
+  padding: 26px 12px;
+  gap: 10px;
+}
+.svs-loader-orb {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.svs-loader--compact .svs-loader-orb {
+  width: 38px;
+  height: 38px;
+}
+.svs-loader-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2.5px solid rgba(100, 89, 134, 0.16);
+  border-top-color: var(--color-primary, #645986);
+  border-right-color: rgba(100, 89, 134, 0.45);
+  animation: svs-spin 0.95s cubic-bezier(0.55, 0.15, 0.45, 0.85) infinite;
+}
+.svs-loader-ring--inner {
+  inset: 7px;
+  border-width: 2px;
+  border-color: rgba(100, 89, 134, 0.1);
+  border-bottom-color: #9b8ec4;
+  animation: svs-spin-rev 1.5s linear infinite;
+}
+.svs-loader-core {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-primary, #645986);
+  box-shadow: 0 0 0 6px rgba(100, 89, 134, 0.12);
+  animation: svs-breathe 1.8s ease-in-out infinite;
+}
+.svs-loader--compact .svs-loader-core {
+  width: 8px;
+  height: 8px;
+  box-shadow: 0 0 0 5px rgba(100, 89, 134, 0.12);
+}
+.svs-loader-label {
+  margin: 0;
+  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-secondary, #6b6578);
+  letter-spacing: 0.01em;
+}
+.svs-loader--compact .svs-loader-label {
+  font-size: 0.86rem;
+}
+[data-theme="dark"] .svs-loader-ring {
+  border-color: rgba(180, 168, 214, 0.18);
+  border-top-color: #b4a8d6;
+  border-right-color: rgba(180, 168, 214, 0.45);
+}
+[data-theme="dark"] .svs-loader-ring--inner {
+  border-color: rgba(180, 168, 214, 0.1);
+  border-bottom-color: #8f82b5;
+}
+[data-theme="dark"] .svs-loader-core {
+  background: #b4a8d6;
+  box-shadow: 0 0 0 6px rgba(180, 168, 214, 0.14);
+}
+@keyframes svs-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes svs-spin-rev {
+  to { transform: rotate(-360deg); }
+}
+@keyframes svs-breathe {
+  0%, 100% { transform: scale(0.88); opacity: 0.78; }
+  50% { transform: scale(1.14); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .svs-loader-ring, .svs-loader-ring--inner, .svs-loader-core {
+    animation-duration: 3s;
+  }
+}
+
+

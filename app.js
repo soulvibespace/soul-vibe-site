@@ -125,7 +125,25 @@
     return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
 
-  function getHomeLang() { try { return localStorage.getItem('svs_lang') || 'en'; } catch(e) { return 'en'; } }
+  function getHomeLang() {
+    if (window.SVS_I18N && typeof window.SVS_I18N.getLang === 'function') {
+      return window.SVS_I18N.getLang();
+    }
+    try { return localStorage.getItem('svs_lang') || 'en'; } catch(e) { return 'en'; }
+  }
+
+  function svsLoaderHtml(i18nKey, ruText, enText, compact) {
+    var lang = getHomeLang();
+    var label = lang === 'ru' ? ruText : enText;
+    return '<div class="svs-loader' + (compact ? ' svs-loader--compact' : '') + '" role="status" aria-live="polite">'
+      + '<div class="svs-loader-orb" aria-hidden="true">'
+        + '<span class="svs-loader-ring"></span>'
+        + '<span class="svs-loader-ring svs-loader-ring--inner"></span>'
+        + '<span class="svs-loader-core"></span>'
+      + '</div>'
+      + '<p class="svs-loader-label" data-i18n="' + i18nKey + '">' + label + '</p>'
+    + '</div>';
+  }
 
   function fetchRetryHome(url, n) {
     return fetch(url).then(function(r) { if (!r.ok) throw r.status; return r.json(); })
@@ -133,10 +151,7 @@
   }
 
   if (scheduleDaysWrap) {
-    scheduleDaysWrap.innerHTML = '<style>@keyframes svspulse{0%,100%{opacity:1}50%{opacity:.45}}</style>'
-      + [1,2,3,4,5].map(function() {
-          return '<div style="height:72px;border-radius:12px;background:var(--border);animation:svspulse 1.5s infinite;margin-bottom:8px"></div>';
-        }).join('');
+    scheduleDaysWrap.innerHTML = svsLoaderHtml('loading_schedule', 'Загружаем расписание…', 'Loading schedule…', false);
 
     (function() {
       var today = new Date();
@@ -224,22 +239,24 @@
           scheduleDaysWrap.appendChild(more);
         })
         .catch(function(err) {
-          scheduleDaysWrap.innerHTML = '<p style="color:var(--text-secondary);font-size:.9rem;padding:16px 0 0"><a href="schedule.html" style="color:var(--accent)">View full schedule</a></p>';
+          var lang = getHomeLang();
+          scheduleDaysWrap.innerHTML = '<p style="color:var(--text-secondary);font-size:.9rem;padding:16px 0 0"><a href="/schedule" style="color:var(--accent)" data-i18n="home_upcoming_all">'
+            + (lang === 'ru' ? 'Всё расписание' : 'Full schedule')
+            + '</a></p>';
           console.error('Homepage schedule:', err);
         });
     })();
   }
 
   if (mobileScheduleDaysWrap) {
-    mobileScheduleDaysWrap.innerHTML = [1,2,3].map(function() {
-      return '<div class="mob-slot-skeleton"></div>';
-    }).join('');
+    mobileScheduleDaysWrap.innerHTML = svsLoaderHtml('loading_schedule', 'Загружаем расписание…', 'Loading schedule…', true);
     (function() {
       var today = new Date();
       var endDay = new Date(today); endDay.setDate(today.getDate() + 5);
       var from = today.toISOString().slice(0,10);
       var to   = endDay.toISOString().slice(0,10);
       var cachedUpcoming = [];
+      var upcomingLoaded = false;
 
       function formatShortDay(dateStr, now, lang) {
         var dt = new Date(dateStr + 'T12:00:00');
@@ -333,29 +350,24 @@
             var dt = new Date(s.date + 'T' + (s.start_time || s.time || '00:00'));
             return dt > now;
           }).slice(0, 3);
+          upcomingLoaded = true;
           renderMobileUpcoming();
         })
         .catch(function(err) {
           cachedUpcoming = [];
+          upcomingLoaded = true;
           renderMobileUpcoming();
           console.error('Mobile homepage schedule:', err);
         });
 
       window.addEventListener('svs:langchange', function() {
-        if (cachedUpcoming.length) renderMobileUpcoming();
+        if (upcomingLoaded) renderMobileUpcoming();
       });
     })();
   }
 
   if (classesGridWrap) {
-    classesGridWrap.innerHTML = [1,2,3,4].map(function() {
-      return '<div style="background:var(--surface);border:1px solid var(--border);border-radius:20px;overflow:hidden">'
-        + '<div style="aspect-ratio:3/2;background:var(--border);animation:svspulse 1.5s infinite"></div>'
-        + '<div style="padding:16px 18px">'
-        + '<div style="height:11px;width:40%;border-radius:6px;background:var(--border);animation:svspulse 1.5s infinite;margin-bottom:8px"></div>'
-        + '<div style="height:14px;width:75%;border-radius:6px;background:var(--border);animation:svspulse 1.5s infinite"></div>'
-        + '</div></div>';
-    }).join('');
+    classesGridWrap.innerHTML = svsLoaderHtml('loading_classes', 'Загружаем занятия…', 'Loading classes…', false);
 
     (function() {
       var CAT_LABELS_H = {
