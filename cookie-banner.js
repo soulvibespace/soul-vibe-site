@@ -146,7 +146,19 @@
     return fb;
   }
 
+  function isDesktop() {
+    if (window.matchMedia) {
+      if (window.matchMedia('(max-width: 900px)').matches) return false;
+      if (window.matchMedia('(display-mode: standalone)').matches) return false;
+    } else if (window.innerWidth <= 900) {
+      return false;
+    }
+    if (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '')) return false;
+    return true;
+  }
+
   function shouldShow() {
+    if (!isDesktop()) return false;
     if (Date.now() > END_AT) return false;
     if (skippedPage()) return false;
     if (getStore(localStorage, SEEN_KEY) === '1') return false;
