@@ -146,24 +146,68 @@
     return fb;
   }
 
+  function isStandalone() {
+    return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+  }
+
   function isDesktop() {
-    if (window.matchMedia) {
-      if (window.matchMedia('(max-width: 900px)').matches) return false;
-      if (window.matchMedia('(display-mode: standalone)').matches) return false;
-    } else if (window.innerWidth <= 900) {
-      return false;
-    }
+    if (isStandalone()) return false;
+    if (window.matchMedia && window.matchMedia('(max-width: 900px)').matches) return false;
+    if (!window.matchMedia && window.innerWidth <= 900) return false;
     if (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '')) return false;
     return true;
   }
 
-  function shouldShow() {
-    if (!isDesktop()) return false;
+  function shouldShowBase() {
+    if (isStandalone()) return false;
     if (Date.now() > END_AT) return false;
     if (skippedPage()) return false;
     if (getStore(localStorage, SEEN_KEY) === '1') return false;
     if (getStore(localStorage, 'svs_token')) return false;
     return true;
+  }
+
+  function shouldShow() {
+    return isDesktop() && shouldShowBase();
+  }
+
+  var stripEl = null;
+  function fillStrip(el) {
+    el.innerHTML =
+      '<a class="svs-welcome-strip-link" href="/account" data-w-account>' +
+        esc(t('welcome_strip', 'New website · Sign in with your usual email →')) +
+      '</a>' +
+      '<button type="button" class="svs-welcome-strip-close" data-w-close aria-label="' + esc(t('welcome_close', 'Close')) + '">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>' +
+      '</button>';
+  }
+
+  function mountMobileStrip() {
+    if (stripEl || isDesktop() || !shouldShowBase()) return;
+    var header = document.querySelector('header.header, header');
+    stripEl = document.createElement('div');
+    stripEl.id = 'svs-welcome-strip';
+    stripEl.className = 'svs-welcome-strip';
+    stripEl.setAttribute('role', 'region');
+    stripEl.setAttribute('aria-label', t('welcome_badge', 'New website'));
+    fillStrip(stripEl);
+    stripEl.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('[data-w-close]')) {
+        setStore(localStorage, SEEN_KEY, '1');
+        if (stripEl && stripEl.parentNode) stripEl.parentNode.removeChild(stripEl);
+        stripEl = null;
+      } else if (e.target.closest && e.target.closest('[data-w-account]')) {
+        setStore(localStorage, SEEN_KEY, '1');
+      }
+    });
+    window.addEventListener('svs:langchange', function () {
+      if (stripEl) fillStrip(stripEl);
+    });
+    if (header && header.parentNode) {
+      header.parentNode.insertBefore(stripEl, header.nextSibling);
+    } else if (document.body) {
+      document.body.insertBefore(stripEl, document.body.firstChild);
+    }
   }
 
   var backdrop = null;
@@ -223,6 +267,10 @@
   }
 
   function init() {
+    if (!isDesktop()) {
+      mountMobileStrip();
+      return;
+    }
     if (!shouldShow()) return;
     if (document.getElementById('svs-cookie-banner')) {
       window.addEventListener('svs:consent', function onConsent() {
