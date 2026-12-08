@@ -1055,6 +1055,15 @@ const BookingModal = (() => {
   // HTML for the payment box. `ctx` = 'confirm' | 'success' | 'guest'.
   function _payHtml(plan, ctx) {
     const label = `<span class="bm-pay-label">${_esc(_k('pay_title', 'Payment'))}</span>`;
+    const isFree = (plan && plan.kind === 'free')
+      || (ctx === 'guest' && window.SVSPayPlan && SVSPayPlan.isFreeDay && SVSPayPlan.isFreeDay({
+        date: _selectedDate,
+        price: _services?.find(s => String(s.id) === String(_selectedService))?.price,
+      }));
+    if (isFree) {
+      const freeKey = ctx === 'success' ? 'pay_success_free_yogaday' : 'pay_free_yogaday';
+      return `${label}<p class="bm-pay-main bm-pay-main--pass">${_esc(_k(freeKey, 'Free class — Open Yoga Day (13.12). No VIBES will be deducted.'))}</p>`;
+    }
     if (ctx === 'guest') {
       return `${label}<p class="bm-pay-main">${_esc(_k('pay_guest'))}</p>
         <button type="button" class="bm-link-btn bm-pay-link" onclick="BookingModal._focusLogin()">${_esc(_k('pay_guest_login'))}</button>`;
@@ -1125,6 +1134,13 @@ const BookingModal = (() => {
   async function _loadPay() {
     const box = _el('bmPayBox');
     if (!box) return;
+    const svcPrice = _services?.find(s => String(s.id) === String(_selectedService))?.price;
+    if (window.SVSPayPlan && SVSPayPlan.isFreeDay && SVSPayPlan.isFreeDay({ date: _selectedDate, price: svcPrice })) {
+      const freePlan = { kind: 'free', price: 0, freeDate: SVSPayPlan.localDate(_selectedDate) };
+      _lastPlan = freePlan;
+      _paintPay('bmPayBox', freePlan, 'confirm');
+      return;
+    }
     box.classList.add('bm-pay--loading');
     box.innerHTML = `<span class="bm-pay-label">${_esc(_k('pay_title', 'Payment'))}</span><span class="bm-pay-skel"></span>`;
     const want = _selectedService + '|' + _selectedDate + '|' + _selectedSlot;
