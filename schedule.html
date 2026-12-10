@@ -444,6 +444,19 @@
       text-decoration: none;
     }
     .card-book-btn:hover { background: var(--color-primary-hover, #5e4f7a); transform: scale(1.03); }
+    /* Fully booked class: muted card, «No spots left», WhatsApp waitlist */
+    .slot-card--full .card-thumb,
+    .slot-card--full .card-name,
+    .slot-card--full .card-time,
+    .slot-card--full .mob-card-time { opacity: .55; }
+    .card-price.is-full, .mob-card-price.is-full { color: #b4474b !important; font-weight: 600; }
+    .card-book-btn.card-waitlist-btn {
+      background: transparent;
+      color: var(--color-primary, #6f5f8c) !important;
+      box-shadow: inset 0 0 0 1.5px var(--color-primary, #6f5f8c);
+    }
+    .card-book-btn.card-waitlist-btn:hover { background: color-mix(in srgb, var(--color-primary, #6f5f8c) 10%, transparent); }
+    .mcal-chip.is-full { opacity: .5; cursor: default; text-decoration: line-through; }
     .card-book-btn:disabled {
       background: #d0ccd8;
       color: #888 !important;
@@ -1390,7 +1403,7 @@
       const key = `${from}_${to}`;
       if (_rangeCache.has(key)) return _rangeCache.get(key);
       const parts = await Promise.all(splitRange(from, to).map(([f, e]) =>
-        fetchWithRetry(`${API_BASE}/api/schedule?from=${f}&to=${e}`)
+        fetchWithRetry(`${API_BASE}/api/schedule?from=${f}&to=${e}&include_full=1`)
           .then(r => (r && r.ok ? r.schedule : []))
       ));
       // De-duplicate (chunk borders) and sort chronologically
@@ -1698,10 +1711,11 @@
 
         const chips = daySlots.slice(0, MAX_CHIPS).map(s => {
           const past = isPastSlot(s, today);
-          return `<button type="button" class="mcal-chip${past ? ' is-past' : ''}"
-              ${past ? 'disabled' : ''}
+          const full = !past && !!s.full;
+          return `<button type="button" class="mcal-chip${past ? ' is-past' : ''}${full ? ' is-full' : ''}"
+              ${past || full ? 'disabled' : ''}
               data-service="${escapeHtml(s.service_id)}" data-date="${escapeHtml(s.date)}" data-time="${escapeHtml(s.time)}"
-              title="${escapeHtml(s.time.slice(0, 5) + ' · ' + classFullName(s, lang))}">
+              title="${escapeHtml(s.time.slice(0, 5) + ' · ' + classFullName(s, lang) + (full ? ' · ' + fullWord(lang) : ''))}">
               <span class="mcal-chip-time">${s.time.slice(0, 5)}</span>
               <span class="mcal-chip-name">${escapeHtml(classInfo(s, lang).title)}</span>
             </button>`;
@@ -1812,8 +1826,26 @@
       return classInfo(s, lang).title + (tch ? ' · ' + tch : '');
     }
 
+    // Fully booked classes (API ?include_full=1 marks them { full: true }):
+    // shown greyed with «No spots left» and a WhatsApp waitlist button.
+    function fullWord(lang) {
+      return { en: 'No spots left', ru: 'Мест нет', el: 'No spots left' }[lang] || 'No spots left';
+    }
+    // Returns the prefilled WhatsApp text; the template writes the full https:// URL
+    // literally, so the /ru/ page builder does not rewrite it as a relative link.
+    function waitlistText(s, lang) {
+      const d = parseISO(s.date);
+      const dateStr = `${d.getUTCDate()} ${(MONTH_NAMES[lang] || MONTH_NAMES.en)[d.getUTCMonth()]}`;
+      const name = classInfo(s, lang).title;
+      const text = lang === 'ru'
+        ? `Здравствуйте. На «${name}» ${dateStr} в ${s.time.slice(0, 5)} мест нет. Запишите меня, пожалуйста, в лист ожидания.`
+        : `Hello. «${name}» on ${dateStr} at ${s.time.slice(0, 5)} is full. Could you please add me to the waitlist?`;
+      return encodeURIComponent(text);
+    }
+
     function renderCard(s, lang, today) {
       const isPast = isPastSlot(s, today);
+      const isFull = !isPast && !!s.full;
       const info = classInfo(s, lang);
       const teacher = classTeacher(s, lang);
       const showPic = s.unit_picture && window.svsIsPersonName && svsIsPersonName(s.unit_name);
@@ -1863,12 +1895,12 @@
       const vibesLabel = (t('sched_price_vibes') && t('sched_price_vibes') !== 'sched_price_vibes')
         ? t('sched_price_vibes')
         : '€20 · 20 VIBES';
-      const mobPriceLabel = isYogaDay ? escapeHtml(freeWord) : (s.price > 0 ? `€${s.price}` : escapeHtml(vibesLabel));
+      const mobPriceLabel = isFull ? escapeHtml(fullWord(lang)) : (isYogaDay ? escapeHtml(freeWord) : (s.price > 0 ? `€${s.price}` : escapeHtml(vibesLabel)));
       const mobMetaParts = [durLabel];
       if (teacher) mobMetaParts.push(teacher);
 
       return `
-        <div class="slot-card">
+        <div class="slot-card${isFull ? ' slot-card--full' : ''}">
           <div class="card-time">
             <span class="card-time-start">${timeStart}</span>
             ${timeEnd ? `<span class="card-time-end">${timeEnd}</span>` : ''}
@@ -1889,16 +1921,21 @@
             </div>
           </div>
           <div class="card-cta">
-            <span class="card-price ${priceClass}">${priceLabel}</span>
-            <button class="card-book-btn"
+            <span class="card-price ${isFull ? 'is-full' : priceClass}">${isFull ? escapeHtml(fullWord(lang)) : priceLabel}</span>
+            ${isFull
+              ? `<a class="card-book-btn card-waitlist-btn" href="https://wa.me/35795642888?text=${escapeHtml(waitlistText(s, lang))}" target="_blank" rel="noopener"
+                  aria-label="${escapeHtml(fullWord(lang) + ' · ' + classFullName(s, lang) + ' · ' + (lang === 'ru' ? 'лист ожидания в WhatsApp' : 'waitlist on WhatsApp'))}">
+                  ${lang === 'ru' ? 'Лист ожидания' : 'Waitlist'}
+                </a>`
+              : `<button class="card-book-btn"
               ${isPast ? 'disabled' : ''}
               data-service="${escapeHtml(s.service_id)}"
               data-date="${escapeHtml(s.date)}"
               data-time="${escapeHtml(s.time)}"
               aria-label="${escapeHtml(t('sched_book_aria').replace('{name}', classFullName(s, lang)).replace('{date}', s.date).replace('{time}', timeStart))}">
               ${bookLabel}
-            </button>
-            <span class="mob-card-price ${isYogaDay ? 'free' : ''}">${mobPriceLabel}</span>
+            </button>`}
+            <span class="mob-card-price ${isFull ? 'is-full' : (isYogaDay ? 'free' : '')}">${mobPriceLabel}</span>
           </div>
         </div>`;
     }
