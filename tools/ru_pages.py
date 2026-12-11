@@ -91,7 +91,7 @@ RU_META = {
 }
 
 REL_ATTR_RE = re.compile(
-    r'(\b(?:src|href)=")(?!https?://|/|#|mailto:|tel:|data:|javascript:)([^"]+)(")',
+    r'(\b(?:src|href)=")(?!https?://|/|#|mailto:|tel:|data:|javascript:|\$\{__svsRel)([^"]+)(")',
     re.I,
 )
 SRCSET_RE = re.compile(r'(\bsrcset=")([^"]+)(")', re.I)
@@ -162,7 +162,19 @@ process.stdout.write(JSON.stringify(out));
     return json.loads(res.stdout)
 
 
+# Template expressions in JS (src="${expr}") are resolved at runtime: values from the API are
+# absolute URLs (SimplyBook photos) and must stay as they are, while local data paths
+# ("images/…") need a leading slash on /ru/ pages. __svsRel decides in the browser.
+TPL_ATTR_RE = re.compile(r'(\b(?:src|href)=")\$\{([^{}"`]+)\}(")', re.I)
+REL_HELPER = ('<script>function __svsRel(v){v=v==null?"":String(v);'
+              'return !v||/^(https?:|\\/|#|data:|mailto:|tel:|javascript:)/i.test(v)?v:"/"+v}</script>')
+
+
 def fix_relative_paths(src):
+    had_tpl = bool(TPL_ATTR_RE.search(src))
+    src = TPL_ATTR_RE.sub(lambda m: m.group(1) + '${__svsRel(' + m.group(2) + ')}' + m.group(3), src)
+    if had_tpl and '__svsRel(v)' not in src:
+        src = src.replace('<head>', '<head>' + REL_HELPER, 1) if '<head>' in src else REL_HELPER + src
     src = REL_ATTR_RE.sub(r'\1/\2\3', src)
     def fix_srcset(m):
         parts = []
