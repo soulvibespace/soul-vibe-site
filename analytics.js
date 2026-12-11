@@ -28,7 +28,7 @@
   'use strict';
   var CONFIG = {
     ga4: 'G-TK6J5M87YL', // поток GA4 www.soulvibespace.com
-    mode: 'basic',    // 'basic' | 'advanced'
+    mode: 'advanced', // 'basic' | 'advanced' — advanced с 11.12 по решению владельца (#209)
   };
   var CONSENT_KEY = 'svs_cookie_consent';
   var LANG_KEY = 'svs_lang';

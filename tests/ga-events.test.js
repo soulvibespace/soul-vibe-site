@@ -47,17 +47,28 @@ function sandbox({ search = '', ls = {}, fetchImpl, track } = {}) {
 const tick = () => new Promise(r => setImmediate(r));
 
 // ── analytics.js ─────────────────────────────────────────────────────────────
-t('svsTrack: без согласия — false и ничего в dataLayer; после «Принять все» — true', () => {
+t('advanced: без согласия analytics_storage=denied, событие уходит обезличенно (true)', () => {
   const ctx = sandbox();
   ctx.navigator = {}; ctx.document.head = { appendChild() {} }; ctx.document.createElement = () => ({});
   vm.runInContext(read('analytics.js'), ctx);
+  const def = ctx.dataLayer.find(a => a[0] === 'consent' && a[1] === 'default');
+  assert.strictEqual(def[2].analytics_storage, 'denied');
+  assert.strictEqual(def[2].ad_storage, 'denied');
+  assert.ok(!ctx.dataLayer.some(a => a[0] === 'consent' && a[1] === 'update' && a[2].analytics_storage === 'granted'));
+  assert.strictEqual(ctx.svsTrack('booking_start', {}), true);
+});
+
+t('svsTrack (mode basic): без согласия — false и ничего в dataLayer; после «Принять все» — true', () => {
+  const ctx = sandbox();
+  ctx.navigator = {}; ctx.document.head = { appendChild() {} }; ctx.document.createElement = () => ({});
+  vm.runInContext(read('analytics.js').replace(/mode: 'advanced'/, "mode: 'basic'"), ctx);
   const before = ctx.dataLayer.length;
   assert.strictEqual(ctx.svsTrack('booking_start', {}), false);
   assert.strictEqual(ctx.dataLayer.length, before);
   ctx.localStorage.setItem('svs_cookie_consent', 'all');
   const ctx2 = sandbox({ ls: { svs_cookie_consent: 'all' } });
   ctx2.navigator = {}; ctx2.document.head = { appendChild() {} }; ctx2.document.createElement = () => ({});
-  vm.runInContext(read('analytics.js'), ctx2);
+  vm.runInContext(read('analytics.js').replace(/mode: 'advanced'/, "mode: 'basic'"), ctx2);
   assert.strictEqual(ctx2.svsTrack('booking_start', { page_path: '/' }), true);
   const last = ctx2.dataLayer[ctx2.dataLayer.length - 1];
   assert.strictEqual(last[0], 'event'); assert.strictEqual(last[1], 'booking_start');
