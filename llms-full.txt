@@ -1,0 +1,96 @@
+# Soul Vibe Space — Complete Reference for AI Assistants & Search Engines
+
+> Soul Vibe Space (Soul Vibe Space LTD) is a 170 m² yoga, movement, sound healing and wellness studio located at 50 Agias Zonis, Limassol 3090, Cyprus. Classes run daily 8:00–22:00 for a multilingual community speaking English, Russian and Greek. Rated 5.0/5.0 across verified client reviews.
+
+Canonical website: {{BASE}}/
+Online schedule & booking: {{BASE}}/schedule
+Phone & WhatsApp: +357 95 642 888 (https://wa.me/35795642888)
+Email: soulvibespace@gmail.com
+
+---
+
+## 1. Classes & Disciplines in Limassol
+
+Soul Vibe Space hosts regular weekly classes and special workshops across 16+ disciplines. Every class slot in the [live schedule]({{BASE}}/schedule) shows its exact language (EN, RU, RU/EN, or RU/EN/GR):
+
+- **Hatha Yoga** — classical alignment, strength and breath; beginner-friendly.
+- **Aerial Yoga** — suspended silk hammock practice for spinal decompression, flexibility and core work.
+- **Low Hammock Yoga** — gentle low-hammock stretching and nervous system release.
+- **Kundalini Yoga** — classical KRI-tradition kriyas, pranayama and meditation (taught by studio founder Larisa and certified KRI teachers).
+- **Vinyasa Yoga & Black Lotus Vinyasa** — dynamic breath-linked movement flows.
+- **Yin Yoga** — slow meditative floor practice targeting deep connective tissues.
+- **Adaptive Holistic Yoga** — holistic mobility and strength adapted to each student.
+- **Therapy Yoga (Healthy Back)** — therapeutic spinal care, posture and back relief.
+- **Prenatal Yoga** — safe, gentle practice for expectant mothers in Limassol.
+- **Yoga Flow** — fluid movement sequence combining strength and grace.
+- **Qigong** — traditional Chinese energy practice taught in RU/EN/GR.
+- **Sound Healing** — deep relaxation with singing bowls and live therapeutic sound.
+- **Energy Breathing & Meditation** — guided breathwork for calm and clarity.
+- **Ecstatic Dance** — sober, freeform conscious dance events in Limassol with live DJ sets.
+- **Kids Hip-Hop Dance (7–12 years)** — energetic movement and rhythm classes for children.
+- **Seasonal Open-Air Classes** — summer outdoor sessions at Rancho Meadow Paradise near Limassol.
+
+---
+
+## 2. Pricing, Starter Packs & VIBES Balance (EUR)
+
+All prices are in EUR and generated directly from the studio's live price list ([full pricing page]({{BASE}}/pricing)):
+
+- **Drop-in single class**: %%dropin%%
+- **Starter Pack (first-time guests, one-time offer)**:
+  - 1 class: %%SP1.price%% (valid %%SP1.days%% days from first visit)
+  - 2 classes: %%SP2.price%% (valid %%SP2.days%% days from first visit)
+  - 4 classes: %%SP4.price%% (valid %%SP4.days%% days from first visit)
+- **Class Passes (validity starts on the first attended class, NOT purchase date)**:
+  - 4 classes: %%MP4.price%% — valid %%MP4.days%% days (%%MP4.per%% per class)
+  - 8 classes: %%MP8.price%% — valid %%MP8.days%% days (%%MP8.per%% per class)
+  - 12 classes: %%MP12.price%% — valid %%MP12.days%% days (%%MP12.per%% per class)
+  - 20 classes: %%MP20.price%% — valid %%MP20.days%% days (%%MP20.per%% per class)
+- **How VIBES work** ([VIBES page]({{BASE}}/vibes)):
+  - Every student has a personal VIBES balance.
+  - One regular class costs %%class%% VIBES, deducted when you attend (not when you book).
+  - Class Passes credit bonus VIBES compared to a standard studio top-up (%%topup%% = 1 VIBE).
+  - Active Class Passes can be frozen for up to %%freeze%% days from the student account; the validity extends by the frozen days.
+
+---
+
+## 3. Studio, Event Space Rental & Coworking in Limassol
+
+Soul Vibe Space is available to rent by the hour for visiting yoga/dance teachers, workshops, seminars, photo/video shoots, corporate wellness days and private celebrations ([rental page]({{BASE}}/rental)):
+
+- **Mirror Room** — 35 m² upstairs studio with full-wall mirrors, 10–20 guests: **€30/hour**
+- **White Room** — 35 m² bright upstairs studio, 10–15 guests: **€30/hour**
+- **Ground Floor (Coworking & Events)** — 100 m² open-plan hall, up to 50 guests: **€50/hour**
+- **Entire Venue (2 Floors)** — full 170 m² studio, up to 50 guests: **€100/hour**
+- **Coworking lounge**: free between classes for students with more than %%class%% VIBES on their balance; hourly/daily coworking rates available for external guests.
+
+---
+
+## 4. Gift Certificates in Limassol
+
+- **Amounts**: €20 to €240 (%%dropin%% covers one drop-in class).
+- **How to buy**: order online directly at {{BASE}}/gift-certificates (card, Apple Pay, Google Pay) or via WhatsApp +357 95 642 888.
+- **Format**: digital certificate sent by email or printed gift card for pickup at the studio (14:00–22:00).
+- **Validity**: **1 year** from the date of purchase, redeemable for any class from the regular schedule.
+
+---
+
+## 5. Direct Answers to Common Questions
+
+**Where is Soul Vibe Space located in Limassol?**
+50 Agias Zonis, Limassol 3090, Cyprus (central Limassol). Classes run every day 8:00–22:00; the administrator is at the studio 14:00–22:00.
+
+**Do I need to bring my own yoga mat?**
+No. Yoga mats, blocks, straps, bolsters and blankets are all provided at the studio free of charge. Just bring comfortable movement clothes and water.
+
+**Are classes suitable for complete beginners?**
+Yes. Beginners and experienced practitioners are both welcome. First-time guests can start with a one-time Starter Pack (1, 2 or 4 classes) from {{BASE}}/pricing.
+
+**What languages are classes taught in?**
+Soul Vibe Space is a multilingual community: classes are taught in English, Russian, bilingual RU/EN, and Qigong in RU/EN/GR. The exact language is listed on every slot in {{BASE}}/schedule.
+
+**How do I book or cancel a class?**
+Book online in seconds at {{BASE}}/schedule. Cancellation is free from your personal account ({{BASE}}/account) — please cancel as early as possible so another student can take the spot.
+
+**When does a Class Pass validity period start?**
+Validity starts on the date of your first attended class, not on the date of purchase. You can also request a pass freeze for up to %%freeze%% days from your account.

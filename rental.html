@@ -3,23 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title data-i18n-title="rental_page_title">Studio & Venue Rental | Soul Vibe Space Limassol</title>
-  <meta name="description" content="Rent the Soul Vibe Space studio in Limassol for classes, workshops, private events and corporate programs. Clear hourly rates for a studio, a floor or the whole building." />
+  <title data-i18n-title="rental_page_title">Yoga Studio &amp; Event Space Rental in Limassol (from €30/h) | Soul Vibe Space</title>
+  <meta name="description" content="Rent a 35 m² practice studio (€30/h), 100 m² event hall (€50/h) or full 170 m² two-floor venue (€100/h, up to 50 guests) in central Limassol. Ideal for classes, workshops, shoots and coworking." />
   <!-- meta:start -->
   <!-- Генерируется tools/meta.py из <title> и meta description. Не правьте вручную. -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Soul Vibe Space" />
-  <meta property="og:title" content="Studio &amp; Venue Rental | Soul Vibe Space Limassol" />
-  <meta property="og:description" content="Rent the Soul Vibe Space studio in Limassol for classes, workshops, private events and corporate programs. Clear hourly rates for a studio, a floor or the whole building." />
-  <meta property="og:url" content="https://soul-vibe-space.netlify.app/rental" />
-  <meta property="og:image" content="https://soul-vibe-space.netlify.app/images/hero.webp" />
+  <meta property="og:title" content="Yoga Studio &amp; Event Space Rental in Limassol (from €30/h) | Soul Vibe Space" />
+  <meta property="og:description" content="Rent a 35 m² practice studio (€30/h), 100 m² event hall (€50/h) or full 170 m² two-floor venue (€100/h, up to 50 guests) in central Limassol. Ideal for classes, workshops, shoots and coworking." />
+  <meta property="og:url" content="https://www.soulvibespace.com/rental" />
+  <meta property="og:image" content="https://www.soulvibespace.com/images/og-hero.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:locale:alternate" content="ru_RU" />
-  <meta property="og:locale:alternate" content="el_GR" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Studio &amp; Venue Rental | Soul Vibe Space Limassol" />
-  <meta name="twitter:description" content="Rent the Soul Vibe Space studio in Limassol for classes, workshops, private events and corporate programs. Clear hourly rates for a studio, a floor or the whole building." />
-  <meta name="twitter:image" content="https://soul-vibe-space.netlify.app/images/hero.webp" />
+  <meta name="twitter:title" content="Yoga Studio &amp; Event Space Rental in Limassol (from €30/h) | Soul Vibe Space" />
+  <meta name="twitter:description" content="Rent a 35 m² practice studio (€30/h), 100 m² event hall (€50/h) or full 170 m² two-floor venue (€100/h, up to 50 guests) in central Limassol. Ideal for classes, workshops, shoots and coworking." />
+  <meta name="twitter:image" content="https://www.soulvibespace.com/images/og-hero.jpg" />
+  <link rel="alternate" hreflang="en" href="https://www.soulvibespace.com/rental" />
+  <link rel="alternate" hreflang="ru" href="https://www.soulvibespace.com/ru/rental" />
+  <link rel="alternate" hreflang="x-default" href="https://www.soulvibespace.com/rental" />
+  <link rel="canonical" href="https://www.soulvibespace.com/rental" />
   <!-- meta:end -->
 
   <link rel="icon" type="image/x-icon" href="favicon.ico" />
@@ -230,6 +236,195 @@
       .rental-gallery { gap: 10px; }
       .rental-cta-img-wrap { min-height: 160px; }
     }
+    /* ── Коворкинг и мероприятия (перенесено с /space и /price-list) ── */
+    #coworking, #events { scroll-margin-top: 110px; }
+    .cw-split { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: var(--split-gap, 48px); align-items: center; margin-bottom: 32px; }
+    .cw-split p:not(.page-eyebrow) { font-size: .95rem; color: var(--text-secondary); line-height: 1.75; margin-bottom: 12px; }
+    .cw-img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; }
+    .cw-rates-title { font-family: var(--font-serif); font-size: 1.3rem; font-weight: 400; color: var(--text-primary); margin-bottom: 6px; }
+    .cw-free { font-size: .9rem; color: var(--text-secondary); line-height: 1.6; margin-top: 16px; }
+    .cw-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 16px; }
+    table.cw-table { width: 100%; border-collapse: collapse; background: var(--surface); min-width: 480px; }
+    table.cw-table th, table.cw-table td { padding: 16px 20px; text-align: left; font-size: .92rem; border-bottom: 1px solid var(--border); }
+    table.cw-table th { font-family: var(--font-sans); font-size: .74rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-secondary); background: color-mix(in srgb, var(--accent) 5%, var(--surface)); }
+    table.cw-table td:not(:first-child) { font-family: var(--font-serif); font-size: 1.05rem; color: var(--text-primary); white-space: nowrap; }
+    table.cw-table td .pp-note { font-family: var(--font-sans); font-size: .68rem; color: var(--text-secondary); margin-left: 3px; }
+    table.cw-table tr:last-child td { border-bottom: none; }
+    table.cw-table td:first-child { font-family: var(--font-sans); font-weight: 500; color: var(--text-primary); }
+    .event-list { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 8px 32px; }
+    .event-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--border); }
+    .event-row:last-child { border-bottom: none; }
+    .event-name { font-size: 1rem; color: var(--text-primary); font-weight: 500; }
+    .event-price { font-family: var(--font-serif); font-size: 1.15rem; color: var(--accent); white-space: nowrap; }
+    @media (max-width: 900px) { .cw-split { grid-template-columns: 1fr; gap: 24px; } .cw-split .cw-media { order: -1; } }
+    @media (max-width: 540px) {
+      .event-list { padding: 4px 20px; }
+      .event-row { flex-direction: column; align-items: flex-start; gap: 4px; }
+      /* Таблица коворкинга без горизонтальной прокрутки на телефоне */
+      table.cw-table { min-width: 0; }
+      table.cw-table th, table.cw-table td { padding: 12px 10px; font-size: .84rem; }
+      table.cw-table th { font-size: .66rem; letter-spacing: .04em; }
+      table.cw-table td .pp-note { display: block; margin-left: 0; }
+    }
+    .m3-rent-seg, .m3-rent-stats, .m3-rent-bar { display: none; }
+    @media (max-width: 768px) {
+      .pricing-page { padding: 14px 0 144px !important; }
+      #rentalSection > div:first-child { margin-bottom: 12px !important; }
+      #rentalSection > div:first-child .page-eyebrow,
+      #rentalSection > div:first-child .page-lead { display: none; }
+      #rentalSection > div:first-child .page-title { font-size: 1.65rem; line-height: 1.12; margin: 0 0 2px; }
+      .m3-rent-seg {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4px;
+        padding: 4px;
+        border-radius: 999px;
+        background: #f0ede8;
+        margin: 12px 0;
+      }
+      .m3-rent-seg button {
+        border: none;
+        background: transparent;
+        border-radius: 999px;
+        padding: 9px 10px;
+        font-size: .82rem;
+        font-weight: 600;
+        color: var(--text-secondary);
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .m3-rent-seg button.is-active {
+        background: #fff;
+        color: var(--text-primary);
+        box-shadow: 0 2px 6px rgba(0,0,0,.07);
+      }
+      .m3-rent-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+      .m3-rent-stat {
+        background: var(--accent-light, #f1eef6);
+        border-radius: 14px;
+        padding: 10px 8px;
+        text-align: center;
+      }
+      .m3-rent-stat strong {
+        display: block;
+        font-family: var(--font-serif);
+        font-size: 1.15rem;
+        font-weight: 500;
+        color: var(--text-primary);
+        line-height: 1.15;
+      }
+      .m3-rent-stat span {
+        font-size: .72rem;
+        color: var(--text-secondary);
+      }
+      #rooms, #rooms + .rental-subhead-sub { display: none; }
+      .room-grid {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 10px !important;
+        overflow: visible !important;
+        scroll-snap-type: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .room-card {
+        display: grid !important;
+        grid-template-columns: 76px 1fr !important;
+        align-items: center !important;
+        gap: 12px !important;
+        padding: 10px 12px !important;
+        border-radius: 16px !important;
+        min-width: 0 !important;
+        width: 100% !important;
+      }
+      .room-card-img-wrap {
+        width: 76px !important;
+        height: 76px !important;
+        border-radius: 12px !important;
+        overflow: hidden !important;
+        aspect-ratio: 1/1 !important;
+      }
+      .room-card-img { width: 100%; height: 100%; object-fit: cover; }
+      .room-card-body {
+        padding: 0 !important;
+        display: grid !important;
+        grid-template-columns: 1fr auto !important;
+        grid-template-areas: "name price" "meta price" !important;
+        align-items: center !important;
+        column-gap: 8px !important;
+        row-gap: 3px !important;
+      }
+      .room-size { display: none; }
+      .room-name {
+        grid-area: name;
+        font-size: .96rem !important;
+        font-weight: 600 !important;
+        font-family: var(--font-sans) !important;
+        margin: 0 !important;
+      }
+      .room-price {
+        grid-area: price;
+        text-align: right;
+        font-size: 1.08rem !important;
+        font-weight: 700 !important;
+        font-family: var(--font-sans) !important;
+        margin: 0 !important;
+        line-height: 1.15 !important;
+      }
+      .room-price span {
+        display: block;
+        font-size: .72rem !important;
+        font-weight: 400 !important;
+        color: var(--text-secondary);
+      }
+      .room-meta {
+        grid-area: meta;
+        font-size: .75rem !important;
+        margin: 0 !important;
+        gap: 6px !important;
+      }
+      .room-desc { display: none !important; }
+      .m3-rent-bar {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: calc(58px + env(safe-area-inset-bottom, 0px));
+        z-index: 95;
+        padding: 10px 16px 12px;
+        background: #faf9f7;
+        border-top: 1px solid rgba(111, 95, 140, .14);
+      }
+      .m3-rent-bar-btn {
+        flex: 1;
+        padding: 13px 18px;
+        border-radius: 999px;
+        background: var(--accent, #6f5f8c);
+        color: #fff;
+        font-size: .95rem;
+        font-weight: 600;
+        text-align: center;
+        text-decoration: none;
+      }
+      .m3-rent-bar-wa {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        background: #25d366;
+        color: #fff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+    }
   </style>
   <link rel="stylesheet" href="/compact.css" />
 </head>
@@ -244,22 +439,22 @@
       </a>
 
       <nav class="nav" aria-label="Main navigation">
-        <a href="/about" class="nav-link" data-i18n="nav_about">About</a>
         <a href="/classes" class="nav-link" data-i18n="nav_classes">Classes</a>
         <a href="/schedule" class="nav-link" data-i18n="nav_schedule">Schedule</a>
         <a href="/pricing" class="nav-link" data-i18n="nav_pricing">Pricing</a>
         <a href="/vibes" class="nav-link" data-i18n="nav_vibes">VIBES</a>
-        <a href="/space" class="nav-link" data-i18n="nav_space">Space</a>
-        <a aria-current="page" href="/rental" class="nav-link nav-link--active" data-i18n="nav_rent">Rental</a>
+        <a href="/gift-certificates" class="nav-link" data-i18n="nav_gift">Gift Certificates</a>
+        <a href="/about" class="nav-link" data-i18n="nav_about">About</a>
+        <a aria-current="page" href="/rental" class="nav-link nav-link--active" data-i18n="nav_rent">Rental &amp; Coworking</a>
         <a href="/contact" class="nav-link" data-i18n="nav_contact">Contact</a>
       </nav>
 
       <div class="header-actions">
         <a href="https://www.instagram.com/soul.vibe.space_cyprus" target="_blank" rel="noopener" class="icon-btn" aria-label="Instagram">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
         </a>
-        <a href="https://wa.me/35795642888" target="_blank" rel="noopener" class="icon-btn" aria-label="WhatsApp">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <a href="https://wa.me/35795642888" target="_blank" rel="noopener" class="icon-btn header-wa-btn" aria-label="WhatsApp">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-2.99 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.83 2.02.9 2.17.07.15.12.32.02.51-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.23 1.61 1.99 1.11.98 2.04 1.29 2.33 1.43.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
         </a>
         <a href="https://www.tiktok.com/@soul.vibe.space.y" target="_blank" rel="noopener" class="icon-btn" aria-label="TikTok">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.17 8.17 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg>
@@ -267,36 +462,68 @@
         <div class="lang-switcher" aria-label="Language">
           <button class="lang-btn lang-active" data-lang-btn="en" onclick="SVS_I18N.setLang('en')" aria-pressed="true" title="English">EN</button>
           <button class="lang-btn" data-lang-btn="ru" onclick="SVS_I18N.setLang('ru')" aria-pressed="false" title="Русский">RU</button>
-          <button class="lang-btn" data-lang-btn="el" onclick="SVS_I18N.setLang('el')" aria-pressed="false" title="Ελληνικά">EL</button>
+          <!-- EL paused; translations preserved in i18n.js -->
         </div>
-        <a href="/schedule" onclick="if(window.ClassModal){event.preventDefault();ClassModal.open(null,null,null)}" class="btn btn-primary btn-sm" data-i18n="btn_book_now">Book a class</a>
+        <a href="/schedule" class="btn btn-primary btn-sm" data-i18n="btn_book_now">Book a class</a>
         <a href="/account" class="btn btn-outline btn-sm" id="headerAccountBtn" aria-label="My Account">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.25" r="3.75"/><path d="M4.5 20c1.1-3.5 3.9-5.25 7.5-5.25s6.4 1.75 7.5 5.25"/></svg>
           <span id="headerAccountLabel" data-i18n="nav_signin">Sign In</span>
         </a>
         <button class="mobile-signin-btn" id="mobileSignInBtn" aria-label="Sign In" onclick="event.preventDefault();if(window.getToken&&window.isTokenValid&&window.isTokenValid(window.getToken())){window.location.href='/account';}else if(typeof AuthModal!=='undefined'){AuthModal.open('login');}else{window.location.href='/account';}">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.25" r="3.75"/><path d="M4.5 20c1.1-3.5 3.9-5.25 7.5-5.25s6.4 1.75 7.5 5.25"/></svg>
         </button>
         <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <svg class="menu-ico-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <svg class="menu-ico-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
     </div>
 
     <div class="mobile-nav" id="mobileNav" aria-hidden="true">
-      <a href="/about" class="mobile-nav-link" data-i18n="nav_about">About</a>
-      <a href="/classes" class="mobile-nav-link" data-i18n="nav_classes">Classes</a>
-      <a href="/schedule" class="mobile-nav-link" data-i18n="nav_schedule">Schedule</a>
-      <a href="/pricing" class="mobile-nav-link" data-i18n="nav_pricing">Pricing</a>
-      <a href="/vibes" class="mobile-nav-link" data-i18n="nav_vibes">VIBES</a>
-      <a href="/space" class="mobile-nav-link" data-i18n="nav_space">Space</a>
-      <a aria-current="page" href="/rental" class="mobile-nav-link active" data-i18n="nav_rent">Rental</a>
-      <a href="/contact" class="mobile-nav-link" data-i18n="nav_contact">Contact</a>
-      <a href="/price-list" class="mobile-nav-link" data-i18n="nav_pricelist">Extra Services</a>
-      <a href="/reviews" class="mobile-nav-link" data-i18n="nav_reviews">Reviews</a>
-      <a href="/account" class="mobile-nav-link" data-i18n="nav_account">My Account</a>
-      <a href="https://www.instagram.com/soul.vibe.space_cyprus" class="mobile-nav-link mobile-nav-link--ext" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.tiktok.com/@soul.vibe.space.y" class="mobile-nav-link mobile-nav-link--ext" target="_blank" rel="noopener">TikTok</a>
+      <nav class="mobile-nav-group mobile-nav-group--main" aria-label="Menu">
+        <a href="/schedule" class="mobile-nav-link" data-i18n="nav_schedule">Schedule</a>
+        <a href="/classes" class="mobile-nav-link" data-i18n="nav_classes">Classes</a>
+        <a href="/pricing" class="mobile-nav-link" data-i18n="nav_passes">Class Passes</a>
+        <a href="/vibes" class="mobile-nav-link" data-i18n="nav_vibes">VIBES</a>
+      </nav>
+      <p class="mobile-nav-label" id="mobileNavStudio" data-i18n="nav_group_studio">Studio</p>
+      <nav class="mobile-nav-group mobile-nav-group--studio" aria-labelledby="mobileNavStudio">
+        <a href="/schedule?cat=yogaday" class="mobile-nav-link mobile-nav-link--featured">
+          <svg class="mobile-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <span class="mobile-nav-text">Open Yoga Day</span>
+          <span class="mobile-nav-badge">13.12</span>
+        </a>
+        <a href="/gift-certificates" class="mobile-nav-link">
+          <svg class="mobile-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+          <span class="mobile-nav-text" data-i18n="footer_gift">Gift Certificates</span>
+        </a>
+        <a aria-current="page" href="/rental" class="mobile-nav-link active">
+          <svg class="mobile-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></svg>
+          <span class="mobile-nav-text" data-i18n="nav_rent">Rental &amp; Coworking</span>
+        </a>
+        <a href="/about" class="mobile-nav-link">
+          <svg class="mobile-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span class="mobile-nav-text" data-i18n="nav_about">About</span>
+        </a>
+        <a href="/reviews" class="mobile-nav-link">
+          <svg class="mobile-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span class="mobile-nav-text" data-i18n="nav_reviews">Reviews</span>
+          <span class="mobile-nav-meta">5.0</span>
+        </a>
+        <a href="/contact" class="mobile-nav-link">
+          <svg class="mobile-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span class="mobile-nav-text" data-i18n="nav_contact">Contact</span>
+        </a>
+        <a href="/contact#faq" class="mobile-nav-link">
+          <svg class="mobile-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span class="mobile-nav-text" data-i18n="nav_faq">FAQ</span>
+        </a>
+      </nav>
+      <div class="mobile-nav-social">
+        <a href="https://www.instagram.com/soul.vibe.space_cyprus" class="mobile-nav-pill" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.25" cy="6.75" r="0.6" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a>
+        <a href="https://www.tiktok.com/@soul.vibe.space.y" class="mobile-nav-pill" target="_blank" rel="noopener" aria-label="TikTok"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.17 8.17 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg><span>TikTok</span></a>
+        <a href="https://wa.me/35795642888" class="mobile-nav-pill" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.75a8.5 8.5 0 0 1-12.4 7.55L3.5 20.5l1.25-4.4A8.5 8.5 0 1 1 20.5 11.75z"/></svg><span>WhatsApp</span></a>
+      </div>
     </div>
   </header>
 
@@ -321,32 +548,31 @@
         <p class="footer-tagline" data-i18n="footer_tagline">Movement, mindfulness and community in Limassol, Cyprus.</p>
         <div class="footer-social">
           <a href="https://www.instagram.com/soul.vibe.space_cyprus" target="_blank" rel="noopener" aria-label="Instagram">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
           </a>
           <a href="https://www.tiktok.com/@soul.vibe.space.y" target="_blank" rel="noopener" aria-label="TikTok">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.17 8.17 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg>
           </a>
           <a href="https://wa.me/35795642888" target="_blank" rel="noopener" aria-label="WhatsApp">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
           </a>
           <a href="https://g.co/kgs/G6ZR1W7" target="_blank" rel="noopener" aria-label="Google Maps">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
           </a>
         </div>
       </div>
       <div class="footer-links">
         <h4 data-i18n="footer_studio">Studio</h4>
         <nav aria-label="Footer navigation">
-          <a href="/about" data-i18n="footer_about">About</a>
-          <a href="/classes" data-i18n="footer_practices">Practices</a>
+          <a href="/classes" data-i18n="nav_classes">Classes</a>
           <a href="/schedule" data-i18n="nav_schedule">Schedule</a>
           <a href="/pricing" data-i18n="nav_pricing">Pricing</a>
           <a href="/vibes" data-i18n="footer_vibes">VIBES</a>
-          <a href="/space" data-i18n="footer_coworking">Co-working</a>
-          <a href="/price-list" data-i18n="nav_pricelist">Extra Services</a>
-          <a href="/rental" data-i18n="nav_rental">Venue Rental</a>
-          <a href="/reviews" data-i18n="footer_reviews">Reviews</a>
           <a href="/gift-certificates" data-i18n="footer_gift">Gift Certificates</a>
+          <a href="/about" data-i18n="footer_about">About</a>
+          <a href="/rental" data-i18n="nav_rent">Rental &amp; Coworking</a>
+          <a href="/reviews" data-i18n="footer_reviews">Reviews</a>
+          <a href="/contact#faq" data-i18n="nav_faq">FAQ</a>
           <a href="/schedule" onclick="if(window.ClassModal){event.preventDefault();ClassModal.open(null,null,null)}" data-i18n="footer_book">Book a class</a>
         </nav>
       </div>
@@ -384,7 +610,7 @@
           <span class="booking-modal-title" id="authModalTitle">Soul Vibe Space</span>
         </div>
         <button class="booking-modal-close" id="authModalClose" aria-label="Close">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
       <div class="auth-modal-body">
@@ -424,7 +650,7 @@
             <div class="input-wrap">
               <input class="form-input" type="password" id="authLoginPassword" placeholder="••••••••" autocomplete="current-password" required />
               <button type="button" class="pw-toggle" onclick="AuthModal.togglePw('authLoginPassword', this)" aria-label="Show password">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
               </button>
             </div>
           </div>
@@ -450,7 +676,7 @@
             <div class="input-wrap">
               <input class="form-input" type="password" id="authRegPassword" placeholder="Create a password" autocomplete="new-password" required />
               <button type="button" class="pw-toggle" onclick="AuthModal.togglePw('authRegPassword', this)" aria-label="Show password">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
               </button>
             </div>
           </div>
@@ -484,7 +710,7 @@
           <span class="booking-modal-title">Soul Vibe Space</span>
         </div>
         <button class="booking-modal-close" id="bookingModalClose" aria-label="Close">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
       <!-- Booking body -->
@@ -533,11 +759,13 @@
   <script>
     (function () {
       let RENTAL_DATA = null;
-      const CHECK_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+      // Коворкинг и частные/корпоративные мероприятия — из data/price-list.json (редактируется в /admin)
+      let PL_DATA = null;
+      const CHECK_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
 
       // Line-icon set, matching the venue's printed brochure iconography.
       // Keyed by the item's English label so it stays correct across languages.
-      const SVG_OPEN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">';
+      const SVG_OPEN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">';
       const INCLUDED_ICONS = {
         'Access to the booked space': SVG_OPEN + '<path d="M5 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v17"/><path d="M5 21h13"/><circle cx="14" cy="12" r="0.6" fill="currentColor" stroke="none"/></svg>',
         'Furniture arranged for your format': SVG_OPEN + '<path d="M5 11V5a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v6"/><path d="M4 11h16v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-4Z"/><path d="M6 16v3M18 16v3"/></svg>',
@@ -618,6 +846,57 @@
 
         const addonCol = (arr) => arr.map(i => `<li>${rtr(i)}</li>`).join('');
 
+        const pl = PL_DATA;
+        const cwNote = (t) => t.per_person ? `<span class="pp-note">${rtr(pl.coworking.per_person_note)}</span>` : '';
+        const eventsBlock = (pl && pl.events) ? `
+          <hr class="pricing-divider">
+          <section id="events" aria-labelledby="rentalEventsTitle">
+            <p class="page-eyebrow">${rtr(pl.events.label)}</p>
+            <h2 class="rental-subhead" id="rentalEventsTitle">${rtr(pl.events.title)}</h2>
+            <p class="rental-subhead-sub">${rtr(pl.events.desc)}</p>
+            <div class="event-list">${pl.events.items.map(it => `
+              <div class="event-row">
+                <span class="event-name">${rtr(it.name)}</span>
+                <span class="event-price">${rtr(it.price)}</span>
+              </div>`).join('')}
+            </div>
+          </section>` : '';
+        const coworkBlock = (pl && pl.coworking) ? `
+          <hr class="pricing-divider">
+          <section id="coworking" aria-labelledby="rentalCwTitle">
+            <div class="cw-split">
+              <div>
+                <p class="page-eyebrow" data-i18n="space_cowork_eyebrow">Co-working</p>
+                <h2 class="rental-subhead" id="rentalCwTitle" data-i18n="space_cowork_title">A quiet place to work</h2>
+                <p data-i18n="space_cowork_p1">Between classes, you can work in our co-working area. It’s calm and easy to focus, and there’s always someone from the community to talk to.</p>
+                <p data-i18n="space_cowork_p2">There’s a coffee point, a smart TV and fast Wi-Fi: everything you need to get work done. And it feels nothing like a regular office.</p>
+              </div>
+              <div class="cw-media"><img class="cw-img" src="/images/coworking.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="Soul Vibe Space co-working area"/></div>
+            </div>
+            <h3 class="cw-rates-title" data-i18n="cowork_rates">Co-working rates</h3>
+            <p class="rental-subhead-sub">${rtr(pl.coworking.desc)}</p>
+            <div class="cw-table-wrap">
+              <table class="cw-table">
+                <thead><tr>
+                  <th scope="col">${rtr(pl.coworking.col_guests)}</th>
+                  <th scope="col">${rtr(pl.coworking.col_h1)}</th>
+                  <th scope="col">${rtr(pl.coworking.col_h2)}</th>
+                  <th scope="col">${rtr(pl.coworking.col_h3)}</th>
+                </tr></thead>
+                <tbody>${pl.coworking.tiers.map(t => `
+                  <tr>
+                    <td>${rtr(t.guests)}</td>
+                    <td>${reuro(t.h1)}${cwNote(t)}</td>
+                    <td>${reuro(t.h2)}${cwNote(t)}</td>
+                    <td>${reuro(t.h3)}${cwNote(t)}</td>
+                  </tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
+            <p class="cw-free" data-i18n="pricing_coworking_from">Co-working is free between classes when your balance is over the cost of a class in VIBES. Otherwise, standard rates apply.</p>
+          </section>` : '';
+
+        const isRu = rlang() === 'ru';
         root.innerHTML = `
           <div style="margin-bottom: var(--block-gap);">
             ${rtr(d.meta.eyebrow) ? `<p class="page-eyebrow">${rtr(d.meta.eyebrow)}</p>` : ''}
@@ -625,8 +904,18 @@
             <p class="page-lead">${rtr(d.meta.lead)}</p>
           </div>
 
+          <div class="m3-rent-seg" role="tablist">
+            <button type="button" class="is-active" data-rent-tab="rooms" data-i18n="m3_rent_tab_halls">${isRu ? 'Аренда залов' : 'Hall rental'}</button>
+            <button type="button" data-rent-tab="coworking" data-i18n="m3_rent_tab_cowork">${isRu ? 'Коворкинг · от €2/ч' : 'Coworking · from €2/h'}</button>
+          </div>
+          <div class="m3-rent-stats">
+            <div class="m3-rent-stat"><strong>170 м²</strong><span>${isRu ? '2 этажа' : '2 floors'}</span></div>
+            <div class="m3-rent-stat"><strong>${isRu ? 'до 50' : 'up to 50'}</strong><span>${isRu ? 'гостей' : 'guests'}</span></div>
+            <div class="m3-rent-stat"><strong>${d.rooms.length}</strong><span>${isRu ? 'варианта' : 'options'}</span></div>
+          </div>
+
           <h2 id="rooms" class="rental-subhead" style="scroll-margin-top: 110px;" data-i18n="rental_rooms_title">Rooms & Rates</h2>
-          <p class="rental-subhead-sub" data-i18n="rental_rooms_sub">Clear hourly rates for a studio, a floor or the whole building.</p>
+          <p class="rental-subhead-sub" data-i18n="rental_rooms_sub">Clear hourly rates for one hall, a floor or the whole studio.</p>
           <div class="room-grid">${roomCards}</div>
 
           <hr class="pricing-divider">
@@ -648,13 +937,16 @@
           <hr class="pricing-divider">
 
           <h2 class="rental-subhead" data-i18n="rental_addons_title">Optional Add-Ons</h2>
-          <p class="rental-subhead-sub" data-i18n="rental_addons_sub">Extras that make your event even more comfortable — available at additional charge, please pre-order.</p>
+          <p class="rental-subhead-sub" data-i18n="rental_addons_sub">Extras to make your event even easier — available on request in advance.</p>
           <div class="addon-grid">
             <div class="addon-col"><h4 data-i18n="rental_addons_onrequest">On Request</h4><ul>${addonCol(d.addons.on_request)}</ul></div>
             <div class="addon-col"><h4 data-i18n="rental_addons_equipment">Equipment</h4><ul>${addonCol(d.addons.equipment)}</ul></div>
             <div class="addon-col"><h4 data-i18n="rental_addons_food">Food</h4><ul>${addonCol(d.addons.food)}</ul></div>
           </div>
           <p class="note-box">${rtr(d.note)}</p>
+
+          ${eventsBlock}
+          ${coworkBlock}
 
           <hr class="pricing-divider">
 
@@ -672,7 +964,18 @@
               </div>
             </div>
           </div>
+          <div class="m3-rent-bar">
+            <a href="https://wa.me/35795642888" target="_blank" rel="noopener" class="m3-rent-bar-btn" data-i18n="m3_rent_cta">${isRu ? 'Запросить даты' : 'Request dates'}</a>
+            <a href="https://wa.me/35795642888" target="_blank" rel="noopener" class="m3-rent-bar-wa" aria-label="WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-2.99 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.83 2.02.9 2.17.07.15.12.32.02.51-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.23 1.61 1.99 1.11.98 2.04 1.29 2.33 1.43.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg></a>
+          </div>
         `;
+        root.querySelectorAll('[data-rent-tab]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            root.querySelectorAll('[data-rent-tab]').forEach(b => b.classList.toggle('is-active', b === btn));
+            const tgt = document.getElementById(btn.getAttribute('data-rent-tab'));
+            if (tgt) tgt.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        });
         if (SVS_I18N && SVS_I18N.t) {
           root.querySelectorAll('[data-i18n]').forEach(el => {
             const key = el.getAttribute('data-i18n');
@@ -682,10 +985,13 @@
         }
       }
 
-      fetch('/data/rental.json', { cache: 'no-store' })
-        .then(r => r.json())
-        .then(json => {
-          RENTAL_DATA = json; renderRental();
+      const jsonOrNull = (url) => fetch(url, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
+      Promise.all([
+        fetch('/data/rental.json', { cache: 'no-store' }).then(r => r.json()),
+        jsonOrNull('/data/price-list.json')
+      ])
+        .then(([json, pl]) => {
+          RENTAL_DATA = json; PL_DATA = pl; renderRental();
           if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
         })
         .catch(() => {

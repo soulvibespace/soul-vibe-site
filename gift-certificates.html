@@ -5,23 +5,29 @@
   <!-- Saved light/dark theme, applied before first paint -->
   <script src="/theme.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gift Certificates | Soul Vibe Space</title>
-  <meta name="description" content="Give the gift of time: a Soul Vibe Space gift certificate for classes and practices from our regular schedule in Limassol. Message us on WhatsApp or Instagram to arrange it." />
+  <title>Yoga Gift Certificates in Limassol (€20–€240, Valid 1 Year) | Soul Vibe Space</title>
+  <meta name="description" content="Buy a Soul Vibe Space gift certificate online (€20–€240) for yoga, aerial, sound healing and wellness classes in Limassol. Digital email or printed studio pickup, valid for 1 year." />
   <!-- meta:start -->
   <!-- Генерируется tools/meta.py из <title> и meta description. Не правьте вручную. -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Soul Vibe Space" />
-  <meta property="og:title" content="Gift Certificates | Soul Vibe Space" />
-  <meta property="og:description" content="Give the gift of time: a Soul Vibe Space gift certificate for classes and practices from our regular schedule in Limassol. Message us on WhatsApp or Instagram to arrange it." />
-  <meta property="og:url" content="https://soul-vibe-space.netlify.app/gift-certificates" />
-  <meta property="og:image" content="https://soul-vibe-space.netlify.app/images/gift-hero-960.webp" />
+  <meta property="og:title" content="Yoga Gift Certificates in Limassol (€20–€240, Valid 1 Year) | Soul Vibe Space" />
+  <meta property="og:description" content="Buy a Soul Vibe Space gift certificate online (€20–€240) for yoga, aerial, sound healing and wellness classes in Limassol. Digital email or printed studio pickup, valid for 1 year." />
+  <meta property="og:url" content="https://www.soulvibespace.com/gift-certificates" />
+  <meta property="og:image" content="https://www.soulvibespace.com/images/og-gift.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:locale:alternate" content="ru_RU" />
-  <meta property="og:locale:alternate" content="el_GR" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Gift Certificates | Soul Vibe Space" />
-  <meta name="twitter:description" content="Give the gift of time: a Soul Vibe Space gift certificate for classes and practices from our regular schedule in Limassol. Message us on WhatsApp or Instagram to arrange it." />
-  <meta name="twitter:image" content="https://soul-vibe-space.netlify.app/images/gift-hero-960.webp" />
+  <meta name="twitter:title" content="Yoga Gift Certificates in Limassol (€20–€240, Valid 1 Year) | Soul Vibe Space" />
+  <meta name="twitter:description" content="Buy a Soul Vibe Space gift certificate online (€20–€240) for yoga, aerial, sound healing and wellness classes in Limassol. Digital email or printed studio pickup, valid for 1 year." />
+  <meta name="twitter:image" content="https://www.soulvibespace.com/images/og-gift.jpg" />
+  <link rel="alternate" hreflang="en" href="https://www.soulvibespace.com/gift-certificates" />
+  <link rel="alternate" hreflang="ru" href="https://www.soulvibespace.com/ru/gift-certificates" />
+  <link rel="alternate" hreflang="x-default" href="https://www.soulvibespace.com/gift-certificates" />
+  <link rel="canonical" href="https://www.soulvibespace.com/gift-certificates" />
   <!-- meta:end -->
 
   <link rel="icon" type="image/x-icon" href="favicon.ico" />
@@ -108,14 +114,67 @@
       max-width: 640px;
     }
     .gc-amounts { display:flex; flex-wrap:wrap; gap:10px; margin:6px 0 12px; padding:0; list-style:none; }
-    .gc-amounts li { padding:10px 18px; border:1px solid var(--border, rgba(0,0,0,.12)); border-radius:999px; font-weight:600; font-size:1.05rem; color:var(--text-primary); background:var(--bg-card, #fff); }
+    .gc-amt-btn {
+      padding:10px 20px; border:1.5px solid var(--border, rgba(0,0,0,.14)); border-radius:999px;
+      font-family:inherit; font-weight:600; font-size:1.05rem; color:var(--text-primary);
+      background:var(--bg-card, #fff); cursor:default; transition:border-color .15s, background .15s, color .15s;
+    }
+    body.gc-online-on .gc-amt-btn { cursor:pointer; }
+    body.gc-online-on .gc-amt-btn:hover { border-color: var(--accent, #6B4FA0); }
+    body.gc-online-on .gc-amt-btn.is-selected {
+      background: var(--accent, #6B4FA0); border-color: var(--accent, #6B4FA0); color: #fff;
+    }
     .gc-label { font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; color:var(--text-secondary); margin:20px 0 8px !important; }
     .gc-valid { font-weight:600; color:var(--text-primary) !important; }
     .gc-formats { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:20px; }
-    .gc-format { padding:22px 24px; border:1px solid var(--border, rgba(0,0,0,.12)); border-radius:16px; background:var(--bg-card, #fff); }
+    .gc-format {
+      padding:22px 24px; border:1.5px solid var(--border, rgba(0,0,0,.12)); border-radius:16px;
+      background:var(--bg-card, #fff); transition:border-color .15s, box-shadow .15s, background .15s;
+    }
+    body.gc-online-on .gc-format { cursor:pointer; }
+    body.gc-online-on .gc-format:hover { border-color: rgba(107, 79, 160, .45); }
+    body.gc-online-on .gc-format.is-selected {
+      border-color: var(--accent, #6B4FA0);
+      background: rgba(107, 79, 160, .05);
+      box-shadow: 0 0 0 1px var(--accent, #6B4FA0);
+    }
     .gc-format h3 { font-size:1.1rem; margin:0 0 6px; color:var(--text-primary); }
     .gc-format p { margin:0 !important; }
-    @media (max-width:600px){ .gc-formats { grid-template-columns:1fr; } }
+    .gc-buy-box {
+      margin-top: 28px; padding: 28px 30px; border-radius: 20px;
+      background: var(--surface); border: 1px solid var(--border);
+    }
+    .gc-buy-box[hidden] { display: none; }
+    .gc-buy-box h3 { font-family: var(--font-serif); font-size: 1.55rem; font-weight: 500; margin: 0 0 8px; color: var(--text-primary); }
+    .gc-buy-sub { margin: 0 0 18px !important; font-size: .95rem; }
+    .gc-buy-cancel {
+      margin: 0 0 16px !important; padding: 10px 14px; border-radius: 10px;
+      background: rgba(180, 120, 40, .1); border: 1px solid rgba(180, 120, 40, .28);
+      color: var(--text-primary); font-size: .9rem;
+    }
+    .gc-buy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .gc-buy-field { display: flex; flex-direction: column; gap: 6px; }
+    .gc-buy-field--full { grid-column: 1 / -1; }
+    .gc-buy-field label { font-size: .8rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--text-secondary); }
+    .gc-buy-field input, .gc-buy-field textarea {
+      width: 100%; padding: 11px 14px; border-radius: 10px;
+      border: 1.5px solid var(--border, rgba(0,0,0,.15));
+      background: var(--bg-card, #fff); color: var(--text-primary);
+      font-family: inherit; font-size: .95rem;
+    }
+    .gc-buy-field input:focus, .gc-buy-field textarea:focus { outline: 2px solid var(--accent, #6B4FA0); outline-offset: 1px; }
+    .gc-buy-terms { display: flex; align-items: flex-start; gap: 10px; margin: 14px 0 0; font-size: .84rem; line-height: 1.5; color: var(--text-secondary); cursor: pointer; }
+    .gc-buy-terms input { flex-shrink: 0; width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent, #6B4FA0); }
+    .gc-buy-terms a { color: var(--accent, #6B4FA0); text-decoration: underline; }
+    .gc-buy-err { margin: 12px 0 0 !important; color: #b3261e !important; font-size: .88rem; font-weight: 500; }
+    .gc-buy-foot { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 18px; }
+    .gc-buy-note { margin: 0 !important; font-size: .84rem; color: var(--text-secondary); }
+    @media (max-width:600px){
+      .gc-formats, .gc-buy-grid { grid-template-columns:1fr; }
+      .gc-buy-box { padding: 22px 18px; }
+      .gc-buy-foot .btn { width: 100%; justify-content: center; }
+      .gc-buy-field input, .gc-buy-field textarea { font-size: 16px; }
+    }
     .gc-text-link { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
     .gc-how {
       background: var(--surface);
@@ -148,11 +207,184 @@
       .gc-hero .gc-photo { justify-self: start; }
       .gc-gallery { grid-template-columns: 1fr 1fr; }
     }
-    @media (max-width: 600px) {
-      .gc-hero .gc-photo { max-width: none; }
-      .gc-gallery { grid-template-columns: 1fr; }
-      .gc-how { padding: 28px 22px; }
-      .gc-btns .btn { width: 100%; justify-content: center; }
+    .m3-gc-badges, .m3-gc-personal, .m3-gc-steps, .m3-gc-bar { display: none; }
+    @media (max-width: 768px) {
+      .gc-page { padding: 14px 0 156px !important; }
+      .gc-page > .container { display: flex; flex-direction: column; }
+      .gc-hero {
+        order: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 16px;
+        padding: 0;
+      }
+      .gc-hero .page-eyebrow,
+      .gc-hero .gc-btns { display: none; }
+      .gc-hero .page-title {
+        font-size: 1.75rem;
+        line-height: 1.12;
+        margin: 0 0 4px;
+      }
+      .gc-lead {
+        margin: 0;
+        font-size: .88rem;
+        line-height: 1.4;
+      }
+      .gc-hero .gc-photo {
+        position: relative;
+        max-width: none;
+        width: 100%;
+        border-radius: 18px;
+        overflow: hidden;
+        aspect-ratio: 16 / 9.5;
+      }
+      .gc-hero .gc-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 84%;
+      }
+      .m3-gc-badges {
+        display: flex;
+        gap: 8px;
+        position: absolute;
+        left: 10px;
+        bottom: 10px;
+        z-index: 2;
+        flex-wrap: wrap;
+      }
+      .m3-gc-badge {
+        padding: 5px 10px;
+        border-radius: 999px;
+        font-size: .74rem;
+        font-weight: 600;
+        background: rgba(255, 255, 255, .94);
+        color: var(--text-primary);
+        box-shadow: 0 2px 8px rgba(0,0,0,.1);
+      }
+      .m3-gc-badge--sage {
+        background: rgba(232, 241, 233, .95);
+        color: #2f5b3a;
+      }
+      #buy {
+        order: 2;
+        margin-top: 0;
+        padding-top: 0;
+        border-top: none;
+      }
+      #buy > .page-eyebrow,
+      #buy > h2 { display: none; }
+      #buy .gc-label {
+        font-size: .72rem;
+        letter-spacing: .08em;
+        margin-bottom: 8px;
+      }
+      .gc-amounts {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+        margin-bottom: 12px !important;
+      }
+      .gc-amounts li { width: 100%; }
+      .gc-amt-btn {
+        width: 100%;
+        padding: 12px 6px !important;
+        border-radius: 14px !important;
+        font-size: 1.05rem !important;
+        font-weight: 700 !important;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+      }
+      .gc-amt-btn.is-selected {
+        background: var(--accent-light, #f1eef6) !important;
+        color: var(--accent, #6f5f8c) !important;
+        border-color: var(--accent, #6f5f8c) !important;
+      }
+      .m3-gc-personal {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin: 14px 0;
+        font-size: .82rem;
+        color: var(--text-secondary);
+      }
+      .m3-gc-personal a {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 12px;
+        border-radius: 999px;
+        background: var(--surface, #fff);
+        border: 1px solid var(--border);
+        color: var(--text-primary);
+        font-weight: 600;
+        font-size: .8rem;
+        text-decoration: none;
+      }
+      .m3-gc-steps {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        margin: 14px 0 18px;
+      }
+      .m3-gc-step {
+        background: var(--accent-light, #f1eef6);
+        border-radius: 14px;
+        padding: 10px 10px 12px;
+        font-size: .74rem;
+        line-height: 1.3;
+        color: var(--text-primary);
+      }
+      .m3-gc-step strong {
+        display: block;
+        font-family: var(--font-serif);
+        font-size: 1.05rem;
+        color: var(--accent, #6f5f8c);
+        margin-bottom: 4px;
+      }
+      .gc-section:not(#buy):not(#how) { order: 3; }
+      #how { order: 4; }
+      .gc-section:last-of-type { order: 5; }
+      .gc-formats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .gc-format { padding: 12px 12px; border-radius: 14px; }
+      .gc-format h3 { font-size: .95rem; margin-bottom: 4px; }
+      .gc-format p { font-size: .78rem; line-height: 1.4; }
+      .m3-gc-bar {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+        z-index: 95;
+        padding: 10px 16px 8px;
+        background: rgba(250, 249, 247, .96);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-top: 1px solid rgba(111, 95, 140, .14);
+      }
+      .m3-gc-bar-btn {
+        width: 100%;
+        padding: 13px 18px;
+        border: none;
+        border-radius: 999px;
+        background: var(--accent, #6f5f8c);
+        color: #fff;
+        font-size: .96rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .m3-gc-bar-note {
+        font-size: .72rem;
+        color: var(--text-secondary);
+        margin: 0;
+      }
     }
   </style>  <link rel="stylesheet" href="/compact.css" />
 </head>
@@ -167,22 +399,22 @@
       </a>
 
       <nav class="nav" aria-label="Main navigation">
-        <a href="/about" class="nav-link" data-i18n="nav_about">About</a>
         <a href="/classes" class="nav-link" data-i18n="nav_classes">Classes</a>
         <a href="/schedule" class="nav-link" data-i18n="nav_schedule">Schedule</a>
         <a href="/pricing" class="nav-link" data-i18n="nav_pricing">Pricing</a>
         <a href="/vibes" class="nav-link" data-i18n="nav_vibes">VIBES</a>
-        <a href="/space" class="nav-link" data-i18n="nav_space">Space</a>
-        <a href="/rental" class="nav-link" data-i18n="nav_rent">Rental</a>
+        <a aria-current="page" href="/gift-certificates" class="nav-link nav-link--active" data-i18n="nav_gift">Gift Certificates</a>
+        <a href="/about" class="nav-link" data-i18n="nav_about">About</a>
+        <a href="/rental" class="nav-link" data-i18n="nav_rent">Rental &amp; Coworking</a>
         <a href="/contact" class="nav-link" data-i18n="nav_contact">Contact</a>
       </nav>
 
       <div class="header-actions">
         <a href="https://www.instagram.com/soul.vibe.space_cyprus" target="_blank" rel="noopener" class="icon-btn" aria-label="Instagram">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
         </a>
-        <a href="https://wa.me/35795642888" target="_blank" rel="noopener" class="icon-btn" aria-label="WhatsApp">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <a href="https://wa.me/35795642888" target="_blank" rel="noopener" class="icon-btn header-wa-btn" aria-label="WhatsApp">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-2.99 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.83 2.02.9 2.17.07.15.12.32.02.51-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.23 1.61 1.99 1.11.98 2.04 1.29 2.33 1.43.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
         </a>
         <a href="https://www.tiktok.com/@soul.vibe.space.y" target="_blank" rel="noopener" class="icon-btn" aria-label="TikTok">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.17 8.17 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg>
@@ -190,36 +422,68 @@
         <div class="lang-switcher" aria-label="Language">
           <button class="lang-btn lang-active" data-lang-btn="en" onclick="SVS_I18N.setLang('en')" aria-pressed="true" title="English">EN</button>
           <button class="lang-btn" data-lang-btn="ru" onclick="SVS_I18N.setLang('ru')" aria-pressed="false" title="Русский">RU</button>
-          <button class="lang-btn" data-lang-btn="el" onclick="SVS_I18N.setLang('el')" aria-pressed="false" title="Ελληνικά">EL</button>
+          <!-- EL paused; translations preserved in i18n.js -->
         </div>
-        <a href="/schedule" onclick="if(window.ClassModal){event.preventDefault();ClassModal.open(null,null,null)}" class="btn btn-primary btn-sm" data-i18n="btn_book_now">Book a class</a>
+        <a href="/schedule" class="btn btn-primary btn-sm" data-i18n="btn_book_now">Book a class</a>
         <a href="/account" class="btn btn-outline btn-sm" id="headerAccountBtn" aria-label="My Account">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.25" r="3.75"/><path d="M4.5 20c1.1-3.5 3.9-5.25 7.5-5.25s6.4 1.75 7.5 5.25"/></svg>
           <span id="headerAccountLabel" data-i18n="nav_signin">Sign In</span>
         </a>
         <button class="mobile-signin-btn" id="mobileSignInBtn" aria-label="Sign In" onclick="event.preventDefault();if(window.getToken&&window.isTokenValid&&window.isTokenValid(window.getToken())){window.location.href='/account';}else if(typeof AuthModal!=='undefined'){AuthModal.open('login');}else{window.location.href='/account';}">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.25" r="3.75"/><path d="M4.5 20c1.1-3.5 3.9-5.25 7.5-5.25s6.4 1.75 7.5 5.25"/></svg>
         </button>
         <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <svg class="menu-ico-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <svg class="menu-ico-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
     </div>
 
     <div class="mobile-nav" id="mobileNav" aria-hidden="true">
-      <a href="/about" class="mobile-nav-link" data-i18n="nav_about">About</a>
-      <a href="/classes" class="mobile-nav-link" data-i18n="nav_classes">Classes</a>
-      <a href="/schedule" class="mobile-nav-link" data-i18n="nav_schedule">Schedule</a>
-      <a href="/pricing" class="mobile-nav-link" data-i18n="nav_pricing">Pricing</a>
-      <a href="/vibes" class="mobile-nav-link" data-i18n="nav_vibes">VIBES</a>
-      <a href="/space" class="mobile-nav-link" data-i18n="nav_space">Space</a>
-      <a href="/rental" class="mobile-nav-link" data-i18n="nav_rent">Rental</a>
-      <a href="/contact" class="mobile-nav-link" data-i18n="nav_contact">Contact</a>
-      <a href="/price-list" class="mobile-nav-link" data-i18n="nav_pricelist">Extra Services</a>
-      <a href="/reviews" class="mobile-nav-link" data-i18n="nav_reviews">Reviews</a>
-      <a href="/account" class="mobile-nav-link" data-i18n="nav_account">My Account</a>
-      <a href="https://www.instagram.com/soul.vibe.space_cyprus" class="mobile-nav-link mobile-nav-link--ext" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.tiktok.com/@soul.vibe.space.y" class="mobile-nav-link mobile-nav-link--ext" target="_blank" rel="noopener">TikTok</a>
+      <nav class="mobile-nav-group mobile-nav-group--main" aria-label="Menu">
+        <a href="/schedule" class="mobile-nav-link" data-i18n="nav_schedule">Schedule</a>
+        <a href="/classes" class="mobile-nav-link" data-i18n="nav_classes">Classes</a>
+        <a href="/pricing" class="mobile-nav-link" data-i18n="nav_passes">Class Passes</a>
+        <a href="/vibes" class="mobile-nav-link" data-i18n="nav_vibes">VIBES</a>
+      </nav>
+      <p class="mobile-nav-label" id="mobileNavStudio" data-i18n="nav_group_studio">Studio</p>
+      <nav class="mobile-nav-group mobile-nav-group--studio" aria-labelledby="mobileNavStudio">
+        <a href="/schedule?cat=yogaday" class="mobile-nav-link mobile-nav-link--featured">
+          <svg class="mobile-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <span class="mobile-nav-text">Open Yoga Day</span>
+          <span class="mobile-nav-badge">13.12</span>
+        </a>
+        <a aria-current="page" href="/gift-certificates" class="mobile-nav-link active">
+          <svg class="mobile-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+          <span class="mobile-nav-text" data-i18n="footer_gift">Gift Certificates</span>
+        </a>
+        <a href="/rental" class="mobile-nav-link">
+          <svg class="mobile-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></svg>
+          <span class="mobile-nav-text" data-i18n="nav_rent">Rental &amp; Coworking</span>
+        </a>
+        <a href="/about" class="mobile-nav-link">
+          <svg class="mobile-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span class="mobile-nav-text" data-i18n="nav_about">About</span>
+        </a>
+        <a href="/reviews" class="mobile-nav-link">
+          <svg class="mobile-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span class="mobile-nav-text" data-i18n="nav_reviews">Reviews</span>
+          <span class="mobile-nav-meta">5.0</span>
+        </a>
+        <a href="/contact" class="mobile-nav-link">
+          <svg class="mobile-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span class="mobile-nav-text" data-i18n="nav_contact">Contact</span>
+        </a>
+        <a href="/contact#faq" class="mobile-nav-link">
+          <svg class="mobile-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span class="mobile-nav-text" data-i18n="nav_faq">FAQ</span>
+        </a>
+      </nav>
+      <div class="mobile-nav-social">
+        <a href="https://www.instagram.com/soul.vibe.space_cyprus" class="mobile-nav-pill" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.25" cy="6.75" r="0.6" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a>
+        <a href="https://www.tiktok.com/@soul.vibe.space.y" class="mobile-nav-pill" target="_blank" rel="noopener" aria-label="TikTok"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.17 8.17 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg><span>TikTok</span></a>
+        <a href="https://wa.me/35795642888" class="mobile-nav-pill" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.75a8.5 8.5 0 0 1-12.4 7.55L3.5 20.5l1.25-4.4A8.5 8.5 0 1 1 20.5 11.75z"/></svg><span>WhatsApp</span></a>
+      </div>
     </div>
   </header>
 
@@ -234,12 +498,17 @@
           <h1 class="page-title" data-i18n="gc_title">Give the gift of time</h1>
           <p class="gc-lead" data-i18n="gc_lead">A moment to slow down, move and enjoy a practice they love.</p>
           <div class="gc-btns">
-            <a href="https://wa.me/35795642888" target="_blank" rel="noopener" class="btn btn-primary"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span data-i18n="gc_hero_wa">Message us on WhatsApp</span></a>
-            <a href="https://www.instagram.com/soul.vibe.space_cyprus" target="_blank" rel="noopener" class="btn btn-outline"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg><span data-i18n="gc_hero_ig">DM us on Instagram</span></a>
+            <a href="#buy" id="gcHeroBuy" class="btn btn-primary" hidden data-i18n="gc_buy_title">Order online</a>
+            <a href="https://wa.me/35795642888" target="_blank" rel="noopener" class="btn btn-primary"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span data-i18n="gc_hero_wa">Message us on WhatsApp</span></a>
+            <a href="https://www.instagram.com/soul.vibe.space_cyprus" target="_blank" rel="noopener" class="btn btn-outline"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg><span data-i18n="gc_hero_ig">DM us on Instagram</span></a>
           </div>
         </div>
         <div class="gc-photo">
           <img src="images/gift-hero-960.webp" srcset="images/gift-hero-560.webp 560w, images/gift-hero-960.webp 960w" sizes="(max-width:900px) 100vw, 460px" width="1122" height="1402" fetchpriority="high" alt="Soul Vibe Space gift certificate in a white envelope with a ribbon" />
+          <div class="m3-gc-badges">
+            <span class="m3-gc-badge" data-i18n="m3_gc_badge_valid">Valid 1 year</span>
+            <span class="m3-gc-badge m3-gc-badge--sage" data-i18n="m3_gc_badge_any">Any class</span>
+          </div>
         </div>
       </section>
 
@@ -253,16 +522,71 @@
       </section>
 
       <!-- How to arrange -->
-      <section class="gc-section" id="amounts">
+      <section class="gc-section" id="buy">
         <p class="page-eyebrow" data-i18n="gc_fmt_eyebrow">Amounts and formats</p>
         <h2 data-i18n="gc_fmt_title">Choose the amount and format</h2>
         <p class="gc-label" data-i18n="gc_fmt_amounts_label">Amounts</p>
-        <ul class="gc-amounts" aria-label="Amounts"><li>€20</li><li>€40</li><li>€60</li><li>€120</li><li>€180</li><li>€240</li></ul>
+        <ul class="gc-amounts" aria-label="Amounts">
+          <li><button type="button" class="gc-amt-btn" data-amount="20" aria-pressed="false">€20</button></li>
+          <li><button type="button" class="gc-amt-btn" data-amount="40" aria-pressed="false">€40</button></li>
+          <li><button type="button" class="gc-amt-btn is-selected" data-amount="60" aria-pressed="true">€60</button></li>
+          <li><button type="button" class="gc-amt-btn" data-amount="120" aria-pressed="false">€120</button></li>
+          <li><button type="button" class="gc-amt-btn" data-amount="180" aria-pressed="false">€180</button></li>
+          <li><button type="button" class="gc-amt-btn" data-amount="240" aria-pressed="false">€240</button></li>
+        </ul>
         <p data-i18n="gc_fmt_hint">€20 covers one drop-in class. The higher the amount, the more practices they can choose.</p>
-        <p class="gc-valid" data-i18n="gc_fmt_valid">Valid for 6 months from the date of purchase.</p>
+        <p class="gc-valid" data-i18n="gc_fmt_valid">Valid for 1 year from the date of purchase.</p>
+        <div class="m3-gc-personal">
+          <span data-i18n="m3_gc_personal">Arrange in person:</span>
+          <a href="https://wa.me/35795642888" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="https://www.instagram.com/soul.vibe.space_cyprus" target="_blank" rel="noopener">Instagram</a>
+        </div>
+        <div class="m3-gc-steps">
+          <div class="m3-gc-step"><strong>1</strong><span data-i18n="m3_gc_s1">Choose an amount</span></div>
+          <div class="m3-gc-step"><strong>2</strong><span data-i18n="m3_gc_s2">Pay by card online</span></div>
+          <div class="m3-gc-step"><strong>3</strong><span data-i18n="m3_gc_s3">Send or hand over</span></div>
+        </div>
         <div class="gc-formats">
-          <div class="gc-format"><h3 data-i18n="gc_fmt_e_title">Digital</h3><p data-i18n="gc_fmt_e_desc">Sent to your email. Perfect when you need a gift today.</p></div>
-          <div class="gc-format"><h3 data-i18n="gc_fmt_p_title">Printed</h3><p data-i18n="gc_fmt_p_desc">A beautifully designed certificate to hand over in person. Pick it up at the studio while the administrator is in: 2:00 pm – 10:00 pm.</p></div>
+          <div class="gc-format gc-fmt-card is-selected" data-format="digital" role="button" tabindex="0" aria-pressed="true"><h3 data-i18n="gc_fmt_e_title">Digital</h3><p data-i18n="gc_fmt_e_desc">Sent to your email. Perfect when you need a gift today.</p></div>
+          <div class="gc-format gc-fmt-card" data-format="printed" role="button" tabindex="0" aria-pressed="false"><h3 data-i18n="gc_fmt_p_title">Printed</h3><p data-i18n="gc_fmt_p_desc">A beautifully designed certificate to hand over in person. Pick it up at the studio while the administrator is in: 2:00 pm – 10:00 pm.</p></div>
+        </div>
+        <div class="gc-buy-box" id="gcBuyBox" hidden>
+          <h3 data-i18n="gc_buy_title">Order online</h3>
+          <p class="gc-buy-sub" data-i18n="gc_buy_sub">Pay by card and our administrator receives your request straight away. We’ll email the digital certificate or prepare a printed one for studio pickup.</p>
+          <p class="gc-buy-cancel" id="gcCancelledNote" hidden data-i18n="gc_buy_cancelled">Payment was not completed — nothing was charged. You can try again below.</p>
+          <form id="gcBuyForm" novalidate>
+            <div class="gc-buy-grid">
+              <div class="gc-buy-field">
+                <label for="gcBuyerName" data-i18n="gc_buy_name">Your name</label>
+                <input id="gcBuyerName" type="text" autocomplete="name" required maxlength="100" />
+              </div>
+              <div class="gc-buy-field">
+                <label for="gcBuyerEmail" data-i18n="gc_buy_email">Your email</label>
+                <input id="gcBuyerEmail" type="email" inputmode="email" autocomplete="email" required placeholder="your@email.com" />
+              </div>
+              <div class="gc-buy-field">
+                <label for="gcBuyerPhone" data-i18n="gc_buy_phone">Phone / WhatsApp</label>
+                <input id="gcBuyerPhone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+357 ..." maxlength="32" />
+              </div>
+              <div class="gc-buy-field">
+                <label for="gcRecipientName" data-i18n="gc_buy_recipient">Recipient’s name (optional)</label>
+                <input id="gcRecipientName" type="text" maxlength="100" />
+              </div>
+              <div class="gc-buy-field gc-buy-field--full">
+                <label for="gcBuyerMessage" data-i18n="gc_buy_message">Short note (optional)</label>
+                <textarea id="gcBuyerMessage" rows="2" maxlength="300" placeholder="For example, a birthday wish or preferred pickup day"></textarea>
+              </div>
+            </div>
+            <label class="gc-buy-terms">
+              <input type="checkbox" id="gcTermsCheck" />
+              <span id="gcTermsText">I accept the Terms &amp; Conditions.</span>
+            </label>
+            <p class="gc-buy-err" id="gcBuyErr" role="alert" hidden></p>
+            <div class="gc-buy-foot">
+              <button type="submit" class="btn btn-primary" id="gcPayBtn">Pay €60 online</button>
+              <p class="gc-buy-note" data-i18n="gc_buy_note">Card, Apple Pay and Google Pay. Valid for 1 year from purchase.</p>
+            </div>
+          </form>
         </div>
       </section>
 
@@ -272,8 +596,8 @@
           <h2 data-i18n="gc_how_title">How to arrange a gift certificate</h2>
           <p data-i18n="gc_how_p">DM us or message us on WhatsApp to arrange your gift certificate. Our administrator will take care of the rest.</p>
           <div class="gc-btns">
-            <a href="https://wa.me/35795642888" target="_blank" rel="noopener" class="btn btn-primary"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span data-i18n="gc_hero_wa">Message us on WhatsApp</span></a>
-            <a href="https://www.instagram.com/soul.vibe.space_cyprus" target="_blank" rel="noopener" class="btn btn-outline"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg><span data-i18n="gc_hero_ig">DM us on Instagram</span></a>
+            <a href="https://wa.me/35795642888" target="_blank" rel="noopener" class="btn btn-primary"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span data-i18n="gc_hero_wa">Message us on WhatsApp</span></a>
+            <a href="https://www.instagram.com/soul.vibe.space_cyprus" target="_blank" rel="noopener" class="btn btn-outline"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg><span data-i18n="gc_hero_ig">DM us on Instagram</span></a>
           </div>
           <p class="gc-phone"><span data-i18n="gc_how_phone">Or call us:</span> <a href="tel:+35795642888">+357 95 642 888</a></p>
           <p class="gc-admin" data-i18n="footer_hours_admin">Administrator at the studio: 2:00 pm – 10:00 pm</p>
@@ -313,32 +637,31 @@
         <p class="footer-tagline" data-i18n="footer_tagline">Movement, mindfulness and community in Limassol, Cyprus.</p>
         <div class="footer-social">
           <a href="https://www.instagram.com/soul.vibe.space_cyprus" target="_blank" rel="noopener" aria-label="Instagram">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
           </a>
           <a href="https://www.tiktok.com/@soul.vibe.space.y" target="_blank" rel="noopener" aria-label="TikTok">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.17 8.17 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg>
           </a>
           <a href="https://wa.me/35795642888" target="_blank" rel="noopener" aria-label="WhatsApp">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
           </a>
           <a href="https://g.co/kgs/G6ZR1W7" target="_blank" rel="noopener" aria-label="Google Maps">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
           </a>
         </div>
       </div>
       <div class="footer-links">
         <h4 data-i18n="footer_studio">Studio</h4>
         <nav aria-label="Footer navigation">
-          <a href="/about" data-i18n="footer_about">About</a>
-          <a href="/classes" data-i18n="footer_practices">Practices</a>
+          <a href="/classes" data-i18n="nav_classes">Classes</a>
           <a href="/schedule" data-i18n="nav_schedule">Schedule</a>
           <a href="/pricing" data-i18n="nav_pricing">Pricing</a>
           <a href="/vibes" data-i18n="footer_vibes">VIBES</a>
-          <a href="/space" data-i18n="footer_coworking">Co-working</a>
-          <a href="/price-list" data-i18n="nav_pricelist">Extra Services</a>
-          <a href="/rental" data-i18n="nav_rental">Venue Rental</a>
-          <a href="/reviews" data-i18n="footer_reviews">Reviews</a>
           <a href="/gift-certificates" data-i18n="footer_gift">Gift Certificates</a>
+          <a href="/about" data-i18n="footer_about">About</a>
+          <a href="/rental" data-i18n="nav_rent">Rental &amp; Coworking</a>
+          <a href="/reviews" data-i18n="footer_reviews">Reviews</a>
+          <a href="/contact#faq" data-i18n="nav_faq">FAQ</a>
           <a href="/schedule" onclick="if(window.ClassModal){event.preventDefault();ClassModal.open(null,null,null)}" data-i18n="footer_book">Book a class</a>
         </nav>
       </div>
@@ -376,7 +699,7 @@
           <span class="booking-modal-title">Soul Vibe Space</span>
         </div>
         <button class="booking-modal-close" id="bookingModalClose" aria-label="Close">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
       <!-- Booking body -->
@@ -414,11 +737,35 @@
     const header = document.getElementById('header');
     window.addEventListener('scroll', () => { header?.classList.toggle('scrolled', window.scrollY > 40); }, { passive: true });
     document.addEventListener('DOMContentLoaded', () => {
-      if (window.SVS_I18N) { const s = localStorage.getItem('svs_lang') || 'en'; SVS_I18N.setLang(s); }
+      if (window.SVS_I18N) { SVS_I18N.setLang(SVS_I18N.getLang()); }
       updateHeaderAuth();
+      const barBtn = document.getElementById('m3GcBarBtn');
+      const syncBar = () => {
+        if (!barBtn) return;
+        const sel = document.querySelector('.gc-amt-btn.is-selected');
+        const amt = sel ? sel.getAttribute('data-amount') : '60';
+        const lbl = (window.SVS_I18N && SVS_I18N.t('m3_gc_buy_online')) || 'Buy online';
+        barBtn.textContent = lbl + ' · €' + amt;
+      };
+      document.querySelectorAll('.gc-amt-btn').forEach(b => b.addEventListener('click', () => setTimeout(syncBar, 0)));
+      window.addEventListener('svs:langchange', syncBar);
+      if (barBtn) {
+        barBtn.addEventListener('click', () => {
+          const box = document.getElementById('gcBuyBox');
+          if (box) { box.hidden = false; box.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+          const nm = document.getElementById('gcBuyerName');
+          if (nm) setTimeout(() => nm.focus(), 350);
+        });
+      }
+      syncBar();
     });
   })();
   </script>
+  <div class="m3-gc-bar" id="m3GcBar">
+    <button type="button" class="m3-gc-bar-btn" id="m3GcBarBtn">Buy online · €60</button>
+    <p class="m3-gc-bar-note" data-i18n="gc_buy_note">Card, Apple Pay and Google Pay. Valid for 1 year from purchase.</p>
+  </div>
+<script src="/gift-checkout.js" defer></script>
 <script src="/cookie-banner.js" defer></script>
   <script src="/compact.js" defer></script>
 </body>

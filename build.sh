@@ -23,6 +23,7 @@ rsync -a ./ dist/ \
   --exclude 'README.md' \
   --exclude 'netlify.toml' \
   --exclude 'netlify/' \
+  --exclude 'docs/' \
   --exclude '.gitignore' \
   --exclude '__pycache__/' \
   --exclude '*.pyc' \
@@ -40,8 +41,7 @@ if command -v python3 >/dev/null 2>&1; then
   python3 tools/footer.py dist
   python3 tools/footer.py --check dist
   # OG/Twitter-мета-теги, JSON-LD, sitemap/robots/llms: абсолютные адреса от SITE_URL (переменная
-  # окружения Netlify; без неё — DEFAULT_BASE в tools/meta.py, https://soul-vibe-space.netlify.app).
-  # До переключения апекса (после 13.12): SITE_URL=https://app.soulvibespace.com. $URL Netlify НЕ
+  # окружения Netlify; без неё — DEFAULT_BASE в tools/meta.py, https://www.soulvibespace.com). $URL Netlify НЕ
   # используем: это «основной домен» Netlify, а не адрес, под который собираем сайт.
   # seo.py --check падает, если при другом SITE_URL в dist остался адрес netlify.app.
   python3 tools/meta.py dist ${SITE_URL:+--base "$SITE_URL"}
@@ -52,8 +52,17 @@ if command -v python3 >/dev/null 2>&1; then
   # Термины (абонемент / Class Pass, Стартер пак / Starter Pack): по умолчанию только
   # предупреждения, с --check — ошибка. Словарь — SVS_TERMS в i18n.js.
   python3 tools/terms.py $STRICT
+  # Приложение на экране телефона (PWA, #104): манифест, мета для iOS/Android и /pwa.js
+  # в <head> всех страниц. До assetver.py — чтобы pwa.js тоже получил ?v=хеш.
+  python3 tools/pwa.py dist
   # Версии ?v=хеш у локальных js/css — чтобы Safari не брал старые файлы из памяти.
   python3 tools/assetver.py dist
+  # Статические русские страницы dist/ru/*.html (после pwa.py и assetver.py, чтобы унаследовать ?v= и PWA-теги).
+  python3 tools/ru_pages.py dist ${SITE_URL:+--base "$SITE_URL"}
+  python3 tools/ru_pages.py --check dist ${SITE_URL:+--base "$SITE_URL"}
+  # Версия service worker = хеш всей сборки: после выкладки телефоны сбросят старый кэш.
+  python3 tools/pwa.py --stamp dist
+  python3 tools/pwa.py --check dist
 else
   echo "ВНИМАНИЕ: python3 не найден — шапка не синхронизирована" >&2
 fi
@@ -68,6 +77,17 @@ if [ -n "$STRICT" ] && command -v node >/dev/null 2>&1; then
   echo "тесты бонуса за активность: ок"
   node tests/payments.test.js >/dev/null || { echo "ОШИБКА: tests/payments.test.js" >&2; exit 1; }
   echo "тесты онлайн-оплаты: ок"
+  node tests/ga-events.test.js >/dev/null || { echo "ОШИБКА: tests/ga-events.test.js" >&2; exit 1; }
+  echo "тесты событий GA4: ок"
+  # Edge-функция noindex: индексируется только soulvibespace.com и www (нужен Node 22.18+).
+  if node -e 'process.exit(process.features.typescript ? 0 : 1)' 2>/dev/null; then
+    node tests/noindex-edge.test.mjs >/dev/null || { echo "ОШИБКА: tests/noindex-edge.test.mjs" >&2; exit 1; }
+    echo "тесты noindex (только основной домен): ок"
+  fi
+  node tests/pwa.test.js >/dev/null || { echo "ОШИБКА: tests/pwa.test.js" >&2; exit 1; }
+  echo "тесты приложения (PWA): ок"
+  node tests/faq.test.js >/dev/null || { echo "ОШИБКА: tests/faq.test.js" >&2; exit 1; }
+  echo "тесты частых вопросов: ок"
 fi
 
 echo "файлов на публикацию: $(find dist -type f | wc -l)"
