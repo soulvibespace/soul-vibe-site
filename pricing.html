@@ -3,23 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title data-i18n-title="pricing_page_title">Prices: Class Passes, Starter Pack and drop-in | Soul Vibe Space Limassol</title>
-  <meta name="description" content="Class Passes for %%MP4.classes%%–%%MP20.classes%% classes, a Starter Pack for new guests and drop-in classes at Soul Vibe Space, Limassol. Compare prices and validity." />
+  <title data-i18n-title="pricing_page_title">Yoga Prices &amp; Class Passes in Limassol (Starter Pack from %%SP1.price%%) | Soul Vibe Space</title>
+  <meta name="description" content="Transparent yoga class prices in Limassol: drop-in %%dropin%%, first-time Starter Pack (%%SP1.price%%–%%SP4.price%%), and Class Passes for %%MP4.classes%%–%%MP20.classes%% classes valid from your first visit." />
   <!-- meta:start -->
   <!-- Генерируется tools/meta.py из <title> и meta description. Не правьте вручную. -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Soul Vibe Space" />
   <meta property="og:title" content="Prices: Class Passes, Starter Pack and drop-in | Soul Vibe Space Limassol" />
   <meta property="og:description" content="Class Passes for %%MP4.classes%%–%%MP20.classes%% classes, a Starter Pack for new guests and drop-in classes at Soul Vibe Space, Limassol. Compare prices and validity." />
-  <meta property="og:url" content="https://soul-vibe-space.netlify.app/pricing" />
-  <meta property="og:image" content="https://soul-vibe-space.netlify.app/images/hero.webp" />
+  <meta property="og:url" content="https://app.soulvibespace.com/pricing" />
+  <meta property="og:image" content="https://app.soulvibespace.com/images/og-hero.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:locale:alternate" content="ru_RU" />
-  <meta property="og:locale:alternate" content="el_GR" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Prices: Class Passes, Starter Pack and drop-in | Soul Vibe Space Limassol" />
   <meta name="twitter:description" content="Class Passes for %%MP4.classes%%–%%MP20.classes%% classes, a Starter Pack for new guests and drop-in classes at Soul Vibe Space, Limassol. Compare prices and validity." />
-  <meta name="twitter:image" content="https://soul-vibe-space.netlify.app/images/hero.webp" />
+  <meta name="twitter:image" content="https://app.soulvibespace.com/images/og-hero.jpg" />
   <!-- meta:end -->
 
   <link rel="icon" type="image/x-icon" href="favicon.ico" />
@@ -361,11 +363,64 @@
       font-family: var(--font-sans); font-size: .72rem; font-weight: 700; letter-spacing: .1em;
       color: var(--text-secondary); border: 1px solid var(--border); border-radius: 6px; padding: 2px 7px;
     }
-    .vp-vibes { font-family: var(--font-serif); font-size: 2.2rem; font-weight: 400; color: var(--text-primary); line-height: 1; }
-    .vp-vibes span { font-family: var(--font-sans); font-size: .78rem; font-weight: 600; letter-spacing: .08em; color: var(--accent); margin-left: 6px; }
-    .vp-eq { font-size: .85rem; color: var(--text-secondary); margin-top: 6px; }
-    .vp-price-row { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding-top: 14px; border-top: 1px solid var(--border); }
+    .vp-price-hero { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .vp-price-hero .pass-price { font-family: var(--font-serif); font-size: 2.35rem; font-weight: 400; color: var(--text-primary); line-height: 1; }
+    .vp-price-hero .pass-price sup { font-family: var(--font-sans); font-size: 1.05rem; font-weight: 500; vertical-align: super; margin-right: 1px; }
+    .vp-classes-sub { font-size: .95rem; font-weight: 500; color: var(--text-primary); margin-top: 6px; }
+    .vp-vibes-hint { font-size: .85rem; font-weight: 400; color: var(--text-secondary); opacity: .82; }
+    .vp-price-row { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding-top: 14px; border-top: 1px solid var(--border); margin-top: auto; }
     .vp-price-row .pass-price { line-height: 1; }
+    .vp-price-top { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .vp-save-pill { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: .74rem; font-weight: 700; background: color-mix(in srgb, #5f8a6a 15%, transparent); color: #345c40; }
+
+    /* ── VIBES promo banner in first block ── */
+    .vp-vibes-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+      margin-top: 20px; padding: 22px 28px; border-radius: 16px;
+      border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border));
+      background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 9%, var(--surface)), color-mix(in srgb, var(--accent) 3%, var(--surface)));
+    }
+    .vp-vb-left { display: flex; align-items: center; gap: 20px; min-width: 0; }
+    .vp-vb-logo {
+      flex-shrink: 0; height: 28px; width: auto; display: block;
+    }
+    .vp-vb-sep {
+      width: 1px; height: 36px; flex-shrink: 0;
+      background: color-mix(in srgb, var(--accent) 22%, transparent);
+    }
+    .vp-vb-title {
+      font-family: var(--font-serif); font-size: 1.2rem; font-weight: 400;
+      color: var(--text-primary); margin: 0 0 3px; line-height: 1.25;
+    }
+    .vp-vb-desc {
+      font-size: .9rem; color: var(--text-secondary); line-height: 1.5; margin: 0; max-width: 580px;
+    }
+    .vp-vb-cta { flex-shrink: 0; }
+    @media (max-width: 820px) {
+      .vp-vibes-banner { flex-direction: column; align-items: flex-start; gap: 16px; padding: 20px; }
+      .vp-vb-left { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .vp-vb-sep { display: none; }
+    }
+
+    /* ── More services 2x2 navigator ── */
+    .vp-more-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .vp-more-card {
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      padding: 24px 26px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface);
+      text-decoration: none; color: inherit; transition: border-color .2s, box-shadow .2s;
+    }
+    .vp-more-card:hover { border-color: var(--accent); box-shadow: 0 4px 20px rgba(0,0,0,.07); }
+    .vp-more-head { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+    .vp-more-icon {
+      width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: color-mix(in srgb, var(--accent) 10%, transparent); color: var(--accent);
+    }
+    .vp-more-title { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 400; color: var(--text-primary); line-height: 1.2; margin: 0; }
+    .vp-more-desc { font-size: .9rem; color: var(--text-secondary); line-height: 1.55; margin: 0; }
+    .vp-more-go { font-family: var(--font-sans); font-weight: 600; font-size: .88rem; color: var(--accent); }
+    .vp-sum-actions { display: flex; gap: 10px; flex-shrink: 0; flex-wrap: wrap; }
+    @media (max-width: 720px) { .vp-more-grid { grid-template-columns: 1fr; } }
 
     /* ── VIBES: top-up + drop-in pair ── */
     .vp-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -468,8 +523,11 @@
       .pass-grid--3 { grid-template-columns: 1fr; }
       .pass-grid--4 { grid-template-columns: 1fr; }
       .vp-steps { grid-template-columns: 1fr; }
-      .dropin-row, .vp-pair .dropin-row { padding: 24px; }
-      .price-big { font-size: 2.5rem; }
+      .dropin-row, .vp-pair .dropin-row { padding: 16px 18px; gap: 12px; }
+      .dropin-name { font-size: 1.25rem; margin-bottom: 4px; }
+      .dropin-desc { font-size: .88rem; line-height: 1.45; }
+      .price-big { font-size: 2rem; }
+      .pricing-page .page-subtitle { font-size: .92rem; line-height: 1.45; margin-bottom: 14px; }
       .vp-rate { padding: 18px 16px; }
       .vp-rate-value { font-size: 1.2rem; }
     }
@@ -488,6 +546,292 @@
     #personal { scroll-margin-top: 110px; }
     #personal .dropin-name { margin-top: 0; }
     .pv-personal-price { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 400; color: var(--accent); white-space: nowrap; margin: 0; }
+
+    /* ── Mobile App Pricing Picker (<= 768px ONLY; desktop 100% untouched) ── */
+    .mob-pricing-app,
+    .mob-pricing-bar { display: none; }
+    @media (max-width: 768px) {
+      .pricing-page { padding-top: 14px; padding-bottom: 120px; }
+      .desktop-pricing-head,
+      .desktop-pricing-core {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        pointer-events: none;
+      }
+      .mob-pricing-app {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .pm-title {
+        font-family: var(--font-serif);
+        font-size: 1.95rem;
+        font-weight: 400;
+        color: #2d2638;
+        margin: 0;
+        line-height: 1.12;
+      }
+      .pm-sub {
+        font-size: .88rem;
+        color: #6b6375;
+        margin: -6px 0 2px;
+        line-height: 1.4;
+      }
+      .pm-seg {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4px;
+        padding: 4px;
+        border-radius: 999px;
+        background: #efece6;
+        border: 1px solid rgba(111, 95, 140, 0.12);
+      }
+      .pm-seg-btn {
+        border: none;
+        background: transparent;
+        border-radius: 999px;
+        min-height: 40px;
+        font-family: var(--font-sans);
+        font-size: .86rem;
+        font-weight: 600;
+        color: var(--color-primary, #6f5f8c);
+        cursor: pointer;
+        transition: background .18s, color .18s, box-shadow .18s;
+      }
+      .pm-seg-btn.active {
+        background: #fff;
+        color: #2d2638;
+        box-shadow: 0 2px 8px rgba(45, 38, 56, 0.08);
+      }
+      .pm-freq-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .pm-freq-row[hidden] { display: none; }
+      .pm-freq-label {
+        font-size: .84rem;
+        color: #4b4456;
+      }
+      .pm-freq-pills {
+        display: inline-flex;
+        gap: 8px;
+      }
+      .pm-freq-btn {
+        min-width: 38px;
+        height: 36px;
+        padding: 0 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(111, 95, 140, 0.24);
+        background: #fff;
+        font-family: var(--font-sans);
+        font-size: .84rem;
+        font-weight: 600;
+        color: #2d2638;
+        cursor: pointer;
+      }
+      .pm-freq-btn.active {
+        background: var(--color-primary, #6f5f8c);
+        border-color: var(--color-primary, #6f5f8c);
+        color: #fff;
+      }
+      .pm-hero-card {
+        background: var(--color-primary, #6f5f8c);
+        color: #fff;
+        border-radius: 22px;
+        padding: 18px 18px 16px;
+        box-shadow: 0 10px 26px rgba(111, 95, 140, 0.24);
+      }
+      .pm-hero-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+      .pm-hero-badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.18);
+        font-size: .68rem;
+        font-weight: 700;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        color: #fff;
+      }
+      .pm-hero-bonus {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: #e7efe4;
+        color: #2f5131;
+        font-size: .74rem;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .pm-hero-meta {
+        font-size: .88rem;
+        color: rgba(255, 255, 255, 0.9);
+        margin: 0 0 6px;
+      }
+      .pm-hero-price-row {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        margin-bottom: 6px;
+      }
+      .pm-hero-price {
+        font-family: var(--font-serif);
+        font-size: 2.35rem;
+        font-weight: 400;
+        line-height: 1;
+      }
+      .pm-hero-per {
+        font-size: .92rem;
+        color: rgba(255, 255, 255, 0.92);
+      }
+      .pm-hero-save {
+        font-size: .8rem;
+        color: rgba(255, 255, 255, 0.84);
+        margin: 0;
+      }
+      .pm-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .pm-row {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 13px 16px;
+        border-radius: 16px;
+        background: #fff;
+        border: 1px solid rgba(111, 95, 140, 0.16);
+        text-align: left;
+        cursor: pointer;
+        font-family: var(--font-sans);
+      }
+      .pm-row-name {
+        display: block;
+        font-size: .95rem;
+        font-weight: 700;
+        color: #2d2638;
+      }
+      .pm-row-meta {
+        display: block;
+        font-size: .78rem;
+        color: #766e82;
+        margin-top: 2px;
+      }
+      .pm-row-right {
+        text-align: right;
+        flex-shrink: 0;
+      }
+      .pm-row-price {
+        display: block;
+        font-size: 1rem;
+        font-weight: 700;
+        color: #2d2638;
+      }
+      .pm-row-per {
+        display: block;
+        font-size: .74rem;
+        color: #766e82;
+        margin-top: 2px;
+      }
+      .pm-vibes-note {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 14px 15px;
+        border-radius: 16px;
+        background: #f4f0f9;
+        border: 1px solid rgba(111, 95, 140, 0.22);
+        color: #3f364d;
+        font-size: .82rem;
+        line-height: 1.45;
+      }
+      .pm-vibes-note-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .pm-vibes-note-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 600;
+        color: #2d2638;
+        font-size: .86rem;
+      }
+      .pm-vibes-note-brand img { height: 18px; width: auto; display: block; }
+      .pm-vibes-note-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        width: fit-content;
+        font-size: .82rem;
+        font-weight: 600;
+        color: #6f5f8c;
+        text-decoration: none;
+        padding: 4px 0 0;
+      }
+      .pm-vibes-note-link:hover { color: #50426a; text-decoration: underline; }
+      .mob-pricing-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: var(--svs-tabbar-full, 64px);
+        z-index: 88;
+        padding: 10px 16px;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-top: 1px solid rgba(111, 95, 140, 0.15);
+        box-shadow: 0 -4px 16px rgba(45, 38, 56, 0.06);
+      }
+      .pm-bar-title {
+        font-size: .95rem;
+        font-weight: 700;
+        color: #2d2638;
+        margin: 0;
+      }
+      .pm-bar-sub {
+        font-size: .74rem;
+        color: #766e82;
+        margin: 2px 0 0;
+      }
+      .pm-bar-buy {
+        border: none;
+        border-radius: 999px;
+        background: var(--color-primary, #6f5f8c);
+        color: #fff;
+        min-height: 44px;
+        padding: 0 26px;
+        font-family: var(--font-sans);
+        font-size: .92rem;
+        font-weight: 600;
+        cursor: pointer;
+        flex-shrink: 0;
+        box-shadow: 0 6px 16px rgba(111, 95, 140, 0.24);
+      }
+      .pm-bar-buy:active { background: #50426a; }
+    }
   </style>
   <link rel="stylesheet" href="/compact.css" />
 </head>
@@ -514,10 +858,10 @@
 
       <div class="header-actions">
         <a href="https://www.instagram.com/soul.vibe.space_cyprus" target="_blank" rel="noopener" class="icon-btn" aria-label="Instagram">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
         </a>
-        <a href="https://wa.me/35795642888" target="_blank" rel="noopener" class="icon-btn" aria-label="WhatsApp">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <a href="https://wa.me/35795642888" target="_blank" rel="noopener" class="icon-btn header-wa-btn" aria-label="WhatsApp">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-2.99 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.83 2.02.9 2.17.07.15.12.32.02.51-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.23 1.61 1.99 1.11.98 2.04 1.29 2.33 1.43.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
         </a>
         <a href="https://www.tiktok.com/@soul.vibe.space.y" target="_blank" rel="noopener" class="icon-btn" aria-label="TikTok">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.17 8.17 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg>
@@ -525,35 +869,68 @@
         <div class="lang-switcher" aria-label="Language">
           <button class="lang-btn lang-active" data-lang-btn="en" onclick="SVS_I18N.setLang('en')" aria-pressed="true" title="English">EN</button>
           <button class="lang-btn" data-lang-btn="ru" onclick="SVS_I18N.setLang('ru')" aria-pressed="false" title="Русский">RU</button>
-          <button class="lang-btn" data-lang-btn="el" onclick="SVS_I18N.setLang('el')" aria-pressed="false" title="Ελληνικά">EL</button>
+          <!-- EL paused; translations preserved in i18n.js -->
         </div>
-        <a href="/schedule" onclick="if(window.ClassModal){event.preventDefault();ClassModal.open(null,null,null)}" class="btn btn-primary btn-sm" data-i18n="btn_book_now">Book a class</a>
+        <a href="/schedule" class="btn btn-primary btn-sm" data-i18n="btn_book_now">Book a class</a>
         <a href="/account" class="btn btn-outline btn-sm" id="headerAccountBtn" aria-label="My Account">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.25" r="3.75"/><path d="M4.5 20c1.1-3.5 3.9-5.25 7.5-5.25s6.4 1.75 7.5 5.25"/></svg>
           <span id="headerAccountLabel" data-i18n="nav_signin">Sign In</span>
         </a>
         <button class="mobile-signin-btn" id="mobileSignInBtn" aria-label="Sign In" onclick="event.preventDefault();if(window.getToken&&window.isTokenValid&&window.isTokenValid(window.getToken())){window.location.href='/account';}else if(typeof AuthModal!=='undefined'){AuthModal.open('login');}else{window.location.href='/account';}">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.25" r="3.75"/><path d="M4.5 20c1.1-3.5 3.9-5.25 7.5-5.25s6.4 1.75 7.5 5.25"/></svg>
         </button>
         <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <svg class="menu-ico-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <svg class="menu-ico-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
     </div>
 
     <div class="mobile-nav" id="mobileNav" aria-hidden="true">
-      <a href="/classes" class="mobile-nav-link" data-i18n="nav_classes">Classes</a>
-      <a href="/schedule" class="mobile-nav-link" data-i18n="nav_schedule">Schedule</a>
-      <a aria-current="page" href="/pricing" class="mobile-nav-link active" data-i18n="nav_pricing">Pricing</a>
-      <a href="/vibes" class="mobile-nav-link" data-i18n="nav_vibes">VIBES</a>
-      <a href="/gift-certificates" class="mobile-nav-link" data-i18n="nav_gift">Gift Certificates</a>
-      <a href="/about" class="mobile-nav-link" data-i18n="nav_about">About</a>
-      <a href="/rental" class="mobile-nav-link" data-i18n="nav_rent">Rental &amp; Coworking</a>
-      <a href="/contact" class="mobile-nav-link" data-i18n="nav_contact">Contact</a>
-      <a href="/reviews" class="mobile-nav-link" data-i18n="nav_reviews">Reviews</a>
-      <a href="/account" class="mobile-nav-link" data-i18n="nav_account">My Account</a>
-      <a href="https://www.instagram.com/soul.vibe.space_cyprus" class="mobile-nav-link mobile-nav-link--ext" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.tiktok.com/@soul.vibe.space.y" class="mobile-nav-link mobile-nav-link--ext" target="_blank" rel="noopener">TikTok</a>
+      <nav class="mobile-nav-group mobile-nav-group--main" aria-label="Menu">
+        <a href="/schedule" class="mobile-nav-link" data-i18n="nav_schedule">Schedule</a>
+        <a href="/classes" class="mobile-nav-link" data-i18n="nav_classes">Classes</a>
+        <a aria-current="page" href="/pricing" class="mobile-nav-link active" data-i18n="nav_passes">Class Passes</a>
+        <a href="/vibes" class="mobile-nav-link" data-i18n="nav_vibes">VIBES</a>
+      </nav>
+      <p class="mobile-nav-label" id="mobileNavStudio" data-i18n="nav_group_studio">Studio</p>
+      <nav class="mobile-nav-group mobile-nav-group--studio" aria-labelledby="mobileNavStudio">
+        <a href="/schedule?cat=yogaday" class="mobile-nav-link mobile-nav-link--featured">
+          <svg class="mobile-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <span class="mobile-nav-text">Open Yoga Day</span>
+          <span class="mobile-nav-badge">13.12</span>
+        </a>
+        <a href="/gift-certificates" class="mobile-nav-link">
+          <svg class="mobile-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+          <span class="mobile-nav-text" data-i18n="footer_gift">Gift Certificates</span>
+        </a>
+        <a href="/rental" class="mobile-nav-link">
+          <svg class="mobile-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></svg>
+          <span class="mobile-nav-text" data-i18n="nav_rent">Rental &amp; Coworking</span>
+        </a>
+        <a href="/about" class="mobile-nav-link">
+          <svg class="mobile-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span class="mobile-nav-text" data-i18n="nav_about">About</span>
+        </a>
+        <a href="/reviews" class="mobile-nav-link">
+          <svg class="mobile-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span class="mobile-nav-text" data-i18n="nav_reviews">Reviews</span>
+          <span class="mobile-nav-meta">5.0</span>
+        </a>
+        <a href="/contact" class="mobile-nav-link">
+          <svg class="mobile-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span class="mobile-nav-text" data-i18n="nav_contact">Contact</span>
+        </a>
+        <a href="/contact#faq" class="mobile-nav-link">
+          <svg class="mobile-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span class="mobile-nav-text" data-i18n="nav_faq">FAQ</span>
+        </a>
+      </nav>
+      <div class="mobile-nav-social">
+        <a href="https://www.instagram.com/soul.vibe.space_cyprus" class="mobile-nav-pill" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.25" cy="6.75" r="0.6" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a>
+        <a href="https://www.tiktok.com/@soul.vibe.space.y" class="mobile-nav-pill" target="_blank" rel="noopener" aria-label="TikTok"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.17 8.17 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg><span>TikTok</span></a>
+        <a href="https://wa.me/35795642888" class="mobile-nav-pill" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.75a8.5 8.5 0 0 1-12.4 7.55L3.5 20.5l1.25-4.4A8.5 8.5 0 1 1 20.5 11.75z"/></svg><span>WhatsApp</span></a>
+      </div>
     </div>
   </header>
 
@@ -561,38 +938,133 @@
   <main class="pricing-page">
     <div class="container">
 
+      <!-- Mobile-only interactive pass picker (<= 768px; desktop untouched) -->
+      <section class="mob-pricing-app" id="mobPricingApp" aria-label="Choose a Class Pass">
+        <h2 class="pm-title" data-i18n="nav_pricing">Prices</h2>
+        <p class="pm-sub" data-i18n="pm_dropin_line">Single drop-in class — %%dropin%%, paid at the studio.</p>
+        <div class="pm-seg" role="tablist">
+          <button type="button" class="pm-seg-btn" id="pmTabNew" role="tab" aria-selected="false" data-i18n="pm_tab_new">First time</button>
+          <button type="button" class="pm-seg-btn active" id="pmTabReg" role="tab" aria-selected="true" data-i18n="pm_tab_reg">Regular practice</button>
+        </div>
+        <div class="pm-freq-row" id="pmFreqRow">
+          <span class="pm-freq-label" data-i18n="pm_freq_label">How often per week?</span>
+          <div class="pm-freq-pills">
+            <button type="button" class="pm-freq-btn" data-freq="1">1</button>
+            <button type="button" class="pm-freq-btn active" data-freq="2">2</button>
+            <button type="button" class="pm-freq-btn" data-freq="3">3+</button>
+          </div>
+        </div>
+        <div class="pm-hero-card" id="pmHeroCard"></div>
+        <div class="pm-list" id="pmList"></div>
+        <div class="pm-vibes-note">
+          <div class="pm-vibes-note-head">
+            <span class="pm-vibes-note-brand">
+              <img src="images/vibes-wordmark.svg" alt="VIBES" width="66" height="18" decoding="async" />
+              <span data-i18n="pm_vibes_link_title">All passes work through VIBES</span>
+            </span>
+          </div>
+          <span id="pmNoteText" data-i18n="pm_vibes_note">Your Class Pass tops up your VIBES balance: 20 VIBES = 1 class. Validity starts from your first visit; freeze up to 90 days.</span>
+          <a href="/vibes" class="pm-vibes-note-link" data-i18n="pm_vibes_link_cta">How VIBES works →</a>
+        </div>
+      </section>
+
       <!-- Page header -->
-      <div style="margin-bottom: var(--head-gap);">
+      <div class="desktop-pricing-head" style="margin-bottom: var(--head-gap);">
         <p class="page-eyebrow" data-i18n="pricing_eyebrow">Pricing</p>
         <h1 class="page-title" data-i18n="pricing_h1">Classes and prices</h1>
-        <p class="page-lead" data-i18n="pricing_lead">Drop in for a class or choose a Class Pass for regular practice. New here? You can also choose a Starter Pack. When you buy any Class Pass or Starter Pack, VIBES are added to your balance automatically.</p>
+        <p class="page-lead" data-i18n="pricing_lead">All studio prices in one place — drop-in classes, Starter Pack for new guests, Class Passes, personal programmes and studio services.</p>
       </div>
 
-      <!-- ── Три пути: абонемент · впервые (Стартер пак) · разовое ── -->
-      <nav class="vp-rates vp-rates--paths" aria-label="Pricing options">
-        <a class="vp-rate" href="#multi-pass">
-          <p class="vp-rate-label" data-i18n="pv_path_pass">Class Passes</p>
-          <p class="vp-rate-value" data-i18n="pv_path_pass_val">For regular practice</p>
-        </a>
-        <a class="vp-rate" href="#starter-pack">
-          <p class="vp-rate-label" data-i18n="pv_path_new">New to the studio</p>
-          <p class="vp-rate-value" data-i18n="pv_path_new_val">Starter Pack</p>
-        </a>
-        <a class="vp-rate" href="#drop-in">
-          <p class="vp-rate-label" data-i18n="pv_path_drop">Drop-in class</p>
-          <p class="vp-rate-value"><em>%%dropin%%</em></p>
-        </a>
-      </nav>
+      <div class="desktop-pricing-core">
+      <!-- ── SINGLE CLASSES (REGULAR + SPECIAL) ── -->
+      <section id="drop-in" class="vp-pair" aria-label="Single classes">
+        <div class="dropin-row">
+          <div class="dropin-left">
+            <p class="dropin-label" data-i18n="pricing_drop_label">DROP-IN</p>
+            <h2 class="dropin-name" data-i18n="pricing_drop_name">Regular schedule class</h2>
+            <p class="dropin-desc" data-i18n="pricing_drop_desc">Any regular class on the schedule without a pass. Pay at the studio.</p>
+          </div>
+          <div class="dropin-right">
+            <p class="price-big"><sup>€</sup>%%dropin_n%%</p>
+            <a href="/schedule" class="btn btn-primary" data-i18n="btn_view_schedule">View Schedule</a>
+          </div>
+        </div>
+        <div class="dropin-row">
+          <div class="dropin-left">
+            <p class="dropin-label" data-i18n="pricing_special_label">SPECIAL CLASSES &amp; EVENTS</p>
+            <h2 class="dropin-name" data-i18n="pricing_events_title">Workshops &amp; Special Events</h2>
+            <p class="dropin-desc" data-i18n="pricing_events_desc">Sound healing, workshops and guest events. The exact price is shown in each event announcement.</p>
+          </div>
+          <div class="dropin-right">
+            <p class="price-big"><sup>€</sup>25–30</p>
+            <a href="/schedule" class="btn btn-outline" data-i18n="nav_schedule">Schedule</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── VIBES IDENTITY BANNER ── -->
+      <aside class="vp-vibes-banner" aria-labelledby="pvVibesBannerTitle">
+        <div class="vp-vb-left">
+          <img class="vp-vb-logo" src="images/vibes-wordmark.svg" alt="VIBES" width="103" height="28" decoding="async" />
+          <span class="vp-vb-sep" aria-hidden="true"></span>
+          <div>
+            <p class="vp-vb-title" id="pvVibesBannerTitle" data-i18n="pricing_vibes_banner_title">Want to save on your practice?</p>
+            <p class="vp-vb-desc" data-i18n="pricing_vibes_banner_desc">With a VIBES balance, classes cost less, co-working between sessions is free, and regular visits earn gift VIBES.</p>
+          </div>
+        </div>
+        <a href="/vibes" class="btn btn-outline btn-sm vp-vb-cta" data-i18n="pricing_vibes_banner_cta">Discover VIBES →</a>
+      </aside>
 
       <hr class="pricing-divider">
 
-      <!-- ── VIBES IN BRIEF → подробно на /vibes ── -->
-      <section id="how-vibes" class="vp-summary" aria-labelledby="pvSumTitle">
-        <div>
-          <h2 class="pricing-section-title" id="pvSumTitle" data-i18n="pv_sum_title">VIBES in brief</h2>
-          <p class="vp-sum-text" data-i18n="pv_sum_text">With a Class Pass, you get more VIBES than with a standard top-up for the same amount. Regular visits earn gift VIBES separately.</p>
+      <!-- ── STARTER PACK ── -->
+      <section id="starter-pack" aria-labelledby="pvSpTitle">
+        <div class="vp-head">
+          <h2 class="pricing-section-title" id="pvSpTitle" data-i18n="pv_sp_title">Starter Pack</h2>
+          <span class="pass-badge pass-badge--new" data-i18n="pv_sp_badge">New clients · once</span>
         </div>
-        <a href="/vibes" class="btn btn-outline btn-sm vp-sum-link" data-i18n="pv_vibes_link">How VIBES work →</a>
+        <p class="pricing-section-sub" data-i18n="pv_sp_sub">For new guests only: choose one of the three options once. Valid for 30 days from your first attended class.</p>
+        <div class="pass-grid pass-grid--3">
+        <div class="pass-card vp-card">
+          <div class="vp-card-top"><span class="vp-code" data-code="SP1">Starter Pack 1</span></div>
+          <div>
+            <div class="vp-price-hero"><p class="pass-price"><sup>€</sup>%%SP1.price_n%%</p><span class="vp-save-pill">−%%SP1.save%%</span></div>
+            <p class="vp-classes-sub"><span data-i18n="pricing_s1_name">1 Class</span><span class="vp-vibes-hint"> · %%SP1.vibes%% VIBES</span></p>
+          </div>
+          <div class="pass-meta">
+            <p class="pass-validity"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 16 14"/></svg><span>%%SP1.days%% <span data-i18n="pv_days_from_first">days from your first visit</span></span></p>
+          </div>
+          <div class="vp-price-row">
+            <p class="pass-per-class" data-i18n="pricing_s1_saving">%%SP1.per%% per class instead of %%dropin%% for a drop-in</p>
+          </div>
+        </div>
+        <div class="pass-card vp-card pass-card--featured">
+          <div class="vp-card-top"><span class="vp-code" data-code="SP2">Starter Pack 2</span></div>
+          <div>
+            <div class="vp-price-hero"><p class="pass-price"><sup>€</sup>%%SP2.price_n%%</p><span class="vp-save-pill">−%%SP2.save%%</span></div>
+            <p class="vp-classes-sub"><span data-i18n="pricing_s2_name">2 Classes</span><span class="vp-vibes-hint"> · %%SP2.vibes%% VIBES</span></p>
+          </div>
+          <div class="pass-meta">
+            <p class="pass-validity"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 16 14"/></svg><span>%%SP2.days%% <span data-i18n="pv_days_from_first">days from your first visit</span></span></p>
+          </div>
+          <div class="vp-price-row">
+            <p class="pass-per-class" data-i18n="pricing_s2_saving">%%SP2.per%% per class instead of %%dropin%% for a drop-in</p>
+          </div>
+        </div>
+        <div class="pass-card vp-card">
+          <div class="vp-card-top"><span class="vp-code" data-code="SP4">Starter Pack 4</span></div>
+          <div>
+            <div class="vp-price-hero"><p class="pass-price"><sup>€</sup>%%SP4.price_n%%</p><span class="vp-save-pill">−%%SP4.save%%</span></div>
+            <p class="vp-classes-sub"><span data-i18n="pricing_s4_name">4 Classes</span><span class="vp-vibes-hint"> · %%SP4.vibes%% VIBES</span></p>
+          </div>
+          <div class="pass-meta">
+            <p class="pass-validity"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 16 14"/></svg><span>%%SP4.days%% <span data-i18n="pv_days_from_first">days from your first visit</span></span></p>
+          </div>
+          <div class="vp-price-row">
+            <p class="pass-per-class" data-i18n="pricing_s4_saving">%%SP4.per%% per class instead of %%dropin%% for a drop-in</p>
+          </div>
+        </div>
+        </div>
       </section>
 
       <hr class="pricing-divider">
@@ -605,173 +1077,72 @@
         <p class="pricing-section-sub" data-i18n="pv_mp_sub">For regular practice. The more classes in a Class Pass, the lower the price per class. The price per class assumes you use all classes.</p>
         <div class="pass-grid pass-grid--4">
         <div class="pass-card vp-card">
-          <div class="vp-card-top"><span class="vp-code">MP4</span></div>
+          <div class="vp-card-top"><span class="vp-code" data-code="MP4">Multi Pass 4</span></div>
           <div>
-            <p class="vp-vibes">%%MP4.vibes%%<span>VIBES</span></p>
-            <p class="vp-eq" data-i18n="pv_eq_4">to your balance · 4 classes</p>
+            <div class="vp-price-hero"><p class="pass-price"><sup>€</sup>%%MP4.price_n%%</p><span class="vp-save-pill">−%%MP4.save%%</span></div>
+            <p class="vp-classes-sub"><span data-i18n="pricing_m4_name">4 Classes</span><span class="vp-vibes-hint"> · %%MP4.vibes%% VIBES</span></p>
           </div>
           <div class="pass-meta">
-            <p class="pass-validity"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 16 14"/></svg><span>%%MP4.days%% <span data-i18n="pv_days_from_first">days from your first visit</span></span></p>
+            <p class="pass-validity"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 16 14"/></svg><span>%%MP4.days%% <span data-i18n="pv_days_from_first">days from your first visit</span></span></p>
           </div>
           <div class="vp-price-row">
-            <p class="pass-price"><sup>€</sup>%%MP4.price_n%%</p>
             <p class="pass-per-class" data-i18n="pricing_m4_saving">%%MP4.per%% per class instead of %%dropin%% for a drop-in</p>
           </div>
         </div>
         <div class="pass-card vp-card pass-card--featured">
-          <div class="vp-card-top"><span class="vp-code">MP8</span><span class="pass-badge" data-i18n="pv_badge_popular">Popular</span></div>
+          <div class="vp-card-top"><span class="vp-code" data-code="MP8">Multi Pass 8</span><span class="pass-badge" data-i18n="pv_badge_popular">Popular</span></div>
           <div>
-            <p class="vp-vibes">%%MP8.vibes%%<span>VIBES</span></p>
-            <p class="vp-eq" data-i18n="pv_eq_8">to your balance · 8 classes</p>
+            <div class="vp-price-hero"><p class="pass-price"><sup>€</sup>%%MP8.price_n%%</p><span class="vp-save-pill">−%%MP8.save%%</span></div>
+            <p class="vp-classes-sub"><span data-i18n="pricing_m8_name">8 Classes</span><span class="vp-vibes-hint"> · %%MP8.vibes%% VIBES</span></p>
           </div>
           <div class="pass-meta">
-            <p class="pass-validity"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 16 14"/></svg><span>%%MP8.days%% <span data-i18n="pv_days_from_first">days from your first visit</span></span></p>
+            <p class="pass-validity"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 16 14"/></svg><span>%%MP8.days%% <span data-i18n="pv_days_from_first">days from your first visit</span></span></p>
           </div>
           <div class="vp-price-row">
-            <p class="pass-price"><sup>€</sup>%%MP8.price_n%%</p>
             <p class="pass-per-class" data-i18n="pricing_m8_saving">%%MP8.per%% per class instead of %%dropin%% for a drop-in</p>
           </div>
         </div>
         <div class="pass-card vp-card">
-          <div class="vp-card-top"><span class="vp-code">MP12</span></div>
+          <div class="vp-card-top"><span class="vp-code" data-code="MP12">Multi Pass 12</span></div>
           <div>
-            <p class="vp-vibes">%%MP12.vibes%%<span>VIBES</span></p>
-            <p class="vp-eq" data-i18n="pv_eq_12">to your balance · 12 classes</p>
+            <div class="vp-price-hero"><p class="pass-price"><sup>€</sup>%%MP12.price_n%%</p><span class="vp-save-pill">−%%MP12.save%%</span></div>
+            <p class="vp-classes-sub"><span data-i18n="pricing_m12_name">12 Classes</span><span class="vp-vibes-hint"> · %%MP12.vibes%% VIBES</span></p>
           </div>
           <div class="pass-meta">
-            <p class="pass-validity"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 16 14"/></svg><span>%%MP12.days%% <span data-i18n="pv_days_from_first">days from your first visit</span></span></p>
+            <p class="pass-validity"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 16 14"/></svg><span>%%MP12.days%% <span data-i18n="pv_days_from_first">days from your first visit</span></span></p>
           </div>
           <div class="vp-price-row">
-            <p class="pass-price"><sup>€</sup>%%MP12.price_n%%</p>
             <p class="pass-per-class" data-i18n="pricing_m12_saving">%%MP12.per%% per class instead of %%dropin%% for a drop-in</p>
           </div>
         </div>
         <div class="pass-card vp-card pass-card--featured">
-          <div class="vp-card-top"><span class="vp-code">MP20</span><span class="pass-badge" data-i18n="pricing_multi_badge">Best price among passes</span></div>
+          <div class="vp-card-top"><span class="vp-code" data-code="MP20">Multi Pass 20</span><span class="pass-badge" data-i18n="pricing_multi_badge">Best value</span></div>
           <div>
-            <p class="vp-vibes">%%MP20.vibes%%<span>VIBES</span></p>
-            <p class="vp-eq" data-i18n="pv_eq_20">to your balance · 20 classes</p>
+            <div class="vp-price-hero"><p class="pass-price"><sup>€</sup>%%MP20.price_n%%</p><span class="vp-save-pill">−%%MP20.save%%</span></div>
+            <p class="vp-classes-sub"><span data-i18n="pricing_m20_name">20 Classes</span><span class="vp-vibes-hint"> · %%MP20.vibes%% VIBES</span></p>
           </div>
           <div class="pass-meta">
-            <p class="pass-validity"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 16 14"/></svg><span>%%MP20.days%% <span data-i18n="pv_days_from_first">days from your first visit</span></span></p>
+            <p class="pass-validity"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 16 14"/></svg><span>%%MP20.days%% <span data-i18n="pv_days_from_first">days from your first visit</span></span></p>
           </div>
           <div class="vp-price-row">
-            <p class="pass-price"><sup>€</sup>%%MP20.price_n%%</p>
             <p class="pass-per-class" data-i18n="pricing_m20_saving">%%MP20.per%% per class instead of %%dropin%% for a drop-in</p>
           </div>
         </div>
         </div>
-        <p class="vp-more"><a href="/vibes" data-i18n="pv_vibes_link">How VIBES work →</a></p>
       </section>
 
-      <hr class="pricing-divider">
-
-      <!-- ── STARTER PACK ── -->
-      <section id="starter-pack" aria-labelledby="pvSpTitle">
-        <div class="vp-head">
-          <h2 class="pricing-section-title" id="pvSpTitle" data-i18n="pv_sp_title">Starter Pack</h2>
-          <span class="pass-badge pass-badge--new" data-i18n="pv_sp_badge">New clients · once</span>
-        </div>
-        <p class="pricing-section-sub" data-i18n="pv_sp_sub">For new guests only: choose one of the three options, once. VIBES are added to your balance automatically after your payment is confirmed.</p>
-        <div class="pass-grid pass-grid--3">
-        <div class="pass-card vp-card">
-          <div class="vp-card-top"><span class="vp-code">SP1</span></div>
-          <div>
-            <p class="vp-vibes">%%SP1.vibes%%<span>VIBES</span></p>
-            <p class="vp-eq" data-i18n="pv_eq_1">to your balance · 1 class</p>
-          </div>
-          <div class="pass-meta">
-            <p class="pass-validity"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 16 14"/></svg><span>%%SP1.days%% <span data-i18n="pv_days_from_first">days from your first visit</span></span></p>
-          </div>
-          <div class="vp-price-row">
-            <p class="pass-price"><sup>€</sup>%%SP1.price_n%%</p>
-            <p class="pass-per-class" data-i18n="pricing_s1_saving">%%SP1.per%% per class instead of %%dropin%% for a drop-in</p>
-          </div>
-        </div>
-        <div class="pass-card vp-card pass-card--featured">
-          <div class="vp-card-top"><span class="vp-code">SP2</span></div>
-          <div>
-            <p class="vp-vibes">%%SP2.vibes%%<span>VIBES</span></p>
-            <p class="vp-eq" data-i18n="pv_eq_2">to your balance · 2 classes</p>
-          </div>
-          <div class="pass-meta">
-            <p class="pass-validity"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 16 14"/></svg><span>%%SP2.days%% <span data-i18n="pv_days_from_first">days from your first visit</span></span></p>
-          </div>
-          <div class="vp-price-row">
-            <p class="pass-price"><sup>€</sup>%%SP2.price_n%%</p>
-            <p class="pass-per-class" data-i18n="pricing_s2_saving">%%SP2.per%% per class instead of %%dropin%% for a drop-in</p>
-          </div>
-        </div>
-        <div class="pass-card vp-card">
-          <div class="vp-card-top"><span class="vp-code">SP4</span></div>
-          <div>
-            <p class="vp-vibes">%%SP4.vibes%%<span>VIBES</span></p>
-            <p class="vp-eq" data-i18n="pv_eq_4">to your balance · 4 classes</p>
-          </div>
-          <div class="pass-meta">
-            <p class="pass-validity"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 16 14"/></svg><span>%%SP4.days%% <span data-i18n="pv_days_from_first">days from your first visit</span></span></p>
-          </div>
-          <div class="vp-price-row">
-            <p class="pass-price"><sup>€</sup>%%SP4.price_n%%</p>
-            <p class="pass-per-class" data-i18n="pricing_s4_saving">%%SP4.per%% per class instead of %%dropin%% for a drop-in</p>
-          </div>
-        </div>
-        </div>
-      </section>
-
-      <hr class="pricing-divider">
-
-      <!-- ── TOP-UP + DROP-IN ── -->
-      <section id="topup-dropin" class="vp-pair">
-        <div class="dropin-row">
-          <div class="dropin-left">
-            <p class="dropin-label" data-i18n="pv_topup_label">Top-up</p>
-            <p class="dropin-name" data-i18n="pv_topup_name">Any amount</p>
-            <p class="dropin-desc" data-i18n="pv_topup_desc">Not enough VIBES? Top up at the studio with any amount: every %%topup%% adds 1 VIBE.</p>
-          </div>
-          <div class="dropin-right">
-            <p class="price-big"><sup>€</sup>%%topup_n%%<span class="vp-unit">= 1 VIBE</span></p>
-          </div>
-        </div>
-        <div class="dropin-row" id="drop-in">
-          <div class="dropin-left">
-            <p class="dropin-label" data-i18n="pricing_drop_label">Drop-in</p>
-            <p class="dropin-name" data-i18n="pv_drop_name">Single visit</p>
-            <p class="dropin-desc" data-i18n="pv_drop_desc">One regular class. You can pay at the studio without using VIBES.</p>
-          </div>
-          <div class="dropin-right">
-            <p class="price-big"><sup>€</sup>%%dropin_n%%</p>
-            <a href="/schedule" class="btn btn-primary" data-i18n="btn_view_schedule">View Schedule</a>
-          </div>
-        </div>
-      </section>
-
-      <!-- Payment note -->
+      <!-- Payment & VIBES note -->
       <div class="vp-pay" role="note">
         <div>
           <p class="vp-pay-title" data-i18n="pv_pay_title">Payment at the studio</p>
-          <p class="vp-pay-text" data-i18n="pv_pay_text">Online payment is not available yet. Class Passes, Starter Packs, top-ups and drop-in classes are paid at the studio. Once the administrator confirms payment for a Class Pass, Starter Pack or top-up, VIBES are added to your balance.</p>
+          <p class="vp-pay-text" data-i18n="pv_pay_text">Online payment is not available yet. Class Passes, Starter Packs and drop-in classes are paid at the studio. Class Passes and Starter Packs are credited to your VIBES balance for classes and co-working.</p>
         </div>
         <div class="vp-pay-actions">
-          <a href="#" onclick="event.preventDefault();ClassModal.open(null,null,null)" class="btn btn-primary btn-sm" data-i18n="footer_book">Book a class</a>
-          <a href="/account" class="btn btn-outline btn-sm" data-i18n="nav_account">My Account</a>
+          <a href="/vibes" class="btn btn-outline btn-sm" data-i18n="pv_vibes_link">How VIBES work →</a>
+          <a href="/contact#faq" class="btn btn-outline btn-sm" data-i18n="nav_faq">FAQ</a>
         </div>
       </div>
-
-      <hr class="pricing-divider">
-
-      <!-- ── SPECIAL CLASSES & EVENTS ── -->
-      <div class="events-note">
-        <div class="events-icon">🎶</div>
-        <div>
-          <h3 data-i18n="pricing_events_title">Workshops & Special Events</h3>
-          <p data-i18n="pricing_events_desc">Workshops, sound healing and other special classes have their own price in VIBES, set separately for each event. Check the schedule or contact us for details.</p>
-          <div class="events-links">
-            <a href="/schedule" class="btn btn-outline btn-sm" data-i18n="nav_schedule">Schedule</a>
-            <a href="/contact" class="btn btn-outline btn-sm" data-i18n="nav_contact">Contact</a>
-          </div>
-        </div>
-      </div>
+      </div><!-- /.desktop-pricing-core -->
 
       <hr class="pricing-divider">
 
@@ -792,64 +1163,53 @@
 
       <hr class="pricing-divider">
 
-      <!-- ── FAQ ── -->
-      <section id="faq" aria-labelledby="pvFaqTitle">
-        <h2 class="pricing-section-title" id="pvFaqTitle" data-i18n="pv_faq_title">Questions &amp; Answers</h2>
-        <p class="pricing-section-sub" data-i18n="pv_faq_sub">Everything about VIBES, Class Passes and payment.</p>
-        <div class="vp-faq">
-          <details>
-            <summary data-i18n="pv_faq4_q">Can I buy a Starter Pack more than once?</summary>
-            <div class="vp-faq-a" data-i18n="pv_faq4_a">No. A Starter Pack is for new clients and can be purchased only once — choose SP1, SP2 or SP4. After that, Class Passes and top-ups are available.</div>
-          </details>
-          <details>
-            <summary data-i18n="pv_faq5_q">Can I top up a small amount?</summary>
-            <div class="vp-faq-a" data-i18n="pv_faq5_a">Yes — any amount, at the rate €1 = 1 VIBE.</div>
-          </details>
-          <details>
-            <summary data-i18n="pv_faq6_q">How much is a special class?</summary>
-            <div class="vp-faq-a" data-i18n="pv_faq6_a">Special classes, workshops and events have their own price in VIBES, set separately for each one. Check the schedule or ask the administrator.</div>
-          </details>
-          <details>
-            <summary data-i18n="pv_faq7_q">Can I come without a Class Pass?</summary>
-            <div class="vp-faq-a" data-i18n="pv_faq7_a">Of course. A drop-in regular class costs %%dropin%%. You can pay at the studio without using VIBES.</div>
-          </details>
-          <details>
-            <summary data-i18n="pv_faq8_q">Can I pay online?</summary>
-            <div class="vp-faq-a" data-i18n="pv_faq8_a">Not yet. Payment is made at the studio. Once the administrator confirms payment for a Class Pass, Starter Pack or top-up, VIBES appear on your balance.</div>
-          </details>
-          <details>
-            <summary data-i18n="pv_faq11_q">Can I get a refund for unused VIBES?</summary>
-            <div class="vp-faq-a" data-i18n="pv_faq11_a">At the studio’s discretion, the cost of unused purchased VIBES may be refunded at %%refund%% per VIBE. Gift VIBES are not refundable.</div>
-          </details>
+      <!-- ── OTHER SERVICES (no duplication with /rental and /gift-certificates) ── -->
+      <section id="more-services" aria-labelledby="pvMoreTitle">
+        <h2 class="pricing-section-title" id="pvMoreTitle" data-i18n="pricing_more_title">Other studio services</h2>
+        <p class="pricing-section-sub" data-i18n="pricing_more_sub">Full tables, room photos and details live on their dedicated pages.</p>
+        <div class="vp-more-grid">
+          <a href="/rental#rooms" class="vp-more-card">
+            <div>
+              <div class="vp-more-head">
+                <span class="vp-more-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></span>
+                <h3 class="vp-more-title" data-i18n="pv_rental_title">Studio &amp; Space Rental</h3>
+              </div>
+              <p class="vp-more-desc" data-i18n="pricing_rental_short">Mirror &amp; White rooms €30/hour, ground floor from €50/hour, entire studio from €100/hour.</p>
+            </div>
+            <span class="vp-more-go" data-i18n="pv_rental_go">Space rental →</span>
+          </a>
+          <a href="/rental#coworking" class="vp-more-card">
+            <div>
+              <div class="vp-more-head">
+                <span class="vp-more-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg></span>
+                <h3 class="vp-more-title" data-i18n="pricing_coworking_title">Coworking</h3>
+              </div>
+              <p class="vp-more-desc" data-i18n="pricing_coworking_short">From €7/hour solo or from €2/person in a group; free between classes with %%class%%+ VIBES.</p>
+            </div>
+            <span class="vp-more-go" data-i18n="pricing_coworking_link">View rates →</span>
+          </a>
+          <a href="/rental#events" class="vp-more-card">
+            <div>
+              <div class="vp-more-head">
+                <span class="vp-more-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg></span>
+                <h3 class="vp-more-title" data-i18n="pricing_corp_title">Private &amp; Corporate Events</h3>
+              </div>
+              <p class="vp-more-desc" data-i18n="pricing_corp_short">Ecstatic Dance €30–50/person; sound healing, workshops and team sessions — custom quote.</p>
+            </div>
+            <span class="vp-more-go" data-i18n="pricing_corp_go">Event formats →</span>
+          </a>
+          <a href="/gift-certificates" class="vp-more-card">
+            <div>
+              <div class="vp-more-head">
+                <span class="vp-more-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13"/><path d="M3 12h18"/><path d="M12 8a3 3 0 1 1-3-3c1.5 0 3 3 3 3z"/><path d="M12 8a3 3 0 1 0 3-3c-1.5 0-3 3-3 3z"/></svg></span>
+                <h3 class="vp-more-title" data-i18n="nav_gift">Gift Certificates</h3>
+              </div>
+              <p class="vp-more-desc" data-i18n="pricing_gift_short">Digital or printed certificates for any class or amount — valid for classes and studio services.</p>
+            </div>
+            <span class="vp-more-go" data-i18n="pricing_gift_go">Choose a certificate →</span>
+          </a>
         </div>
-        <p class="how-note" data-i18n="pv_rules_note">Validity, order of use, freezing, gift VIBES and other rules — on the <a href="/vibes#rules">VIBES</a> page.</p>
       </section>
-
-      <hr class="pricing-divider">
-
-      <!-- ── STUDIO & SPACE RENTAL → /rental ── -->
-      <a href="/rental" class="vp-rental" id="rental-link">
-        <div>
-          <p class="vp-rental-title" data-i18n="pv_rental_title">Studio &amp; Space Rental</p>
-          <p class="vp-rental-desc" data-i18n="pv_rental_desc">Rooms, hourly rates, event setups and what’s included — on a separate page.</p>
-        </div>
-        <span class="vp-rental-go" data-i18n="pv_rental_go">Space rental →</span>
-      </a>
-
-      <hr class="pricing-divider">
-
-      <!-- ── COWORKING ── -->
-      <div class="events-note">
-        <div class="events-icon">💻</div>
-        <div>
-          <h3 data-i18n="pricing_coworking_title">Coworking</h3>
-          <p data-i18n="pricing_coworking_desc">Open workspace on the ground floor — Wi-Fi, tea & coffee included.</p>
-          <p class="extra-card-price" data-i18n="pricing_coworking_from">Free between classes if you have more than %%class%% VIBES. Otherwise, co-working rates apply.</p>
-          <div class="events-links">
-            <a href="/rental#coworking" class="btn btn-outline btn-sm" data-i18n="pricing_coworking_link">View rates</a>
-          </div>
-        </div>
-      </div>
 
 
     </div>
@@ -866,16 +1226,16 @@
         <p class="footer-tagline" data-i18n="footer_tagline">Movement, mindfulness and community in Limassol, Cyprus.</p>
         <div class="footer-social">
           <a href="https://www.instagram.com/soul.vibe.space_cyprus" target="_blank" rel="noopener" aria-label="Instagram">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
           </a>
           <a href="https://www.tiktok.com/@soul.vibe.space.y" target="_blank" rel="noopener" aria-label="TikTok">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.17 8.17 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg>
           </a>
           <a href="https://wa.me/35795642888" target="_blank" rel="noopener" aria-label="WhatsApp">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
           </a>
           <a href="https://g.co/kgs/G6ZR1W7" target="_blank" rel="noopener" aria-label="Google Maps">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
           </a>
         </div>
       </div>
@@ -890,6 +1250,7 @@
           <a href="/about" data-i18n="footer_about">About</a>
           <a href="/rental" data-i18n="nav_rent">Rental &amp; Coworking</a>
           <a href="/reviews" data-i18n="footer_reviews">Reviews</a>
+          <a href="/contact#faq" data-i18n="nav_faq">FAQ</a>
           <a href="/schedule" onclick="if(window.ClassModal){event.preventDefault();ClassModal.open(null,null,null)}" data-i18n="footer_book">Book a class</a>
         </nav>
       </div>
@@ -927,7 +1288,7 @@
           <span class="booking-modal-title" id="authModalTitle">Soul Vibe Space</span>
         </div>
         <button class="booking-modal-close" id="authModalClose" aria-label="Close">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
       <div class="auth-modal-body">
@@ -967,7 +1328,7 @@
             <div class="input-wrap">
               <input class="form-input" type="password" id="authLoginPassword" placeholder="••••••••" autocomplete="current-password" required />
               <button type="button" class="pw-toggle" onclick="AuthModal.togglePw('authLoginPassword', this)" aria-label="Show password">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
               </button>
             </div>
           </div>
@@ -993,7 +1354,7 @@
             <div class="input-wrap">
               <input class="form-input" type="password" id="authRegPassword" placeholder="Create a password" autocomplete="new-password" required />
               <button type="button" class="pw-toggle" onclick="AuthModal.togglePw('authRegPassword', this)" aria-label="Show password">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
               </button>
             </div>
           </div>
@@ -1027,7 +1388,7 @@
           <span class="booking-modal-title">Soul Vibe Space</span>
         </div>
         <button class="booking-modal-close" id="bookingModalClose" aria-label="Close">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
       <!-- Booking body -->
@@ -1089,6 +1450,156 @@
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (d) { if (d && d.personal) { P = d.personal; render(); } })
         .catch(function () {});
+      window.addEventListener('svs:langchange', render);
+    })();
+  </script>
+  <!-- Mobile sticky buy bar (<= 768px only) -->
+  <div class="mob-pricing-bar" id="mobPricingBar">
+    <div>
+      <p class="pm-bar-title" id="pmBarTitle">Multi Pass 8 · €130</p>
+      <p class="pm-bar-sub" data-i18n="pm_card_sub">Online card payment</p>
+    </div>
+    <button type="button" class="pm-bar-buy" id="pmBarBuy" data-i18n="pm_buy_btn">Buy</button>
+  </div>
+
+  <!-- Mobile pass picker controller -->
+  <script>
+    (function () {
+      var MP = [
+        { code: 'MP4',  name: 'Multi Pass 4',  classes: 4,  days: 30,  price: 70,  per: '€17.50', perRu: '€17,50', bonus: 10, save: 10 },
+        { code: 'MP8',  name: 'Multi Pass 8',  classes: 8,  days: 60,  price: 130, per: '€16.25', perRu: '€16,25', bonus: 30, save: 30 },
+        { code: 'MP12', name: 'Multi Pass 12', classes: 12, days: 90,  price: 190, per: '€15.83', perRu: '€15,83', bonus: 50, save: 50 },
+        { code: 'MP20', name: 'Multi Pass 20', classes: 20, days: 120, price: 300, per: '€15',    perRu: '€15',    bonus: 100, save: 100 }
+      ];
+      var SP = [
+        { code: 'SP4', name: 'Starter Pack 4', classes: 4, days: 30, price: 40, per: '€10', perRu: '€10', bonus: 40, save: 40 },
+        { code: 'SP2', name: 'Starter Pack 2', classes: 2, days: 30, price: 26, per: '€13', perRu: '€13', bonus: 14, save: 14 },
+        { code: 'SP1', name: 'Starter Pack 1', classes: 1, days: 30, price: 15, per: '€15', perRu: '€15', bonus: 5,  save: 5 }
+      ];
+      function isSignedIn() {
+        try {
+          var t = localStorage.getItem('svs_token');
+          if (!t) return false;
+          var p = JSON.parse(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+          return !!(p && (!p.exp || p.exp * 1000 > Date.now()));
+        } catch (_) { return false; }
+      }
+      var signedIn = isSignedIn();
+      var mode = signedIn ? 'reg' : 'new';
+      var selected = signedIn ? 'MP8' : 'SP4';
+
+      function lang() { return (window.SVS_I18N && SVS_I18N.getLang) ? SVS_I18N.getLang() : 'en'; }
+      function tr(k, fb) { var v = (window.SVS_I18N && SVS_I18N.t) ? SVS_I18N.t(k) : fb; return (v && v !== k) ? v : fb; }
+      function classesLabel(n, d) {
+        var l = lang();
+        if (l === 'ru') {
+          var w = n === 1 ? 'занятие' : (n >= 2 && n <= 4 ? 'занятия' : 'занятий');
+          return n + ' ' + w + ' · ' + d + ' дней';
+        }
+        return n + (n === 1 ? ' class' : ' classes') + ' · ' + d + ' days';
+      }
+
+      function render() {
+        var list = mode === 'new' ? SP : MP;
+        var cur = list.find(function (p) { return p.code === selected; }) || list[0];
+        selected = cur.code;
+        var l = lang();
+        var perVal = l === 'ru' ? cur.perRu : cur.per;
+        var full = cur.classes * 20;
+        var saveText = tr('pm_save_tpl', 'Instead of €{full} drop-in — save €{save}')
+          .replace('{full}', full).replace('{save}', cur.save);
+        var bonusText = tr('pm_bonus_tpl', '+{vibes} bonus VIBES').replace('{vibes}', cur.bonus);
+
+        var hero = document.getElementById('pmHeroCard');
+        if (hero) {
+          hero.innerHTML =
+            '<div class="pm-hero-top">' +
+              '<span class="pm-hero-badge">' + tr('pm_rec_badge', 'Best fit') + '</span>' +
+              '<span class="pm-hero-bonus">' + bonusText + '</span>' +
+            '</div>' +
+            '<p class="pm-hero-meta">' + cur.name + ' · ' + classesLabel(cur.classes, cur.days) + '</p>' +
+            '<div class="pm-hero-price-row">' +
+              '<span class="pm-hero-price">€' + cur.price + '</span>' +
+              '<span class="pm-hero-per">' + perVal + ' ' + tr('pm_per_class', 'per class') + '</span>' +
+            '</div>' +
+            '<p class="pm-hero-save">' + saveText + '</p>';
+        }
+
+        var listEl = document.getElementById('pmList');
+        if (listEl) {
+          listEl.innerHTML = list.filter(function (p) { return p.code !== cur.code; }).map(function (p) {
+            var pv = l === 'ru' ? p.perRu : p.per;
+            return '<button type="button" class="pm-row" data-code="' + p.code + '">' +
+              '<span><span class="pm-row-name">' + p.name + '</span>' +
+              '<span class="pm-row-meta">' + classesLabel(p.classes, p.days) + '</span></span>' +
+              '<span class="pm-row-right"><span class="pm-row-price">€' + p.price + '</span>' +
+              '<span class="pm-row-per">' + pv + ' / ' + (l === 'ru' ? 'занятие' : 'class') + '</span></span>' +
+            '</button>';
+          }).join('');
+          listEl.querySelectorAll('.pm-row').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              selected = btn.getAttribute('data-code');
+              render();
+            });
+          });
+        }
+
+        var barTitle = document.getElementById('pmBarTitle');
+        if (barTitle) barTitle.textContent = cur.name + ' · €' + cur.price;
+        var note = document.getElementById('pmNoteText');
+        if (note) note.textContent = tr(mode === 'new' ? 'pm_sp_note' : 'pm_vibes_note', '');
+        var freqRow = document.getElementById('pmFreqRow');
+        if (freqRow) freqRow.hidden = (mode === 'new');
+        var tNew = document.getElementById('pmTabNew');
+        var tReg = document.getElementById('pmTabReg');
+        if (tNew && tReg) {
+          tNew.classList.toggle('active', mode === 'new');
+          tNew.setAttribute('aria-selected', String(mode === 'new'));
+          tReg.classList.toggle('active', mode === 'reg');
+          tReg.setAttribute('aria-selected', String(mode === 'reg'));
+        }
+      }
+
+      var tabNew = document.getElementById('pmTabNew');
+      var tabReg = document.getElementById('pmTabReg');
+      if (tabNew && tabReg) {
+        tabNew.addEventListener('click', function () {
+          mode = 'new'; selected = 'SP4';
+          tabNew.classList.add('active'); tabNew.setAttribute('aria-selected', 'true');
+          tabReg.classList.remove('active'); tabReg.setAttribute('aria-selected', 'false');
+          render();
+        });
+        tabReg.addEventListener('click', function () {
+          mode = 'reg'; selected = 'MP8';
+          tabReg.classList.add('active'); tabReg.setAttribute('aria-selected', 'true');
+          tabNew.classList.remove('active'); tabNew.setAttribute('aria-selected', 'false');
+          render();
+        });
+      }
+      document.querySelectorAll('.pm-freq-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.pm-freq-btn').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          var f = btn.getAttribute('data-freq');
+          selected = f === '1' ? 'MP4' : (f === '3' ? 'MP12' : 'MP8');
+          render();
+        });
+      });
+
+      var buyBtn = document.getElementById('pmBarBuy');
+      if (buyBtn) {
+        buyBtn.addEventListener('click', function () {
+          var codeEl = document.querySelector('.vp-code[data-code="' + selected + '"]');
+          var card = codeEl && codeEl.closest('.vp-card');
+          var realBuy = card && card.querySelector('.vp-buy');
+          if (realBuy) { realBuy.click(); return; }
+          if (typeof AuthModal !== 'undefined') AuthModal.open('login');
+          else location.href = '/account';
+        });
+      }
+
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render);
+      else render();
       window.addEventListener('svs:langchange', render);
     })();
   </script>

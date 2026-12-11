@@ -74,16 +74,22 @@
     if (!scrollable) { dots.innerHTML = ''; dots._n = 0; return; }
     if (dots._n !== list.length) {
       dots.innerHTML = '';
-      list.forEach(function (card) {
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.tabIndex = -1;
-        b.addEventListener('click', function () {
-          var l = cards(row);
-          row.scrollTo({ left: card.offsetLeft - (l[0] ? l[0].offsetLeft : 0), behavior: 'smooth' });
+      if (list.length > 10) {
+        var counter = document.createElement('span');
+        counter.className = 'snap-counter';
+        dots.appendChild(counter);
+      } else {
+        list.forEach(function (card) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.tabIndex = -1;
+          b.addEventListener('click', function () {
+            var l = cards(row);
+            row.scrollTo({ left: card.offsetLeft - (l[0] ? l[0].offsetLeft : 0), behavior: 'smooth' });
+          });
+          dots.appendChild(b);
         });
-        dots.appendChild(b);
-      });
+      }
       dots._n = list.length;
     }
     update(row);
@@ -93,11 +99,17 @@
     var dots = row._svsDots; if (!dots || !dots._n) return;
     var list = cards(row); if (!list.length) return;
     var x = row.scrollLeft, first = list[0].offsetLeft, idx = 0, best = Infinity;
-    if (x + row.clientWidth >= row.scrollWidth - 4) idx = list.length - 1;
+    if (x + row.scrollWidth <= row.clientWidth + 4) idx = 0;
+    else if (x + row.clientWidth >= row.scrollWidth - 4) idx = list.length - 1;
     else list.forEach(function (c, i) {
       var d = Math.abs(c.offsetLeft - first - x);
       if (d < best) { best = d; idx = i; }
     });
+    if (dots._n > 10) {
+      var counter = dots.querySelector('.snap-counter');
+      if (counter) counter.textContent = (idx + 1) + ' / ' + list.length;
+      return;
+    }
     Array.prototype.forEach.call(dots.children, function (b, i) {
       b.classList.toggle('is-active', i === idx);
     });
@@ -184,7 +196,73 @@
     });
   }
 
+  /* ── Smart sticky header (sticky on desktop; hide on scroll down / show on scroll up on mobile ≤900px) ── */
+  function setupSmartHeader() {
+    var header = document.getElementById('header') || document.querySelector('.header');
+    if (!header || header._svsSmartInit) return;
+    header._svsSmartInit = true;
+    var hdrMq = window.matchMedia('(max-width: 900px)');
+    var lastY = window.scrollY || 0;
+    var ticking = false;
+
+    function isMenuOpen() {
+      var nav = document.getElementById('mobileNav');
+      return !!(nav && nav.classList.contains('is-open'));
+    }
+
+    function updateHeader() {
+      ticking = false;
+      var y = window.scrollY || 0;
+      header.classList.toggle('header--scrolled', y > 20);
+
+      if (!hdrMq.matches || isMenuOpen() || y <= 72) {
+        header.classList.remove('header--hidden');
+        lastY = Math.max(0, y);
+        return;
+      }
+
+      /* Ignore iOS rubber-band overscroll at top/bottom */
+      var docH = document.documentElement.scrollHeight || 0;
+      if (y < 0 || (docH > window.innerHeight && y + window.innerHeight >= docH - 4)) {
+        lastY = Math.max(0, y);
+        return;
+      }
+
+      var delta = y - lastY;
+      if (delta > 8) {
+        header.classList.add('header--hidden');
+        lastY = y;
+      } else if (delta < -6) {
+        header.classList.remove('header--hidden');
+        lastY = y;
+      }
+    }
+
+    window.addEventListener('scroll', function () {
+      if (!ticking) {
+        ticking = true;
+        (window.requestAnimationFrame || setTimeout)(updateHeader);
+      }
+    }, { passive: true });
+
+    if (hdrMq.addEventListener) {
+      hdrMq.addEventListener('change', function () {
+        if (!hdrMq.matches) header.classList.remove('header--hidden');
+      });
+    }
+
+    var menuBtn = document.getElementById('mobileMenuBtn');
+    if (menuBtn) {
+      menuBtn.addEventListener('click', function () {
+        header.classList.remove('header--hidden');
+      });
+    }
+
+    updateHeader();
+  }
+
   function init() {
+    setupSmartHeader();
     scan();
     new MutationObserver(function (muts) {
       for (var i = 0; i < muts.length; i++) {

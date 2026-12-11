@@ -3,23 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title data-i18n-title="vb_page_title">VIBES. Make more room for practice | Soul Vibe Space Limassol</title>
+  <title data-i18n-title="vb_page_title">VIBES — Your Studio Balance | Soul Vibe Space Limassol</title>
   <meta name="description" content="VIBES at Soul Vibe Space, Limassol: every guest has a balance for classes. A Class Pass tops it up at a better rate than a standard top-up, and regular practice earns gift VIBES." />
   <!-- meta:start -->
   <!-- Генерируется tools/meta.py из <title> и meta description. Не правьте вручную. -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Soul Vibe Space" />
-  <meta property="og:title" content="VIBES. Make more room for practice | Soul Vibe Space Limassol" />
+  <meta property="og:title" content="VIBES — Your Studio Balance | Soul Vibe Space Limassol" />
   <meta property="og:description" content="VIBES at Soul Vibe Space, Limassol: every guest has a balance for classes. A Class Pass tops it up at a better rate than a standard top-up, and regular practice earns gift VIBES." />
-  <meta property="og:url" content="https://soul-vibe-space.netlify.app/vibes" />
-  <meta property="og:image" content="https://soul-vibe-space.netlify.app/images/hero.webp" />
+  <meta property="og:url" content="https://app.soulvibespace.com/vibes" />
+  <meta property="og:image" content="https://app.soulvibespace.com/images/og-hero.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:locale:alternate" content="ru_RU" />
-  <meta property="og:locale:alternate" content="el_GR" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="VIBES. Make more room for practice | Soul Vibe Space Limassol" />
+  <meta name="twitter:title" content="VIBES — Your Studio Balance | Soul Vibe Space Limassol" />
   <meta name="twitter:description" content="VIBES at Soul Vibe Space, Limassol: every guest has a balance for classes. A Class Pass tops it up at a better rate than a standard top-up, and regular practice earns gift VIBES." />
-  <meta name="twitter:image" content="https://soul-vibe-space.netlify.app/images/hero.webp" />
+  <meta name="twitter:image" content="https://app.soulvibespace.com/images/og-hero.jpg" />
   <!-- meta:end -->
 
   <link rel="icon" type="image/x-icon" href="favicon.ico" />
@@ -30,249 +32,517 @@
   <link rel="stylesheet" href="style.css" />
 
   <style>
-    /* ── /vibes — программа лояльности VIBES ── */
-    .vibes-page { padding: var(--page-pt) 0 var(--page-pb); }
-    .page-eyebrow {
-      font-family: var(--font-sans); font-size: 11px; font-weight: 600; letter-spacing: .12em;
-      text-transform: uppercase; color: var(--accent); margin-bottom: 12px;
-    }
-    .vb-section { margin-top: var(--block-gap-lg); }
+    /* ── /vibes — современный лендинг баланса VIBES с фирменными лотосами ── */
+    .vibes-page { padding: clamp(28px, 4vw, 48px) 0 clamp(64px, 7vw, 96px); }
+    .vb-section { margin-top: clamp(48px, 6.5vw, 80px); }
+    .vb-section-head { text-align: center; max-width: 620px; margin: 0 auto clamp(24px, 3.5vw, 34px); }
     .vb-h2 {
-      font-family: var(--font-serif); font-size: clamp(1.4rem, 2.5vw, 1.9rem); font-weight: 400;
-      color: var(--text-primary); margin-bottom: 6px; line-height: 1.2;
+      font-family: var(--font-serif); font-size: clamp(1.65rem, 3vw, 2.3rem); font-weight: 400;
+      color: var(--text-primary); margin: 0 0 8px; line-height: 1.12; letter-spacing: -.015em; text-wrap: balance;
     }
-    .vb-sub { font-size: .95rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 24px; max-width: 640px; }
-    .vb-note { margin-top: 14px; font-size: .85rem; color: var(--text-secondary); line-height: 1.6; }
-    .vb-note a, .vb-step-desc a, .vb-bonus-desc a, .vb-rules a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+    .vb-sub { font-size: .96rem; color: var(--text-secondary); line-height: 1.55; margin: 0; }
+    .vb-note { margin-top: 16px; text-align: center; font-size: .84rem; color: var(--text-secondary); line-height: 1.5; }
+    .vb-note a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
 
-    /* Hero */
+    /* Фирменный лотос VIBES (CSS-маска с плавным заполнением --a / --b) */
+    .vibes-page {
+      --lt-0: color-mix(in srgb, var(--text-secondary) 20%, var(--surface));
+      --lt-1: color-mix(in srgb, var(--accent) 36%, var(--surface));
+      --lt-2: var(--accent);
+    }
+    .lt {
+      display: inline-block; aspect-ratio: 1; width: 20px; flex-shrink: 0;
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3.5c-2 2.2-3 4.6-3 7.1 0 2.3 1 4.3 3 5.9 2-1.6 3-3.6 3-5.9 0-2.5-1-4.9-3-7.1zM2.5 8.8c.2 4.3 3.4 7.6 8 8.2-1.9-2-2.9-4.3-3-6.8-1.6-1-3.3-1.4-5-1.4zM21.5 8.8c-.2 4.3-3.4 7.6-8 8.2 1.9-2 2.9-4.3 3-6.8 1.6-1 3.3-1.4 5-1.4zM5 19.2h14v1.6H5z'/%3E%3C/svg%3E") center / contain no-repeat;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3.5c-2 2.2-3 4.6-3 7.1 0 2.3 1 4.3 3 5.9 2-1.6 3-3.6 3-5.9 0-2.5-1-4.9-3-7.1zM2.5 8.8c.2 4.3 3.4 7.6 8 8.2-1.9-2-2.9-4.3-3-6.8-1.6-1-3.3-1.4-5-1.4zM21.5 8.8c-.2 4.3-3.4 7.6-8 8.2 1.9-2 2.9-4.3 3-6.8 1.6-1 3.3-1.4 5-1.4zM5 19.2h14v1.6H5z'/%3E%3C/svg%3E") center / contain no-repeat;
+      background: linear-gradient(90deg, var(--lt-1) 0 var(--a, 0%), var(--lt-2) var(--a, 0%) var(--b, 0%), var(--lt-0) var(--b, 0%));
+    }
+    .lt--0 { background: var(--lt-0); }
+    .lt--1 { background: var(--lt-1); }
+    .lt--2 { background: var(--lt-2); }
+    .lt--sage { background: #4a7c59; }
+
+    /* ── HERO: компактный, насыщенный сутью на первом экране десктопа ── */
     .vb-hero {
-      display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center;
-      padding: clamp(24px, 4vw, 44px); border-radius: 24px; border: 1px solid var(--border);
+      position: relative; overflow: hidden; text-align: left;
+      padding: clamp(26px, 3.2vw, 38px) clamp(22px, 3.4vw, 42px);
+      border-radius: 26px;
       background:
-        radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 60%),
+        radial-gradient(56% 78% at 18% 0%, color-mix(in srgb, var(--accent) 11%, transparent), transparent 72%),
+        radial-gradient(48% 68% at 92% 100%, color-mix(in srgb, #5f8a6a 10%, transparent), transparent 70%),
         var(--surface);
+      border: 1px solid color-mix(in srgb, var(--accent) 16%, var(--border));
     }
-    .vb-title {
-      font-family: var(--font-serif); font-size: clamp(2rem, 4.2vw, 3.1rem); font-weight: 400;
-      color: var(--text-primary); line-height: 1.1; margin-bottom: 16px; text-wrap: balance;
+    .vb-hero-grid {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: clamp(22px, 3vw, 38px); align-items: center;
     }
-    .vb-lead { font-size: 1.05rem; color: var(--text-secondary); line-height: 1.7; max-width: 560px; }
-    .vb-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
-    .vb-stats { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    .vb-stat {
-      display: flex; align-items: baseline; gap: 14px; padding: 16px 20px; border-radius: 16px;
-      background: var(--bg, var(--color-bg)); border: 1px solid var(--border);
+    .vb-hero-inner { display: flex; flex-direction: column; align-items: flex-start; }
+    .vb-pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 5px 13px; border-radius: 999px;
+      background: color-mix(in srgb, var(--surface) 86%, var(--accent) 14%);
+      border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--border));
+      font-size: .8rem; font-weight: 600; color: var(--accent); margin: 0 0 14px;
     }
-    .vb-stat-num {
-      font-family: var(--font-serif); font-size: clamp(1.8rem, 3vw, 2.3rem); color: var(--text-primary);
-      line-height: 1; white-space: nowrap; min-width: 6.2ch;
+    .vb-pill .lt { width: 16px; }
+    .vb-title { margin: 0; display: flex; flex-direction: column; align-items: flex-start; }
+    .vb-wordmark { display: block; height: clamp(42px, 5vw, 60px); width: auto; margin-bottom: 8px; }
+    .vb-title-line {
+      font-family: var(--font-serif); font-size: clamp(1.75rem, 3.1vw, 2.55rem); font-weight: 400;
+      color: var(--text-primary); line-height: 1.08; letter-spacing: -.02em; text-wrap: balance;
     }
-    .vb-stat-num span { font-family: var(--font-sans); font-size: .72rem; font-weight: 700; letter-spacing: .1em; color: var(--accent); margin-left: 6px; }
-    .vb-stat-num small { font-family: var(--font-sans); font-size: .85rem; color: var(--text-secondary); }
-    .vb-stat-label { font-size: .92rem; color: var(--text-secondary); line-height: 1.4; }
-    .vb-stat--accent { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 7%, var(--surface)); }
-    .vb-stat--accent .vb-stat-num { color: var(--accent); }
+    .vb-lead {
+      margin: 12px 0 0; max-width: 500px;
+      font-size: .96rem; color: var(--text-secondary); line-height: 1.55;
+    }
+    .vb-cta { display: flex; align-items: center; justify-content: flex-start; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+    .vb-cta .btn-primary { padding: 12px 26px; font-size: .86rem; }
+    .vb-link-ghost {
+      font-size: .88rem; font-weight: 600; color: var(--text-primary); text-decoration: none;
+      padding: 10px 14px; border-radius: 999px; transition: color .18s, background .18s;
+    }
+    .vb-link-ghost:hover { color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+    .vb-hero-card {
+      background: #f6f3fa;
+      border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--border));
+      border-radius: 20px; padding: 20px 22px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .vb-hero-card-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding-bottom: 10px; border-bottom: 1px solid color-mix(in srgb, var(--accent) 16%, transparent);
+    }
+    .vb-hero-card-title { font-size: .82rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); margin: 0; }
+    .vb-hero-card-rate {
+      font-size: .78rem; font-weight: 600; color: #50426a;
+      background: #ffffff; border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
+      padding: 3px 10px; border-radius: 999px; white-space: nowrap;
+    }
+    .vb-hero-facts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 11px; }
+    .vb-hero-facts li { display: flex; align-items: flex-start; gap: 10px; }
+    .vb-hero-fact-ico {
+      flex: 0 0 auto; width: 26px; height: 26px; margin-top: 1px; border-radius: 999px;
+      background: #ffffff; border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .vb-hero-fact-ico .lt { width: 14px; }
+    .vb-hero-fact-t { display: block; font-size: .9rem; font-weight: 600; color: var(--text-primary); line-height: 1.25; }
+    .vb-hero-fact-d { display: block; font-size: .81rem; color: var(--text-secondary); line-height: 1.4; margin-top: 2px; }
+    .vb-section { margin-top: clamp(32px, 4vw, 48px); }
+    @media (max-width: 900px) {
+      .vb-hero-grid { grid-template-columns: 1fr; }
+    }
 
-    /* Steps */
-    .vb-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .vb-step { display: flex; gap: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
-    .vb-step-num {
-      flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-      background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); font-family: var(--font-serif); font-size: 1.05rem;
+    /* ── ПОЧЕМУ VIBES ВЫГОДНЕЕ: 4 чистые карточки преимуществ ── */
+    .vb-why-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .vb-why-card {
+      padding: 22px 20px; border-radius: 20px; background: var(--surface); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 8px;
     }
-    .vb-step-title { font-family: var(--font-sans); font-weight: 600; font-size: 1rem; color: var(--text-primary); margin-bottom: 4px; }
-    .vb-step-desc { font-size: .9rem; color: var(--text-secondary); line-height: 1.6; }
+    .vb-why-kpi {
+      display: inline-flex; align-items: center; gap: 6px; width: fit-content;
+      padding: 4px 10px; border-radius: 999px; font-size: .76rem; font-weight: 700;
+      background: color-mix(in srgb, var(--accent) 10%, transparent); color: var(--accent);
+      margin-bottom: 2px;
+    }
+    .vb-why-kpi--sage { background: color-mix(in srgb, #5f8a6a 14%, transparent); color: #345c40; }
+    .vb-why-kpi .lt { width: 14px; }
+    .vb-why-title { margin: 0; font-size: .98rem; font-weight: 600; color: var(--text-primary); line-height: 1.28; }
+    .vb-why-desc { margin: 0; font-size: .86rem; color: var(--text-secondary); line-height: 1.5; }
 
-    /* Value table */
-    .vb-table-wrap { border: 1px solid var(--border); border-radius: 16px; overflow: hidden; background: var(--surface); }
-    .vb-table { width: 100%; border-collapse: collapse; font-size: .95rem; }
-    .vb-table th, .vb-table td { padding: 14px 20px; text-align: left; border-top: 1px solid var(--border); vertical-align: middle; }
-    .vb-table thead th {
-      border-top: none; font-family: var(--font-sans); font-size: 10px; font-weight: 700; letter-spacing: .14em;
-      text-transform: uppercase; color: var(--text-secondary); padding-top: 16px; padding-bottom: 12px;
-    }
-    .vb-table tbody th { font-weight: 500; color: var(--text-primary); }
-    .vb-num { text-align: right !important; white-space: nowrap; font-variant-numeric: tabular-nums; }
-    .vb-table td { color: var(--text-secondary); }
-    .vb-name { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .vb-meta { display: block; font-size: .8rem; color: var(--text-secondary); font-weight: 400; margin-top: 2px; }
-    .vb-code {
-      font-family: var(--font-sans); font-size: .72rem; font-weight: 700; letter-spacing: .08em; color: var(--text-secondary);
-      border: 1px solid var(--border); border-radius: 6px; padding: 2px 7px;
-    }
-    .vb-per { font-family: var(--font-serif); font-size: 1.2rem; color: var(--text-primary) !important; }
-    .vb-save { font-weight: 600; color: #1a7a6e !important; }
-    .vb-save--none { font-weight: 400; color: var(--text-secondary) !important; }
-    .vb-row--base th, .vb-row--base td { background: color-mix(in srgb, var(--text-secondary) 5%, transparent); }
-    .vb-row--best th, .vb-row--best td { background: color-mix(in srgb, var(--accent) 7%, transparent); }
-    .vb-row--best .vb-per { color: var(--accent) !important; }
-    .vb-row--group th {
-      padding-top: 18px; padding-bottom: 10px; font-family: var(--font-sans); font-size: .8rem; font-weight: 700; letter-spacing: .08em;
-      text-transform: uppercase; color: var(--text-primary) !important;
-    }
-    .vb-badge {
-      display: inline-flex; font-size: .66rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
-      padding: 3px 8px; border-radius: 20px; background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent);
-    }
-    .vb-badge--new { background: color-mix(in srgb, #2a9d8f 12%, transparent); color: #1a7a6e; margin-left: 6px; }
-    .vb-show-sm { display: none; }
-    .vb-meta--2 { margin-top: 0; }
+    /* ── ПОПОЛНЕНИЕ VIBES: 4 современные карточки с лотосами ── */
+    .vbp-grid { display: grid; gap: 16px; align-items: stretch; }
+    .vbp-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .vbp-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
-    /* Bonuses */
-    .vb-bonus-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .vb-bonus { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; display: flex; gap: 16px; align-items: flex-start; }
-    .vb-bonus-amt {
-      flex-shrink: 0; width: 64px; height: 64px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); font-family: var(--font-serif); font-size: 1.45rem; line-height: 1;
+    .vbp-card {
+      position: relative; display: flex; flex-direction: column;
+      padding: 22px 20px 20px; border-radius: 22px;
+      background: var(--surface); border: 1px solid var(--border);
+      transition: transform .2s ease, box-shadow .2s ease;
     }
-    .vb-bonus-amt small { font-family: var(--font-sans); font-size: .55rem; font-weight: 700; letter-spacing: .12em; margin-top: 3px; }
-    .vb-bonus-title { font-family: var(--font-sans); font-weight: 600; font-size: 1rem; color: var(--text-primary); margin-bottom: 4px; line-height: 1.35; }
-    .vb-bonus-desc { font-size: .88rem; color: var(--text-secondary); line-height: 1.55; }
-    .vb-howget {
-      margin-top: 16px; padding: 14px 18px; border-radius: 12px; border-left: 3px solid var(--accent);
-      background: color-mix(in srgb, var(--accent) 6%, var(--surface)); font-size: .92rem; color: var(--text-secondary); line-height: 1.6;
-    }
-    .vb-howget strong { color: var(--text-primary); }
+    .vbp-card:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(45, 31, 75, .07); }
 
-    /* Example */
-    .vb-example {
-      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 48px); align-items: center;
-      padding: clamp(22px, 3.5vw, 36px); border-radius: 20px; border: 1px solid var(--border); background: var(--surface);
+    /* Хит — Multi Pass 8: глубокий сливовый градиент */
+    .vbp-card--popular {
+      background: linear-gradient(155deg, #62469c 0%, #452e75 100%);
+      border-color: transparent; color: #fff;
+      box-shadow: 0 18px 40px rgba(74, 48, 126, .24);
+      --lt-0: rgba(255, 255, 255, .2);
+      --lt-1: rgba(255, 255, 255, .52);
+      --lt-2: #b9f3cc;
     }
-    .vb-example .vb-sub { margin-bottom: 0; }
-    .vb-calc { margin: 0; border-radius: 14px; border: 1px solid var(--border); background: var(--bg, var(--color-bg)); padding: 6px 20px 18px; }
-    .vb-calc-row { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px dashed var(--border); font-size: .93rem; }
-    .vb-calc-row dt { color: var(--text-secondary); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .vb-calc-row dd { margin: 0; font-weight: 600; color: var(--text-primary); white-space: nowrap; font-variant-numeric: tabular-nums; }
-    .vb-nw { white-space: nowrap; color: var(--text-primary); }
-    .vb-calc-total { border-bottom: 1px solid var(--border); }
-    .vb-calc-total dt, .vb-calc-total dd { color: var(--text-primary); font-weight: 700; }
-    .vb-calc-result { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; padding-top: 14px; }
-    .vb-calc-result p { font-size: .95rem; color: var(--text-secondary); }
-    .vb-calc-per { font-family: var(--font-serif); font-size: 1.35rem !important; color: var(--accent) !important; }
+    .vbp-card--popular:hover { box-shadow: 0 22px 46px rgba(74, 48, 126, .3); }
+    .vbp-card--popular .vp-code,
+    .vbp-card--popular .vbp-vibes-num,
+    .vbp-card--popular .vbp-price-val,
+    .vbp-card--popular .vbp-per strong { color: #fff; }
+    .vbp-card--popular .vbp-cls,
+    .vbp-card--popular .vbp-per,
+    .vbp-card--popular .vbp-per s,
+    .vbp-card--popular .vbp-days { color: rgba(255, 255, 255, .78); }
+    .vbp-card--popular .vbp-gift-pill { background: rgba(185, 243, 204, .2); color: #d5fae1; }
+    .vbp-card--popular .vbp-save { background: rgba(255, 255, 255, .18); color: #fff; }
+    .vbp-card--popular .vbp-lotus-box { background: rgba(255, 255, 255, .09); border-color: rgba(255, 255, 255, .14); }
+    .vbp-card--popular .vbp-bottom { border-top-color: rgba(255, 255, 255, .16); }
+    .vbp-card--popular .vp-buy { background: #fff !important; color: #452e75 !important; border-color: #fff !important; }
+    .vbp-card--popular .vp-buy:hover { background: #f4f0fb !important; }
 
-    /* Rules */
-    .vb-rules { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; }
-    .vb-rules li {
-      position: relative; padding: 12px 0 12px 22px; border-bottom: 1px solid var(--border);
-      font-size: .93rem; color: var(--text-secondary); line-height: 1.6;
+    /* Лучшая цена — Multi Pass 20 */
+    .vbp-card--best {
+      border-color: color-mix(in srgb, #5f8a6a 42%, var(--border));
+      background: linear-gradient(180deg, color-mix(in srgb, #5f8a6a 6%, var(--surface)) 0%, var(--surface) 42%);
     }
-    .vb-rules li::before { content: ''; position: absolute; left: 2px; top: 21px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); opacity: .7; }
-    .vb-rules strong { color: var(--text-primary); font-weight: 600; }
 
-    /* FAQ (как на /pricing) */
-    .vp-faq { display: flex; flex-direction: column; border-top: 1px solid var(--border); }
-    .vp-faq details { border-bottom: 1px solid var(--border); }
+    .vbp-badge-row { min-height: 22px; margin-bottom: 10px; display: flex; align-items: center; }
+    .vbp-badge {
+      display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px;
+      font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    }
+    .vbp-badge--pop { background: rgba(255, 255, 255, .18); color: #fff; }
+    .vbp-badge--sage { background: color-mix(in srgb, #5f8a6a 16%, transparent); color: #345c40; }
+
+    .vbp-head-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .vp-code { font-size: .9rem; font-weight: 700; color: var(--text-primary); letter-spacing: -.01em; }
+    .vbp-cls { font-size: .8rem; color: var(--text-secondary); white-space: nowrap; }
+
+    /* Главная цифра карточки — VIBES */
+    .vbp-vibes-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .vbp-vibes-num {
+      font-family: var(--font-serif); font-size: clamp(1.65rem, 2.2vw, 2rem); font-weight: 400;
+      line-height: 1.05; color: var(--accent); letter-spacing: -.02em; white-space: nowrap;
+    }
+    .vbp-gift-pill {
+      display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px;
+      font-size: .72rem; font-weight: 700; background: color-mix(in srgb, #5f8a6a 15%, transparent); color: #345c40;
+      white-space: nowrap;
+    }
+
+    /* Чистая визуальная полоска лотосов: светлые = база, яркие = подарок */
+    .vbp-lotus-box {
+      margin-top: 12px; padding: 10px 11px; border-radius: 14px;
+      background: color-mix(in srgb, var(--accent) 4%, var(--bg, var(--surface)));
+      border: 1px solid color-mix(in srgb, var(--accent) 10%, var(--border));
+      min-height: 46px; display: flex; align-items: center;
+    }
+    .vb-lotus { display: flex; flex-wrap: wrap; gap: 3px; align-items: center; width: 100%; }
+    .vb-lotus .lt { width: 18px; }
+    .vb-lotus--dense { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px 2px; }
+    .vb-lotus--dense .lt { width: 100%; max-width: 19px; }
+
+    .vbp-bottom {
+      margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 4px; flex: 1;
+    }
+    .vbp-price-line { display: flex; align-items: baseline; gap: 8px; }
+    .vbp-price-val { font-family: var(--font-serif); font-size: 1.6rem; line-height: 1; color: var(--text-primary); }
+    .vbp-save {
+      display: inline-flex; padding: 2px 8px; border-radius: 999px;
+      font-size: .72rem; font-weight: 700; background: color-mix(in srgb, #5f8a6a 14%, transparent); color: #345c40;
+    }
+    .vbp-per { margin: 2px 0 0; font-size: .82rem; color: var(--text-secondary); line-height: 1.35; }
+    .vbp-per strong { color: var(--text-primary); font-weight: 600; }
+    .vbp-per s { opacity: .65; margin-left: 4px; }
+    .vbp-days { margin: 2px 0 0; font-size: .78rem; color: var(--text-secondary); }
+
+    .vbp-card .vp-buy { width: 100%; margin-top: 16px; justify-content: center; padding: 11px 16px; border-radius: 999px; }
+    .vbp-card .vp-buy-msg { margin: 8px 0 0; font-size: .8rem; line-height: 1.4; }
+
+    .vb-legend {
+      margin: 16px 0 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 18px;
+      font-size: .82rem; color: var(--text-secondary);
+    }
+    .vb-legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .vb-legend-item .lt { width: 16px; }
+
+    /* ── ПОДАРКИ ЗА РЕГУЛЯРНОСТЬ: современный баннер + шкала из 10 лотосов ── */
+    .vb-gift-banner {
+      display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(20px, 3.5vw, 38px); align-items: center;
+      padding: clamp(26px, 4vw, 38px); border-radius: 26px;
+      background:
+        radial-gradient(80% 120% at 100% 0%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 65%),
+        var(--surface);
+      border: 1px solid color-mix(in srgb, var(--accent) 20%, var(--border));
+    }
+    .vb-gift-banner .vb-h2 { text-align: left; font-size: clamp(1.45rem, 2.5vw, 1.95rem); }
+    .vb-gift-banner .vb-sub { text-align: left; }
+    .vb-gift-tiers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .vb-tier {
+      padding: 16px 14px; border-radius: 18px; background: var(--bg, var(--surface));
+      border: 1px solid var(--border); text-align: center;
+    }
+    .vb-tier--top { border-color: color-mix(in srgb, var(--accent) 36%, var(--border)); background: color-mix(in srgb, var(--accent) 6%, var(--surface)); }
+    .vb-tier-num {
+      display: block; font-family: var(--font-serif); font-size: clamp(1.45rem, 2.2vw, 1.8rem);
+      color: var(--accent); line-height: 1.1; margin-bottom: 4px;
+    }
+    .vb-tier-lbl { font-size: .8rem; color: var(--text-secondary); }
+    .vb-scale {
+      grid-column: 1 / -1; padding: 14px 18px; border-radius: 18px;
+      background: color-mix(in srgb, var(--accent) 4%, var(--bg, var(--surface)));
+      border: 1px solid var(--border);
+    }
+    .vb-scale-grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px 6px; align-items: center; justify-items: center; }
+    .vb-scale-grid .lt { width: clamp(20px, 3vw, 28px); }
+    .vb-scale-n { margin: 2px 0 0; font-size: .74rem; color: var(--text-secondary); font-weight: 600; }
+    .vb-scale-n--hi { color: var(--accent); }
+    .vb-gift-perks {
+      grid-column: 1 / -1; margin: 0; font-size: .86rem; line-height: 1.55; color: var(--text-secondary);
+    }
+    .vb-gift-perks strong { color: var(--text-primary); font-weight: 600; }
+
+    /* ── СТАРТЕР ПАК: светло-шалфейная витрина для новых гостей ── */
+    .vb-starter-wrap {
+      padding: clamp(26px, 4vw, 38px) clamp(18px, 3.5vw, 34px); border-radius: 28px;
+      background: color-mix(in srgb, #5f8a6a 8%, var(--surface));
+      border: 1px solid color-mix(in srgb, #5f8a6a 20%, var(--border));
+    }
+    .vb-starter-wrap .vb-section-head { margin-bottom: clamp(20px, 3vw, 26px); }
+    .vb-starter-wrap .vbp-card { background: var(--surface); padding: 20px 18px 18px; }
+    .vb-starter-wrap .vbp-lotus-box { min-height: 40px; }
+
+    /* ── КАК РАБОТАЮТ VIBES: 3 шага ── */
+    .vb-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .vb-step {
+      padding: 22px 20px; border-radius: 20px; background: var(--surface); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 7px;
+    }
+    .vb-step-n { font-family: var(--font-serif); font-size: 1.4rem; line-height: 1; color: var(--accent); opacity: .78; }
+    .vb-step-title { margin: 0; font-size: .98rem; font-weight: 600; color: var(--text-primary); }
+    .vb-step-desc { margin: 0; font-size: .86rem; color: var(--text-secondary); line-height: 1.5; }
+
+    /* ── FAQ: компактный аккордеон ── */
+    .vp-faq { max-width: 740px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+    .vp-faq details { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px 20px; }
     .vp-faq summary {
-      list-style: none; cursor: pointer; padding: 18px 40px 18px 0; position: relative;
-      font-family: var(--font-sans); font-weight: 600; font-size: 1rem; color: var(--text-primary); line-height: 1.45;
+      cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      font-weight: 600; font-size: .94rem; color: var(--text-primary);
     }
     .vp-faq summary::-webkit-details-marker { display: none; }
-    .vp-faq summary::after {
-      content: '+'; position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
-      font-family: var(--font-sans); font-weight: 400; font-size: 1.5rem; color: var(--accent); transition: transform .2s;
-    }
-    .vp-faq details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
-    .vp-faq-a { padding: 0 40px 20px 0; font-size: .93rem; color: var(--text-secondary); line-height: 1.7; max-width: 760px; }
+    .vp-faq summary::after { content: '+'; font-size: 1.2rem; font-weight: 400; color: var(--accent); flex-shrink: 0; }
+    .vp-faq details[open] summary::after { content: '−'; }
+    .vp-faq-a { margin-top: 10px; font-size: .88rem; color: var(--text-secondary); line-height: 1.6; }
     .vp-faq-a a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+    .vb-rules { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 
-    /* Final CTA */
+    /* ── ФИНАЛЬНЫЙ CTA ── */
     .vb-final {
-      margin-top: var(--block-gap-lg); display: flex; align-items: center; justify-content: space-between; gap: 24px;
-      padding: clamp(22px, 3.5vw, 36px); border-radius: 20px;
-      background: color-mix(in srgb, var(--accent) 8%, var(--surface)); border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
+      margin-top: clamp(44px, 6vw, 68px); text-align: center;
+      padding: clamp(28px, 4vw, 42px) 20px; border-radius: 26px;
+      background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 9%, var(--surface)), color-mix(in srgb, #5f8a6a 8%, var(--surface)));
+      border: 1px solid var(--border);
     }
-    .vb-final .vb-cta { margin-top: 0; flex-shrink: 0; }
-    .vb-final-title { font-family: var(--font-serif); font-size: clamp(1.4rem, 2.5vw, 1.8rem); font-weight: 400; color: var(--text-primary); margin-bottom: 6px; }
-    .vb-final-text { font-size: .95rem; color: var(--text-secondary); line-height: 1.6; }
+    .vb-final .vb-cta { margin-top: 20px; }
 
-    /* Responsive */
-    @media (max-width: 1000px) {
-      .vb-hero, .vb-example { grid-template-columns: 1fr; }
-      .vb-steps, .vb-bonus-grid { grid-template-columns: 1fr; }
-      .vb-final { flex-direction: column; align-items: flex-start; }
+    @media (max-width: 1080px) {
+      .vb-why-grid, .vbp-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-    @media (max-width: 720px) {
-      .vb-hide-sm { display: none; }
-      .vb-show-sm { display: block; }
-      .vb-table th, .vb-table td { padding: 12px 14px; }
-      .vb-table thead th { padding-top: 12px; padding-bottom: 10px; }
-      .vb-rules { grid-template-columns: 1fr; gap: 0; }
-      .vb-table td.vb-num { padding-left: 6px; }
+    @media (max-width: 780px) {
+      .vbp-grid--3, .vb-steps, .vb-gift-banner { grid-template-columns: 1fr; }
+      .vb-gift-banner .vb-h2, .vb-gift-banner .vb-sub, .vb-gift-perks { text-align: center; }
     }
-    @media (max-width: 540px) {
-      .vb-hero { padding: 20px; border-radius: 18px; }
-      .vb-lead { font-size: 1rem; }
-      .vb-cta .btn { flex: 1 1 auto; justify-content: center; text-align: center; }
-      .vb-stat { padding: 12px 16px; gap: 12px; }
-      .vb-stat-num { font-size: 1.6rem; min-width: 5.6ch; }
-      .vb-step, .vb-bonus { padding: 16px 18px; gap: 14px; }
-      .vb-bonus-amt { width: 52px; height: 52px; font-size: 1.2rem; }
-      .vb-steps, .vb-bonus-grid { gap: 10px; }
-      .vb-per { font-size: 1.05rem; }
-      .vb-table { font-size: .9rem; }
-      .vb-table th, .vb-table td { padding: 11px 12px; }
-      .vb-meta { font-size: .74rem; }
-      .vb-table thead th { letter-spacing: .08em; }
-      .vb-calc { padding: 4px 14px 14px; }
-      .vb-final .vb-cta { width: 100%; }
-      .vb-hide-xs { display: none; }
+    @media (max-width: 560px) {
+      .vb-why-grid, .vbp-grid--4 { grid-template-columns: 1fr; }
+      .vb-hero { padding: 28px 18px 24px; border-radius: 22px; }
+      .vb-cta { width: 100%; flex-direction: column; gap: 8px; }
+      .vb-cta .btn-primary { width: 100%; justify-content: center; }
+      .vb-trust { flex-direction: column; align-items: center; gap: 8px; margin-top: 20px; padding-top: 16px; }
+      .vbp-card { padding: 20px 18px 18px; border-radius: 18px; }
+      .vbp-badge-row { min-height: 0; margin-bottom: 6px; }
+      .vb-starter-wrap { padding: 22px 14px; border-radius: 22px; }
+      .vb-scale { padding: 12px 10px; }
     }
-    .vb-hero--paths { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-    .vb-hero--paths > * { min-width: 0; }
-    .vb-title { overflow-wrap: break-word; hyphens: auto; }
-    .vb-hero--paths .vb-lead { max-width: 720px; }
-    .vb-paths { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .vb-path { display: flex; flex-direction: column; gap: 10px; padding: 22px 24px; border-radius: 18px; border: 1px solid var(--border); background: var(--bg, var(--color-bg)); }
-    .vb-path--new { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 7%, var(--surface)); }
-    .vb-path-tag { font-size: .74rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
-    .vb-path-num { font-family: var(--font-serif); font-size: clamp(2.2rem, 4vw, 2.8rem); line-height: 1; color: var(--text-primary); }
-    .vb-path-num small { font-family: var(--font-sans); font-size: .95rem; color: var(--text-secondary); margin-left: 4px; }
-    .vb-path-desc { font-size: .95rem; color: var(--text-secondary); line-height: 1.5; flex: 1; }
-    .vb-path { min-width: 0; }
-    /* Пример «абонемент vs обычное пополнение»: одна цифра, общая для всех гостей */
-    .vb-ex { padding: 20px 24px; border-radius: 18px; border: 1px solid var(--accent); background: color-mix(in srgb, var(--accent) 7%, var(--surface)); }
-    .vb-ex-num { font-family: var(--font-serif); font-size: clamp(1.5rem, 3.2vw, 2rem); line-height: 1.2; color: var(--text-primary); margin-bottom: 8px; }
-    .vb-ex-text { font-size: .98rem; color: var(--text-secondary); line-height: 1.55; margin: 0; }
-    .vb-path-tag { text-transform: none; letter-spacing: 0; font-size: 1.02rem; color: var(--text-primary); }
-    .vb-path-desc { flex: 0 1 auto; margin: 0; }
-    /* Главный заголовок: слоган читается первым */
-    .vb-hero--paths .vb-title--big { hyphens: manual; margin-bottom: 18px; line-height: 1.02; font-size: clamp(2.3rem, 5.6vw, 4.2rem); max-width: 15ch; }
-    .vb-title-brand { display: block; font-size: 1.45em; color: var(--accent); letter-spacing: -.01em; line-height: .95; margin-bottom: .08em; }
-    .vb-title-line { display: block; }
-    .vb-hero--paths .vb-lead { font-size: 1.12rem; max-width: 640px; }
-    @media (max-width: 720px) { .vb-hero--paths .vb-title.vb-title--big { font-size: clamp(2rem, 9.4vw, 2.6rem); } .vb-hero--paths .vb-lead { font-size: 1.02rem; } }
-    /* Инфографика «лотосы»: один лотос = одно обычное занятие */
-    .lt { display: block; aspect-ratio: 1; width: 100%; max-width: 30px;
-      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3.5c-2 2.2-3 4.6-3 7.1 0 2.3 1 4.3 3 5.9 2-1.6 3-3.6 3-5.9 0-2.5-1-4.9-3-7.1zM2.5 8.8c.2 4.3 3.4 7.6 8 8.2-1.9-2-2.9-4.3-3-6.8-1.6-1-3.3-1.4-5-1.4zM21.5 8.8c-.2 4.3-3.4 7.6-8 8.2 1.9-2 2.9-4.3 3-6.8 1.6-1 3.3-1.4 5-1.4zM5 19.2h14v1.6H5z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3.5c-2 2.2-3 4.6-3 7.1 0 2.3 1 4.3 3 5.9 2-1.6 3-3.6 3-5.9 0-2.5-1-4.9-3-7.1zM2.5 8.8c.2 4.3 3.4 7.6 8 8.2-1.9-2-2.9-4.3-3-6.8-1.6-1-3.3-1.4-5-1.4zM21.5 8.8c-.2 4.3-3.4 7.6-8 8.2 1.9-2 2.9-4.3 3-6.8 1.6-1 3.3-1.4 5-1.4zM5 19.2h14v1.6H5z'/%3E%3C/svg%3E") center / contain no-repeat;
-      background: linear-gradient(90deg, var(--lt-1) 0 var(--a, 0%), var(--lt-2) var(--a, 0%) var(--b, 0%), var(--lt-0) var(--b, 0%)); }
-    .vb-ex, .vb-scale { --lt-0: color-mix(in srgb, var(--text-secondary) 22%, var(--surface)); --lt-1: color-mix(in srgb, var(--accent) 45%, var(--surface)); --lt-2: var(--accent); }
-    .vb-cmps { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
-    .vb-cmp { min-width: 0; padding: 16px 18px; border-radius: 14px; background: var(--surface); border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--border)); display: flex; flex-direction: column; gap: 12px; }
-    .vb-cmp-title { font-family: var(--font-serif); font-size: 1.15rem; color: var(--text-primary); margin: 0; }
-    .vb-bar-label { display: flex; justify-content: space-between; align-items: center; gap: 8px 12px; flex-wrap: wrap; font-size: .88rem; color: var(--text-secondary); margin: 0 0 6px; }
-    .vb-bar-label strong { color: var(--text-primary); font-weight: 600; }
-    .vb-bar-vals { display: inline-flex; align-items: center; gap: 8px; }
-    .vb-bar-chip { font-style: normal; font-weight: 700; font-size: .74rem; color: #fff; background: var(--accent); padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
-    .vb-lotus { display: grid; grid-template-columns: repeat(10, minmax(0, 30px)); gap: 4px 3px; }
-    .vb-bar-note { font-size: .82rem; color: var(--text-secondary); margin: 10px 0 0; }
-    .vb-scale { margin: 18px 0 6px; max-width: 520px; }
-    .vb-scale-title { font-size: .82rem; font-weight: 600; letter-spacing: .04em; color: var(--text-secondary); margin: 0 0 6px; }
-    .vb-scale-grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; align-items: end; }
-    .vb-scale-grid .lt { grid-row: 2; max-width: 44px; justify-self: center; }
-    .lt--0 { background: var(--lt-0); } .lt--1 { background: var(--lt-1); } .lt--2 { background: var(--lt-2); }
-    .vb-scale-mark { margin: 0 0 4px; font-family: var(--font-serif); font-size: clamp(.95rem, 3.4vw, 1.2rem); color: var(--text-primary); white-space: nowrap; border-left: 2px solid var(--lt-1); padding-left: 6px; line-height: 1.1; }
-    .vb-scale-mark--1 { grid-column: 4 / span 4; grid-row: 1; }
-    .vb-scale-mark--2 { grid-column: 8 / span 3; grid-row: 1; justify-self: end; border-left: 0; border-right: 2px solid var(--accent); padding: 0 6px 0 0; color: var(--accent); font-weight: 600; }
-    .vb-scale-n { margin: 2px 0 0; grid-row: 3; text-align: center; font-size: .78rem; font-weight: 700; color: var(--text-secondary); }
-    @media (max-width: 720px) { .vb-cmps { grid-template-columns: 1fr; } .vb-cmp { padding: 14px; } }
-    .vb-path .btn { align-self: flex-start; margin-top: 4px; white-space: normal; max-width: 100%; }
-    .vb-all { font-size: .9rem; color: var(--text-secondary); line-height: 1.5; }
-    .vb-all strong { color: var(--text-primary); }
-    @media (max-width: 720px) { .vb-hero--paths .vb-title { font-size: clamp(1.7rem, 7.4vw, 2rem); } .vb-paths { grid-template-columns: 1fr; } .vb-path { padding: 18px 20px; } .vb-path .btn { align-self: stretch; justify-content: center; text-align: center; } }
+
+    /* ── Mobile App VIBES View (<= 768px ONLY; desktop 100% untouched) ── */
+    .mob-vibes-app,
+    .mob-vibes-bar { display: none; }
+    @media (max-width: 768px) {
+      .vibes-page { padding-top: 14px; padding-bottom: 120px; }
+      .vb-hero,
+      #why,
+      #gift,
+      #how { display: none; }
+      .mob-vibes-app {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin-bottom: 28px;
+      }
+      .vm-hero-card {
+        text-align: center;
+        padding: 24px 18px 20px;
+        border-radius: 24px;
+        background:
+          radial-gradient(70% 72% at 50% 0%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 72%),
+          radial-gradient(54% 60% at 90% 100%, color-mix(in srgb, #5f8a6a 11%, transparent), transparent 72%),
+          #ffffff;
+        border: 1px solid rgba(111, 95, 140, 0.16);
+        box-shadow: 0 6px 20px rgba(45, 38, 56, 0.04);
+      }
+      .vm-wordmark {
+        display: block;
+        height: 44px;
+        width: auto;
+        margin: 0 auto 10px;
+      }
+      .vm-title {
+        margin: 0;
+        font-family: var(--font-serif);
+        font-size: 1.55rem;
+        font-weight: 400;
+        line-height: 1.14;
+        color: #2d2638;
+        text-wrap: balance;
+      }
+      .vm-sub {
+        margin: 10px auto 0;
+        max-width: 340px;
+        font-size: .86rem;
+        line-height: 1.48;
+        color: #5d5568;
+      }
+      .vm-rate-info {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 12px 14px;
+        border-radius: 16px;
+        background: #f1eef6;
+        border: 1px solid rgba(111, 95, 140, 0.14);
+        color: #4b3f63;
+        font-size: .78rem;
+        line-height: 1.4;
+      }
+      .vm-rate-info .lt {
+        width: 16px;
+        margin-top: 1px;
+      }
+      .vm-rate-info strong {
+        color: #2d2638;
+        font-weight: 700;
+      }
+      .vm-steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+      .vm-step {
+        background: #fff;
+        border: 1px solid rgba(111, 95, 140, 0.14);
+        border-radius: 16px;
+        padding: 12px 10px;
+      }
+      .vm-step-num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: #e7efe4;
+        color: #3a5e3c;
+        font-size: .76rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      .vm-step-t {
+        margin: 0;
+        font-size: .82rem;
+        font-weight: 700;
+        color: #2d2638;
+        line-height: 1.2;
+      }
+      .vm-step-d {
+        margin: 3px 0 0;
+        font-size: .72rem;
+        color: #766e82;
+        line-height: 1.3;
+      }
+      .vm-gift-title {
+        margin: 6px 0 -4px;
+        font-family: var(--font-serif);
+        font-size: 1.4rem;
+        font-weight: 400;
+        color: #2d2638;
+      }
+      .vm-gift-list {
+        background: #fff;
+        border: 1px solid rgba(111, 95, 140, 0.14);
+        border-radius: 20px;
+        overflow: hidden;
+      }
+      .vm-gift-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 13px 14px;
+        border-bottom: 1px solid rgba(111, 95, 140, 0.10);
+      }
+      .vm-gift-row:last-child { border-bottom: none; }
+      .vm-gift-pill {
+        min-width: 52px;
+        height: 28px;
+        padding: 0 10px;
+        border-radius: 999px;
+        background: #e7efe4;
+        color: #3a5e3c;
+        font-size: .8rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .vm-gift-name {
+        margin: 0;
+        font-size: .88rem;
+        font-weight: 700;
+        color: #2d2638;
+        line-height: 1.25;
+      }
+      .vm-gift-desc {
+        margin: 2px 0 0;
+        font-size: .76rem;
+        color: #766e82;
+        line-height: 1.3;
+      }
+      .mob-vibes-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: var(--svs-tabbar-full, 64px);
+        z-index: 88;
+        padding: 10px 16px;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-top: 1px solid rgba(111, 95, 140, 0.15);
+        box-shadow: 0 -4px 16px rgba(45, 38, 56, 0.06);
+      }
+      .vm-bar-title { margin: 0; font-size: .9rem; font-weight: 700; color: #2d2638; }
+      .vm-bar-sub { margin: 2px 0 0; font-size: .74rem; color: #766e82; }
+      .vm-bar-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 42px;
+        padding: 0 22px;
+        border-radius: 999px;
+        background: var(--color-primary, #6f5f8c);
+        color: #fff;
+        font-size: .88rem;
+        font-weight: 600;
+        text-decoration: none;
+        flex-shrink: 0;
+        box-shadow: 0 6px 16px rgba(111, 95, 140, 0.24);
+      }
+    }
   </style>
-  <!-- FAQ для поисковиков: тексты = видимые вопросы «Ещё о VIBES» (EN, без правил) на странице. Цифры — токены %%…%% (tools/prices.py). -->
+  <!-- FAQ для поисковиков: тексты = видимые вопросы «Частые вопросы о VIBES» (EN, без правил) на странице. Цифры — токены %%…%% (tools/prices.py). -->
   <script type="application/ld+json">
 {
     "@context": "https://schema.org",
@@ -280,18 +550,66 @@
     "mainEntity": [
         {
             "@type": "Question",
-            "name": "Gifts for a friend and your birthday",
+            "name": "What are VIBES?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Bring a friend who’s new to the studio and get %%bonus.friend%% gift VIBES. Just tell the administrator. On your birthday, %%bonus.birthday%% gift VIBES are added automatically if your date of birth is saved in your personal account."
+                "text": "VIBES are your personal studio balance for all classes at Soul Vibe Space (%%class%% VIBES per class). A Multi Pass gives you balance for 4, 8, 12 or 20 classes — not an unlimited plan. That way, each class costs less."
             }
         },
         {
             "@type": "Question",
-            "name": "Co-working",
+            "name": "How is a Class Pass different from a standard top-up?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Between classes, co-working is free if you have more than %%class%% VIBES. Otherwise, co-working rates apply."
+                "text": "With a standard top-up at the studio, %%topup%% gives you 1 VIBE, so a class costs %%dropin%%. With a Class Pass or Starter Pack, you get extra VIBES for the same money — saving up to %%MP20.save%% per class."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "How do I buy a Class Pass or top up my balance?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Pick any Class Pass or Starter Pack right here on this page and pay online by card — the VIBES land in your balance straight away. You can also buy a pass or top up by any amount at the studio reception."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Which classes can I use VIBES for, and when are they taken?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "One balance covers all classes on our schedule — yoga, pilates, stretching, sound healing and more (standard class is %%class%% VIBES). We only take VIBES when you arrive at the studio, never when you book."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "When does a Class Pass start, and do VIBES expire?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The validity period of a Class Pass or Starter Pack starts from your first visit, not from the purchase date. VIBES from a pass stay active for its validity period. Gift VIBES never expire."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "How do I get gift VIBES?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Come to 4–9 classes in a calendar month for +10 gift VIBES, or 10+ classes for +20 gift VIBES. They land on the 1st of the next month. Bring a friend who’s new to the studio for %%bonus.friend%% gift VIBES (just tell the administrator). On your birthday, %%bonus.birthday%% gift VIBES land automatically if a date of birth is saved in the personal account."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Can I freeze a Class Pass or cancel a booking?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Request a freeze of up to %%freeze%% days in your personal account. Cancelling a class booking is free — please cancel early so someone else can take the spot."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "What if I don’t have enough VIBES?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Top up your balance at the studio by any amount, or pay for the class at the studio without using VIBES."
             }
         },
         {
@@ -304,18 +622,18 @@
         },
         {
             "@type": "Question",
-            "name": "Do VIBES expire?",
+            "name": "How does free co-working work?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "VIBES from a Class Pass or Starter Pack are valid for its period, which starts from your first visit. Gift VIBES never expire."
+                "text": "Between classes, co-working is free if you have more than %%class%% VIBES. Otherwise, co-working rates apply."
             }
         },
         {
             "@type": "Question",
-            "name": "What if I don’t have enough VIBES?",
+            "name": "Can I share or transfer my Class Pass?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Top up your balance at the studio by any amount or pay for the class at the studio without using VIBES."
+                "text": "A Class Pass is personal and cannot be transferred to another person. To gift classes to someone, choose a gift certificate."
             }
         }
     ]
@@ -346,10 +664,10 @@
 
       <div class="header-actions">
         <a href="https://www.instagram.com/soul.vibe.space_cyprus" target="_blank" rel="noopener" class="icon-btn" aria-label="Instagram">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
         </a>
-        <a href="https://wa.me/35795642888" target="_blank" rel="noopener" class="icon-btn" aria-label="WhatsApp">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <a href="https://wa.me/35795642888" target="_blank" rel="noopener" class="icon-btn header-wa-btn" aria-label="WhatsApp">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-2.99 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.83 2.02.9 2.17.07.15.12.32.02.51-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.23 1.61 1.99 1.11.98 2.04 1.29 2.33 1.43.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
         </a>
         <a href="https://www.tiktok.com/@soul.vibe.space.y" target="_blank" rel="noopener" class="icon-btn" aria-label="TikTok">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.17 8.17 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg>
@@ -357,35 +675,68 @@
         <div class="lang-switcher" aria-label="Language">
           <button class="lang-btn lang-active" data-lang-btn="en" onclick="SVS_I18N.setLang('en')" aria-pressed="true" title="English">EN</button>
           <button class="lang-btn" data-lang-btn="ru" onclick="SVS_I18N.setLang('ru')" aria-pressed="false" title="Русский">RU</button>
-          <button class="lang-btn" data-lang-btn="el" onclick="SVS_I18N.setLang('el')" aria-pressed="false" title="Ελληνικά">EL</button>
+          <!-- EL paused; translations preserved in i18n.js -->
         </div>
-        <a href="/schedule" onclick="if(window.ClassModal){event.preventDefault();ClassModal.open(null,null,null)}" class="btn btn-primary btn-sm" data-i18n="btn_book_now">Book a class</a>
+        <a href="/schedule" class="btn btn-primary btn-sm" data-i18n="btn_book_now">Book a class</a>
         <a href="/account" class="btn btn-outline btn-sm" id="headerAccountBtn" aria-label="My Account">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.25" r="3.75"/><path d="M4.5 20c1.1-3.5 3.9-5.25 7.5-5.25s6.4 1.75 7.5 5.25"/></svg>
           <span id="headerAccountLabel" data-i18n="nav_signin">Sign In</span>
         </a>
         <button class="mobile-signin-btn" id="mobileSignInBtn" aria-label="Sign In" onclick="event.preventDefault();if(window.getToken&&window.isTokenValid&&window.isTokenValid(window.getToken())){window.location.href='/account';}else if(typeof AuthModal!=='undefined'){AuthModal.open('login');}else{window.location.href='/account';}">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.25" r="3.75"/><path d="M4.5 20c1.1-3.5 3.9-5.25 7.5-5.25s6.4 1.75 7.5 5.25"/></svg>
         </button>
         <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <svg class="menu-ico-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <svg class="menu-ico-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
     </div>
 
     <div class="mobile-nav" id="mobileNav" aria-hidden="true">
-      <a href="/classes" class="mobile-nav-link" data-i18n="nav_classes">Classes</a>
-      <a href="/schedule" class="mobile-nav-link" data-i18n="nav_schedule">Schedule</a>
-      <a href="/pricing" class="mobile-nav-link" data-i18n="nav_pricing">Pricing</a>
-      <a aria-current="page" href="/vibes" class="mobile-nav-link active" data-i18n="nav_vibes">VIBES</a>
-      <a href="/gift-certificates" class="mobile-nav-link" data-i18n="nav_gift">Gift Certificates</a>
-      <a href="/about" class="mobile-nav-link" data-i18n="nav_about">About</a>
-      <a href="/rental" class="mobile-nav-link" data-i18n="nav_rent">Rental &amp; Coworking</a>
-      <a href="/contact" class="mobile-nav-link" data-i18n="nav_contact">Contact</a>
-      <a href="/reviews" class="mobile-nav-link" data-i18n="nav_reviews">Reviews</a>
-      <a href="/account" class="mobile-nav-link" data-i18n="nav_account">My Account</a>
-      <a href="https://www.instagram.com/soul.vibe.space_cyprus" class="mobile-nav-link mobile-nav-link--ext" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.tiktok.com/@soul.vibe.space.y" class="mobile-nav-link mobile-nav-link--ext" target="_blank" rel="noopener">TikTok</a>
+      <nav class="mobile-nav-group mobile-nav-group--main" aria-label="Menu">
+        <a href="/schedule" class="mobile-nav-link" data-i18n="nav_schedule">Schedule</a>
+        <a href="/classes" class="mobile-nav-link" data-i18n="nav_classes">Classes</a>
+        <a href="/pricing" class="mobile-nav-link" data-i18n="nav_passes">Class Passes</a>
+        <a aria-current="page" href="/vibes" class="mobile-nav-link active" data-i18n="nav_vibes">VIBES</a>
+      </nav>
+      <p class="mobile-nav-label" id="mobileNavStudio" data-i18n="nav_group_studio">Studio</p>
+      <nav class="mobile-nav-group mobile-nav-group--studio" aria-labelledby="mobileNavStudio">
+        <a href="/schedule?cat=yogaday" class="mobile-nav-link mobile-nav-link--featured">
+          <svg class="mobile-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <span class="mobile-nav-text">Open Yoga Day</span>
+          <span class="mobile-nav-badge">13.12</span>
+        </a>
+        <a href="/gift-certificates" class="mobile-nav-link">
+          <svg class="mobile-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+          <span class="mobile-nav-text" data-i18n="footer_gift">Gift Certificates</span>
+        </a>
+        <a href="/rental" class="mobile-nav-link">
+          <svg class="mobile-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></svg>
+          <span class="mobile-nav-text" data-i18n="nav_rent">Rental &amp; Coworking</span>
+        </a>
+        <a href="/about" class="mobile-nav-link">
+          <svg class="mobile-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span class="mobile-nav-text" data-i18n="nav_about">About</span>
+        </a>
+        <a href="/reviews" class="mobile-nav-link">
+          <svg class="mobile-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span class="mobile-nav-text" data-i18n="nav_reviews">Reviews</span>
+          <span class="mobile-nav-meta">5.0</span>
+        </a>
+        <a href="/contact" class="mobile-nav-link">
+          <svg class="mobile-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span class="mobile-nav-text" data-i18n="nav_contact">Contact</span>
+        </a>
+        <a href="/contact#faq" class="mobile-nav-link">
+          <svg class="mobile-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span class="mobile-nav-text" data-i18n="nav_faq">FAQ</span>
+        </a>
+      </nav>
+      <div class="mobile-nav-social">
+        <a href="https://www.instagram.com/soul.vibe.space_cyprus" class="mobile-nav-pill" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.25" cy="6.75" r="0.6" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a>
+        <a href="https://www.tiktok.com/@soul.vibe.space.y" class="mobile-nav-pill" target="_blank" rel="noopener" aria-label="TikTok"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.17 8.17 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg><span>TikTok</span></a>
+        <a href="https://wa.me/35795642888" class="mobile-nav-pill" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.75a8.5 8.5 0 0 1-12.4 7.55L3.5 20.5l1.25-4.4A8.5 8.5 0 1 1 20.5 11.75z"/></svg><span>WhatsApp</span></a>
+      </div>
     </div>
   </header>
 
@@ -393,124 +744,363 @@
   <main class="vibes-page">
     <div class="container">
 
-      <!-- ── HERO: у каждого гостя есть баланс; абонемент — выгодное пополнение ── -->
-      <section class="vb-hero vb-hero--paths" aria-labelledby="vbTitle">
-        <div class="vb-hero-text">
-          <h1 class="vb-title vb-title--big" id="vbTitle"><span class="vb-title-brand">VIBES.</span> <span class="vb-title-line" data-i18n="vb_h1">Make more room for practice.</span></h1>
-          <p class="vb-lead" data-i18n="vb_lead">When practice becomes part of your week, VIBES make it better value. Buy a Class Pass and VIBES are added to your balance automatically. Use them for any class or practice at the studio. Regular visits and taking part in studio life earn you extra gift VIBES too.</p>
+      <!-- Mobile-only app VIBES overview (<= 768px; desktop untouched) -->
+      <section class="mob-vibes-app" aria-label="VIBES studio balance">
+        <div class="vm-hero-card">
+          <img class="vm-wordmark" src="images/vibes-wordmark.svg" alt="VIBES" width="882" height="240" decoding="async" />
+          <h2 class="vm-title" data-i18n="vb_h1">Your balance for classes.</h2>
+          <p class="vm-sub" data-i18n="vb_lead">One simple studio balance for every class you love — so you practise freely, get gift classes along the way, and enjoy Soul Vibe Space at your own pace.</p>
         </div>
-        <div class="vb-ex">
-          <p class="vb-ex-num" data-i18n="vb_ex_title">More VIBES for the same amount</p>
-          <!-- Инфографика: одна и та же сумма; лотос = обычное занятие. Цифры — токены цен, лотосы рисует скрипт ниже. -->
-          <div class="vb-cmps">
-            <div class="vb-cmp">
-              <p class="vb-cmp-title" data-i18n="vb_cmp8_title">Class Pass for %%MP8.classes%% classes</p>
-              <div class="vb-cmp-row">
-                <p class="vb-bar-label"><span data-i18n="vb_bar_topup">Standard top-up</span><strong>%%MP8.topup_vibes%% VIBES</strong></p>
-                <div class="vb-lotus" aria-hidden="true" data-base="%%MP8.topup_vibes%%" data-have="%%MP8.topup_vibes%%" data-of="%%MP8.vibes%%" data-class="%%class%%"></div>
-              </div>
-              <div class="vb-cmp-row">
-                <p class="vb-bar-label"><span data-i18n="vb_bar_pass">With a Class Pass</span><span class="vb-bar-vals"><strong>%%MP8.vibes%% VIBES</strong><em class="vb-bar-chip">+%%MP8.extra_vibes%% VIBES</em></span></p>
-                <div class="vb-lotus" aria-hidden="true" data-base="%%MP8.topup_vibes%%" data-have="%%MP8.vibes%%" data-of="%%MP8.vibes%%" data-class="%%class%%"></div>
-              </div>
-            </div>
-            <div class="vb-cmp">
-              <p class="vb-cmp-title" data-i18n="vb_cmp20_title">Class Pass for %%MP20.classes%% classes</p>
-              <div class="vb-cmp-row">
-                <p class="vb-bar-label"><span data-i18n="vb_bar_topup">Standard top-up</span><strong>%%MP20.topup_vibes%% VIBES</strong></p>
-                <div class="vb-lotus" aria-hidden="true" data-base="%%MP20.topup_vibes%%" data-have="%%MP20.topup_vibes%%" data-of="%%MP20.vibes%%" data-class="%%class%%"></div>
-              </div>
-              <div class="vb-cmp-row">
-                <p class="vb-bar-label"><span data-i18n="vb_bar_pass">With a Class Pass</span><span class="vb-bar-vals"><strong>%%MP20.vibes%% VIBES</strong><em class="vb-bar-chip">+%%MP20.extra_vibes%% VIBES</em></span></p>
-                <div class="vb-lotus" aria-hidden="true" data-base="%%MP20.topup_vibes%%" data-have="%%MP20.vibes%%" data-of="%%MP20.vibes%%" data-class="%%class%%"></div>
-              </div>
-            </div>
+        <div class="vm-steps">
+          <div class="vm-step">
+            <span class="vm-step-num">1</span>
+            <p class="vm-step-t" data-i18n="vm_s1_t">Top up</p>
+            <p class="vm-step-d" data-i18n="vm_s1_d">with a pass</p>
           </div>
-          <p class="vb-bar-note" data-i18n="vb_bar_note">One lotus = one regular class (%%class%% VIBES).</p>
+          <div class="vm-step">
+            <span class="vm-step-num">2</span>
+            <p class="vm-step-t" data-i18n="vm_s2_t">Book</p>
+            <p class="vm-step-d" data-i18n="vm_s2_d">20 VIBES / class</p>
+          </div>
+          <div class="vm-step">
+            <span class="vm-step-num">3</span>
+            <p class="vm-step-t" data-i18n="vm_s3_t">Earn</p>
+            <p class="vm-step-d" data-i18n="vm_s3_d">studio perks</p>
+          </div>
         </div>
-        <div class="vb-paths">
-          <div class="vb-path">
-            <p class="vb-path-tag" data-i18n="vb_reg_q">Already practise with us?</p>
-            <a href="/pricing#multi-pass" class="btn btn-primary" data-i18n="vb_cta_pass">Choose a Class Pass</a>
+        <h3 class="vm-gift-title" data-i18n="vm_gift_title">Gift VIBES</h3>
+        <div class="vm-gift-list">
+          <div class="vm-gift-row">
+            <span class="vm-gift-pill">+10</span>
+            <div>
+              <p class="vm-gift-name" data-i18n="vm_g1_t">4+ visits a month</p>
+              <p class="vm-gift-desc" data-i18n="vm_g1_d">Activity bonus, credited on the 1st</p>
+            </div>
           </div>
-          <div class="vb-path">
-            <p class="vb-path-tag" data-i18n="vb_new_q">New here?</p>
-            <a href="/pricing#starter-pack" class="btn btn-primary" data-i18n="vb_cta_starter">Explore the Starter Pack</a>
-            <p class="vb-path-desc" data-i18n="vb_new_note">This one-time offer for new guests also adds VIBES to your balance automatically.</p>
+          <div class="vm-gift-row">
+            <span class="vm-gift-pill">+10</span>
+            <div>
+              <p class="vm-gift-name" data-i18n="vm_g2_t">On your birthday</p>
+              <p class="vm-gift-desc" data-i18n="vm_g2_d">A gift from the studio</p>
+            </div>
           </div>
+          <div class="vm-gift-row">
+            <span class="vm-gift-pill">+5</span>
+            <div>
+              <p class="vm-gift-name" data-i18n="vm_g3_t">Review on our website</p>
+              <p class="vm-gift-desc" data-i18n="vm_g3_d">On our website only</p>
+            </div>
+          </div>
+          <div class="vm-gift-row">
+            <span class="vm-gift-pill">20+</span>
+            <div>
+              <p class="vm-gift-name" data-i18n="vm_g4_t">Free coworking</p>
+              <p class="vm-gift-desc" data-i18n="vm_g4_d">With 20+ VIBES on your balance</p>
+            </div>
+          </div>
+        </div>
+        <div class="vm-rate-info">
+          <span class="lt lt--2" aria-hidden="true"></span>
+          <span><strong>%%class%% VIBES</strong> <span data-i18n="vm_rate_left">= 1 class</span> · <strong>€1 = 1 VIBE</strong>, <span data-i18n="vm_rate_right">and a Class Pass gives you extra VIBES for the same price</span></span>
         </div>
       </section>
 
-      <!-- ── VIBES В ПОДАРОК ЗА РЕГУЛЯРНОСТЬ ── -->
-      <!-- Бонус за активность: выпускать вместе с логикой начисления (первое — 1 декабря). -->
+      <!-- ── HERO: компактный, сразу раскрывает суть VIBES ── -->
+      <section class="vb-hero" aria-labelledby="vbTitle">
+        <div class="vb-hero-grid">
+          <div class="vb-hero-inner">
+            <p class="vb-pill"><span class="lt lt--2" aria-hidden="true"></span><span>%%class%% VIBES = <span data-i18n="vb_formula">1 class</span></span></p>
+            <h1 class="vb-title" id="vbTitle">
+              <img class="vb-wordmark" src="images/vibes-wordmark.svg" alt="VIBES" width="882" height="240" decoding="async" />
+              <span class="vb-title-line" data-i18n="vb_h1">Your balance for classes.</span>
+            </h1>
+            <p class="vb-lead" data-i18n="vb_lead">One simple studio balance for every class you love — so you practise freely, get gift classes along the way, and enjoy Soul Vibe Space at your own pace.</p>
+            <div class="vb-cta">
+              <a href="#passes" class="btn btn-primary" data-i18n="vb_cta_pass">Top up VIBES</a>
+              <a href="/account" class="vb-link-ghost" data-i18n="vb_cta_mybal">My balance →</a>
+            </div>
+          </div>
+          <aside class="vb-hero-card" aria-label="How VIBES works">
+            <div class="vb-hero-card-head">
+              <p class="vb-hero-card-title" data-i18n="vb_desk_card_title">How VIBES works</p>
+              <span class="vb-hero-card-rate">€1 = 1 VIBE</span>
+            </div>
+            <ul class="vb-hero-facts">
+              <li>
+                <span class="vb-hero-fact-ico" aria-hidden="true"><span class="lt lt--sage"></span></span>
+                <span>
+                  <strong class="vb-hero-fact-t" data-i18n="vb_desk_b1_t">Up to +%%MP20.extra_vibes%% gift VIBES</strong>
+                  <span class="vb-hero-fact-d" data-i18n="vb_desk_b1_d">With a Multi Pass — from %%MP20.per%% a class instead of %%dropin%%</span>
+                </span>
+              </li>
+              <li>
+                <span class="vb-hero-fact-ico" aria-hidden="true"><span class="lt lt--2"></span></span>
+                <span>
+                  <strong class="vb-hero-fact-t" data-i18n="vb_desk_b2_t">Monthly activity bonus</strong>
+                  <span class="vb-hero-fact-d" data-i18n="vb_desk_b2_d">+10 or +20 VIBES on the 1st of the month — never expire</span>
+                </span>
+              </li>
+              <li>
+                <span class="vb-hero-fact-ico" aria-hidden="true"><span class="lt lt--2"></span></span>
+                <span>
+                  <strong class="vb-hero-fact-t" data-i18n="vb_desk_b3_t">Flexible &amp; more than classes</strong>
+                  <span class="vb-hero-fact-d" data-i18n="vb_desk_b3_d">Freeze up to %%freeze%% days + free coworking with 20+ VIBES</span>
+                </span>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ── ПОЧЕМУ С VIBES ВЫГОДНЕЕ: 4 главных преимущества системы ── -->
+      <section class="vb-section" id="why" aria-labelledby="vbWhyTitle">
+        <div class="vb-section-head">
+          <h2 class="vb-h2" id="vbWhyTitle" data-i18n="vb_why_title">Why practise with VIBES</h2>
+          <p class="vb-sub" data-i18n="vb_why_sub">More classes for the same money, monthly gifts that never expire, and total freedom over your schedule.</p>
+        </div>
+        <div class="vb-why-grid">
+          <article class="vb-why-card">
+            <span class="vb-why-kpi vb-why-kpi--sage"><span class="lt lt--sage" aria-hidden="true"></span><span data-i18n="vb_w1_k">Up to %%MP20.save%% off</span></span>
+            <h3 class="vb-why-title" data-i18n="vb_w1_t">Extra VIBES included</h3>
+            <p class="vb-why-desc" data-i18n="vb_w1_d">Top up with a Multi Pass to get up to +%%MP20.extra_vibes%% gift VIBES — from %%MP20.per%% a class instead of %%dropin%%.</p>
+          </article>
+          <article class="vb-why-card">
+            <span class="vb-why-kpi"><span class="lt lt--2" aria-hidden="true"></span><span data-i18n="vb_w2_k">+20 VIBES / mo</span></span>
+            <h3 class="vb-why-title" data-i18n="vb_w2_t">Monthly gift VIBES</h3>
+            <p class="vb-why-desc" data-i18n="vb_w2_d">Visit 4+ times in a month and get +10 or +20 VIBES on the 1st — they never expire.</p>
+          </article>
+          <article class="vb-why-card">
+            <span class="vb-why-kpi"><span class="lt lt--2" aria-hidden="true"></span><span data-i18n="vb_w3_k">%%freeze%%-day freeze</span></span>
+            <h3 class="vb-why-title" data-i18n="vb_w3_t">At your own pace</h3>
+            <p class="vb-why-desc" data-i18n="vb_w3_d">Starts on your first visit, freeze anytime in your account, and VIBES are only taken when you arrive.</p>
+          </article>
+          <article class="vb-why-card">
+            <span class="vb-why-kpi vb-why-kpi--sage"><span class="lt lt--sage" aria-hidden="true"></span><span data-i18n="vb_w4_k">20+ VIBES</span></span>
+            <h3 class="vb-why-title" data-i18n="vb_w4_t">More than classes</h3>
+            <p class="vb-why-desc" data-i18n="vb_w4_d">Free co-working between sessions, +%%bonus.birthday%% VIBES on your birthday, +%%bonus.friend%% VIBES for bringing a friend and +%%bonus.review%% VIBES for an honest review on our website.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ── ПОПОЛНЕНИЕ БАЛАНСА VIBES: .vp-card + .vp-code → buy-online.js добавляет «Купить онлайн» ── -->
+      <section class="vb-section" id="passes" aria-labelledby="vbPassesTitle">
+        <div class="vb-section-head">
+          <h2 class="vb-h2" id="vbPassesTitle" data-i18n="vb_passes_title">Top up your VIBES balance</h2>
+          <p class="vb-sub" data-i18n="vb_passes_sub">Standard top-up is €1 = 1 VIBE. With a Multi Pass, the same money gives you extra VIBES.</p>
+        </div>
+        <div class="vbp-grid vbp-grid--4">
+          <article class="vbp-card vp-card">
+            <div class="vbp-badge-row"></div>
+            <div class="vbp-head-row">
+              <span class="vp-code" data-code="MP4">Multi Pass 4</span>
+              <span class="vbp-cls" data-i18n="vb_cls_4_short">4 classes</span>
+            </div>
+            <div class="vbp-vibes-row">
+              <span class="vbp-vibes-num">%%MP4.vibes%% VIBES</span>
+              <span class="vbp-gift-pill">+%%MP4.extra_vibes%% <span data-i18n="vb_gift_short">gift</span></span>
+            </div>
+            <div class="vbp-lotus-box">
+              <div class="vb-lotus" aria-hidden="true" data-base="%%MP4.topup_vibes%%" data-have="%%MP4.vibes%%" data-of="%%MP4.vibes%%" data-class="%%class%%"></div>
+            </div>
+            <div class="vbp-bottom">
+              <div class="vbp-price-line">
+                <span class="vbp-price-val" data-price="MP4.price">%%MP4.price%%</span>
+                <span class="vbp-save">−%%MP4.save%%</span>
+              </div>
+              <p class="vbp-per"><strong data-price="MP4.per">%%MP4.per%%</strong> <span data-i18n="vb_per_short">/ class</span> <s data-price="dropin">%%dropin%%</s></p>
+              <p class="vbp-days">%%MP4.days%% <span data-i18n="vb_days_short">days from 1st visit</span></p>
+            </div>
+          </article>
+
+          <article class="vbp-card vp-card vbp-card--popular">
+            <div class="vbp-badge-row">
+              <span class="vbp-badge vbp-badge--pop" data-i18n="pv_badge_popular">Most popular</span>
+            </div>
+            <div class="vbp-head-row">
+              <span class="vp-code" data-code="MP8">Multi Pass 8</span>
+              <span class="vbp-cls" data-i18n="vb_cls_8_short">8 classes</span>
+            </div>
+            <div class="vbp-vibes-row">
+              <span class="vbp-vibes-num">%%MP8.vibes%% VIBES</span>
+              <span class="vbp-gift-pill">+%%MP8.extra_vibes%% <span data-i18n="vb_gift_short">gift</span></span>
+            </div>
+            <div class="vbp-lotus-box">
+              <div class="vb-lotus" aria-hidden="true" data-base="%%MP8.topup_vibes%%" data-have="%%MP8.vibes%%" data-of="%%MP8.vibes%%" data-class="%%class%%"></div>
+            </div>
+            <div class="vbp-bottom">
+              <div class="vbp-price-line">
+                <span class="vbp-price-val" data-price="MP8.price">%%MP8.price%%</span>
+                <span class="vbp-save">−%%MP8.save%%</span>
+              </div>
+              <p class="vbp-per"><strong data-price="MP8.per">%%MP8.per%%</strong> <span data-i18n="vb_per_short">/ class</span> <s data-price="dropin">%%dropin%%</s></p>
+              <p class="vbp-days">%%MP8.days%% <span data-i18n="vb_days_short">days from 1st visit</span></p>
+            </div>
+          </article>
+
+          <article class="vbp-card vp-card">
+            <div class="vbp-badge-row"></div>
+            <div class="vbp-head-row">
+              <span class="vp-code" data-code="MP12">Multi Pass 12</span>
+              <span class="vbp-cls" data-i18n="vb_cls_12_short">12 classes</span>
+            </div>
+            <div class="vbp-vibes-row">
+              <span class="vbp-vibes-num">%%MP12.vibes%% VIBES</span>
+              <span class="vbp-gift-pill">+%%MP12.extra_vibes%% <span data-i18n="vb_gift_short">gift</span></span>
+            </div>
+            <div class="vbp-lotus-box">
+              <div class="vb-lotus vb-lotus--dense" aria-hidden="true" data-base="%%MP12.topup_vibes%%" data-have="%%MP12.vibes%%" data-of="%%MP12.vibes%%" data-class="%%class%%"></div>
+            </div>
+            <div class="vbp-bottom">
+              <div class="vbp-price-line">
+                <span class="vbp-price-val" data-price="MP12.price">%%MP12.price%%</span>
+                <span class="vbp-save">−%%MP12.save%%</span>
+              </div>
+              <p class="vbp-per"><strong data-price="MP12.per">%%MP12.per%%</strong> <span data-i18n="vb_per_short">/ class</span> <s data-price="dropin">%%dropin%%</s></p>
+              <p class="vbp-days">%%MP12.days%% <span data-i18n="vb_days_short">days from 1st visit</span></p>
+            </div>
+          </article>
+
+          <article class="vbp-card vp-card vbp-card--best">
+            <div class="vbp-badge-row">
+              <span class="vbp-badge vbp-badge--sage" data-i18n="vb_badge_best">Best value</span>
+            </div>
+            <div class="vbp-head-row">
+              <span class="vp-code" data-code="MP20">Multi Pass 20</span>
+              <span class="vbp-cls" data-i18n="vb_cls_20_short">20 classes</span>
+            </div>
+            <div class="vbp-vibes-row">
+              <span class="vbp-vibes-num">%%MP20.vibes%% VIBES</span>
+              <span class="vbp-gift-pill">+%%MP20.extra_vibes%% <span data-i18n="vb_gift_short">gift</span></span>
+            </div>
+            <div class="vbp-lotus-box">
+              <div class="vb-lotus vb-lotus--dense" aria-hidden="true" data-base="%%MP20.topup_vibes%%" data-have="%%MP20.vibes%%" data-of="%%MP20.vibes%%" data-class="%%class%%"></div>
+            </div>
+            <div class="vbp-bottom">
+              <div class="vbp-price-line">
+                <span class="vbp-price-val" data-price="MP20.price">%%MP20.price%%</span>
+                <span class="vbp-save">−%%MP20.save%%</span>
+              </div>
+              <p class="vbp-per"><strong data-price="MP20.per">%%MP20.per%%</strong> <span data-i18n="vb_per_short">/ class</span> <s data-price="dropin">%%dropin%%</s></p>
+              <p class="vbp-days">%%MP20.days%% <span data-i18n="vb_days_short">days from 1st visit</span></p>
+            </div>
+          </article>
+        </div>
+        <div class="vb-legend">
+          <span class="vb-legend-item"><span class="lt lt--1" aria-hidden="true"></span><span data-i18n="vb_bar_note">One lotus = one class (%%class%% VIBES)</span></span>
+          <span class="vb-legend-item"><span class="lt lt--2" aria-hidden="true"></span><span data-i18n="vb_legend_gift">Bright lotuses = extra gift VIBES</span></span>
+        </div>
+      </section>
+
+      <!-- ── VIBES В ПОДАРОК ЗА РЕГУЛЯРНОСТЬ + ШКАЛА ЛОТОСОВ ── -->
       <section class="vb-section" id="gift" aria-labelledby="vbGiftTitle">
-        <h2 class="vb-h2" id="vbGiftTitle" data-i18n="vb_gift_title">Your practice earns you gift VIBES</h2>
-        <p class="vb-sub" data-i18n="vb_gift_sub">What counts here is how many times you come to class in a calendar month, not which pass you buy.</p>
-        <!-- Инфографика: 10 лотосов = посещения за месяц; с 4-го +10 VIBES, с 10-го +20 VIBES всего -->
-        <div class="vb-scale">
-          <p class="vb-scale-title" data-i18n="vb_scale_title">Visits in a calendar month</p>
-          <div class="vb-scale-grid" aria-hidden="true">
-            <p class="vb-scale-mark vb-scale-mark--1">+10 VIBES</p>
-            <p class="vb-scale-mark vb-scale-mark--2">+20 VIBES</p>
-            <span class="lt lt--0"></span><span class="lt lt--0"></span><span class="lt lt--0"></span><span class="lt lt--1"></span><span class="lt lt--1"></span><span class="lt lt--1"></span><span class="lt lt--1"></span><span class="lt lt--1"></span><span class="lt lt--1"></span><span class="lt lt--2"></span>
-            <p class="vb-scale-n" style="grid-column:1">1</p><p class="vb-scale-n" style="grid-column:4">4</p><p class="vb-scale-n" style="grid-column:10">10+</p>
+        <div class="vb-gift-banner">
+          <div>
+            <h2 class="vb-h2" id="vbGiftTitle" data-i18n="vb_gift_title">Practise regularly, get gift VIBES</h2>
+            <p class="vb-sub" data-i18n="vb_gift_sub">Credited automatically on the 1st of every month — and they never expire.</p>
+          </div>
+          <div class="vb-gift-tiers">
+            <div class="vb-tier">
+              <strong class="vb-tier-num">+10 VIBES</strong>
+              <span class="vb-tier-lbl" data-i18n="vb_tier_1">4–9 visits / month</span>
+            </div>
+            <div class="vb-tier vb-tier--top">
+              <strong class="vb-tier-num">+20 VIBES</strong>
+              <span class="vb-tier-lbl" data-i18n="vb_tier_2">10+ visits / month</span>
+            </div>
+          </div>
+          <div class="vb-scale" aria-hidden="true">
+            <div class="vb-scale-grid">
+              <span class="lt lt--0"></span><span class="lt lt--0"></span><span class="lt lt--0"></span>
+              <span class="lt lt--1"></span><span class="lt lt--1"></span><span class="lt lt--1"></span><span class="lt lt--1"></span><span class="lt lt--1"></span><span class="lt lt--1"></span>
+              <span class="lt lt--2"></span>
+              <span class="vb-scale-n" style="grid-column:1">1</span>
+              <span class="vb-scale-n vb-scale-n--hi" style="grid-column:4">4 (+10)</span>
+              <span class="vb-scale-n vb-scale-n--hi" style="grid-column:10">10+ (+20)</span>
+            </div>
+          </div>
+          <p class="vb-gift-perks" data-i18n="vb_gift_perks">Also: <strong>+%%bonus.birthday%% VIBES</strong> on your birthday · <strong>+%%bonus.friend%% VIBES</strong> when you bring a friend · <strong>+%%bonus.review%% VIBES</strong> for an honest review on our website · <strong>Free co-working</strong> with 20+ VIBES.</p>
+        </div>
+      </section>
+
+      <!-- ── СТАРТЕР ПАК: один раз для новых гостей ── -->
+      <section class="vb-section" id="starter" aria-labelledby="vbStarterTitle">
+        <div class="vb-starter-wrap">
+          <div class="vb-section-head">
+            <h2 class="vb-h2" id="vbStarterTitle" data-i18n="vb_starter_title">New to Soul Vibe Space?</h2>
+            <p class="vb-sub" data-i18n="vb_starter_sub">Try the studio with a Starter Pack — one-time welcome offer from %%SP2.per%% a class.</p>
+          </div>
+          <div class="vbp-grid vbp-grid--3">
+            <article class="vbp-card vp-card">
+              <div class="vbp-head-row">
+                <span class="vp-code" data-code="SP1">Starter Pack 1</span>
+                <span class="vbp-cls" data-i18n="vb_cls_1_short">1 class</span>
+              </div>
+              <div class="vbp-vibes-row">
+                <span class="vbp-vibes-num">%%SP1.vibes%% VIBES</span>
+                <span class="vbp-gift-pill">+%%SP1.extra_vibes%% <span data-i18n="vb_gift_short">gift</span></span>
+              </div>
+              <div class="vbp-lotus-box">
+                <div class="vb-lotus" aria-hidden="true" data-base="%%SP1.topup_vibes%%" data-have="%%SP1.vibes%%" data-of="%%SP1.vibes%%" data-class="%%class%%"></div>
+              </div>
+              <div class="vbp-bottom">
+                <div class="vbp-price-line">
+                  <span class="vbp-price-val" data-price="SP1.price">%%SP1.price%%</span>
+                  <span class="vbp-save">−%%SP1.save%%</span>
+                </div>
+                <p class="vbp-per"><strong data-price="SP1.per">%%SP1.per%%</strong> <span data-i18n="vb_per_short">/ class</span> <s data-price="dropin">%%dropin%%</s></p>
+                <p class="vbp-days">%%SP1.days%% <span data-i18n="vb_days_short">days from 1st visit</span></p>
+              </div>
+            </article>
+
+            <article class="vbp-card vp-card vbp-card--best">
+              <div class="vbp-head-row">
+                <span class="vp-code" data-code="SP2">Starter Pack 2</span>
+                <span class="vbp-cls" data-i18n="vb_cls_2_short">2 classes</span>
+              </div>
+              <div class="vbp-vibes-row">
+                <span class="vbp-vibes-num">%%SP2.vibes%% VIBES</span>
+                <span class="vbp-gift-pill">+%%SP2.extra_vibes%% <span data-i18n="vb_gift_short">gift</span></span>
+              </div>
+              <div class="vbp-lotus-box">
+                <div class="vb-lotus" aria-hidden="true" data-base="%%SP2.topup_vibes%%" data-have="%%SP2.vibes%%" data-of="%%SP2.vibes%%" data-class="%%class%%"></div>
+              </div>
+              <div class="vbp-bottom">
+                <div class="vbp-price-line">
+                  <span class="vbp-price-val" data-price="SP2.price">%%SP2.price%%</span>
+                  <span class="vbp-save">−%%SP2.save%%</span>
+                </div>
+                <p class="vbp-per"><strong data-price="SP2.per">%%SP2.per%%</strong> <span data-i18n="vb_per_short">/ class</span> <s data-price="dropin">%%dropin%%</s></p>
+                <p class="vbp-days">%%SP2.days%% <span data-i18n="vb_days_short">days from 1st visit</span></p>
+              </div>
+            </article>
+
+            <article class="vbp-card vp-card">
+              <div class="vbp-head-row">
+                <span class="vp-code" data-code="SP4">Starter Pack 4</span>
+                <span class="vbp-cls" data-i18n="vb_cls_4_short">4 classes</span>
+              </div>
+              <div class="vbp-vibes-row">
+                <span class="vbp-vibes-num">%%SP4.vibes%% VIBES</span>
+                <span class="vbp-gift-pill">+%%SP4.extra_vibes%% <span data-i18n="vb_gift_short">gift</span></span>
+              </div>
+              <div class="vbp-lotus-box">
+                <div class="vb-lotus" aria-hidden="true" data-base="%%SP4.topup_vibes%%" data-have="%%SP4.vibes%%" data-of="%%SP4.vibes%%" data-class="%%class%%"></div>
+              </div>
+              <div class="vbp-bottom">
+                <div class="vbp-price-line">
+                  <span class="vbp-price-val" data-price="SP4.price">%%SP4.price%%</span>
+                  <span class="vbp-save">−%%SP4.save%%</span>
+                </div>
+                <p class="vbp-per"><strong data-price="SP4.per">%%SP4.per%%</strong> <span data-i18n="vb_per_short">/ class</span> <s data-price="dropin">%%dropin%%</s></p>
+                <p class="vbp-days">%%SP4.days%% <span data-i18n="vb_days_short">days from 1st visit</span></p>
+              </div>
+            </article>
           </div>
         </div>
-        <p class="vb-howget" data-i18n="vb_gift_how">Your gift appears automatically on the first day of the following month. Gift VIBES never expire.</p>
       </section>
 
-      <!-- ── КАК ПОЛЬЗОВАТЬСЯ БАЛАНСОМ ── -->
-      <section class="vb-section" id="how" aria-labelledby="vbHowTitle">
-        <h2 class="vb-h2" id="vbHowTitle" data-i18n="vb_use_title">Using your balance</h2>
-        <p class="vb-sub" data-i18n="vb_use_text">Book as usual. We deduct %%class%% VIBES for a regular class when you attend, not when you book. Special events are priced separately.</p>
-        <div class="vb-cta">
-          <a href="/account" class="btn btn-primary" data-i18n="vb_cta_balance">View my balance</a>
-          <a href="/schedule" class="btn btn-outline" data-i18n="vb_cta_find">Find a class</a>
-        </div>
-      </section>
-
-      <!-- ── ЕЩЁ О VIBES ── -->
-      <section class="vb-section" id="faq" aria-labelledby="vbFaqTitle">
-        <h2 class="vb-h2" id="vbFaqTitle" data-i18n="vb_faq_title">More about VIBES</h2>
-        <div class="vp-faq">
-          <details>
-            <summary data-i18n="vb_more_gifts_q">Gifts for a friend and your birthday</summary>
-            <div class="vp-faq-a" data-i18n="vb_more_gifts_a">Bring a friend who’s new to the studio and get %%bonus.friend%% gift VIBES. Just tell the administrator. On your birthday, %%bonus.birthday%% gift VIBES are added automatically if your date of birth is saved in your <a href="/account">personal account</a>.</div>
-          </details>
-          <details>
-            <summary data-i18n="vb_more_cowork_q">Co-working</summary>
-            <div class="vp-faq-a" data-i18n="vb_more_cowork_a">Between classes, co-working is free if you have more than %%class%% VIBES. Otherwise, <a href="/rental#coworking">co-working rates</a> apply.</div>
-          </details>
-          <details>
-            <summary data-i18n="vb_faq6_q">Where can I see my balance?</summary>
-            <div class="vp-faq-a" data-i18n="vb_faq6_a">In your <a href="/account">personal account</a>: current VIBES balance, your Class Passes with expiry dates and the history of credits and visits.</div>
-          </details>
-          <details>
-            <summary data-i18n="vb_faq3_q">Do VIBES expire?</summary>
-            <div class="vp-faq-a" data-i18n="vb_faq3_a">VIBES from a Class Pass or Starter Pack are valid for its period, which starts from your first visit. Gift VIBES never expire.</div>
-          </details>
-          <details>
-            <summary data-i18n="vb_faq5_q">What if I don’t have enough VIBES?</summary>
-            <div class="vp-faq-a" data-i18n="vb_faq5_a">Top up your balance at the studio by any amount or pay for the class at the studio without using VIBES.</div>
-          </details>
-          <details id="rules">
-            <summary data-i18n="vb_rules_title">All VIBES rules</summary>
-            <div class="vp-faq-a">
-              <ul class="vb-rules">
-                <li data-i18n="vb_rule1"><strong>Validity</strong> of a Class Pass starts from your first visit, not from the purchase date.</li>
-                <li data-i18n="vb_rule2"><strong>Order of use:</strong> VIBES are taken from the earliest purchase first.</li>
-                <li data-i18n="vb_rule3"><strong>Top-up:</strong> any amount at the studio, %%topup%% = 1 VIBE.</li>
-                <li data-i18n="vb_rule4"><strong>Freeze:</strong> on request in your personal account, up to %%freeze%% days.</li>
-                <li data-i18n="vb_rule5"><strong>Personal:</strong> a Class Pass is not intended to be transferred to other people. To give a class as a present, choose a <a href="/gift-certificates">gift certificate</a>.</li>
-                <li data-i18n="vb_rule6"><strong>Cancellation:</strong> please cancel your booking in advance. No penalty while online payment is not available.</li>
-              </ul>
-              <p class="vb-note" data-i18n="vb_rules_terms">Full terms — in the <a href="/terms#booking">Terms &amp; Conditions</a>.</p>
-            </div>
-          </details>
-        </div>
-      </section>
       <script>
-      /* Лотосы VIBES: data-base — сколько VIBES даёт обычное пополнение, data-have — сколько есть, data-of — шкала. */
+      /* Лотосы VIBES: светлый = база, яркий = VIBES в подарок. */
       (function () {
         function draw() {
           document.querySelectorAll('.vb-lotus').forEach(function (el) {
@@ -527,7 +1117,84 @@
         if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', draw); else draw();
       })();
       </script>
+
+      <!-- ── КАК РАБОТАЮТ VIBES ── -->
+      <section class="vb-section" id="how" aria-labelledby="vbHowTitle">
+        <div class="vb-section-head">
+          <h2 class="vb-h2" id="vbHowTitle" data-i18n="vb_use_title">How VIBES work</h2>
+        </div>
+        <ol class="vb-steps">
+          <li class="vb-step">
+            <span class="vb-step-n">01</span>
+            <h3 class="vb-step-title" data-i18n="vb_s1_t">Top up your balance</h3>
+            <p class="vb-step-desc" data-i18n="vb_s1_d">Pick a Multi Pass online or top up at the studio — VIBES arrive straight away.</p>
+          </li>
+          <li class="vb-step">
+            <span class="vb-step-n">02</span>
+            <h3 class="vb-step-title" data-i18n="vb_s2_t">Book any class</h3>
+            <p class="vb-step-desc" data-i18n="vb_s2_d">Nothing is taken when you book, and cancelling is free.</p>
+          </li>
+          <li class="vb-step">
+            <span class="vb-step-n">03</span>
+            <h3 class="vb-step-title" data-i18n="vb_s3_t">Check in &amp; practise</h3>
+            <p class="vb-step-desc" data-i18n="vb_s3_d">%%class%% VIBES are taken only when you arrive at the studio.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ── КОРОТКИЙ FAQ ── -->
+      <section class="vb-section" id="faq" aria-labelledby="vbFaqTitle">
+        <div class="vb-section-head">
+          <h2 class="vb-h2" id="vbFaqTitle" data-i18n="vb_faq_title">Quick answers</h2>
+        </div>
+        <div class="vp-faq">
+          <details>
+            <summary data-i18n="vb_faq_classes_q">Which classes can I use VIBES for?</summary>
+            <div class="vp-faq-a" data-i18n="vb_faq_classes_a">All classes on our <a href="/schedule">schedule</a> — yoga, pilates, stretching, sound healing and more (%%class%% VIBES per class). We only take VIBES when you arrive, never when you book.</div>
+          </details>
+          <details>
+            <summary data-i18n="vb_faq3_q">When does a pass start, and do VIBES expire?</summary>
+            <div class="vp-faq-a" data-i18n="vb_faq3_a">Validity starts from your first visit, not the purchase date. Pass VIBES stay active for the pass period. Gift VIBES never expire.</div>
+          </details>
+          <details>
+            <summary data-i18n="vb_faq_freeze_q">Can I freeze my pass or cancel a booking?</summary>
+            <div class="vp-faq-a" data-i18n="vb_faq_freeze_a">Yes — freeze for up to %%freeze%% days in your <a href="/account">account</a>. Cancelling is free — please cancel early so someone else can take the spot.</div>
+          </details>
+          <details>
+            <summary data-i18n="vb_faq_buy_q">How do I top up my VIBES balance?</summary>
+            <div class="vp-faq-a" data-i18n="vb_faq_buy_a">Buy any Multi Pass or Starter Pack online right here by card, or top up by any amount at the studio reception (%%topup%% = 1 VIBE).</div>
+          </details>
+          <details>
+            <summary data-i18n="vb_faq_share_q">Can I share my balance or gift classes?</summary>
+            <div class="vp-faq-a" data-i18n="vb_faq_share_a">Your VIBES balance is personal. To gift classes to someone, choose a <a href="/gift-certificates">gift certificate</a>.</div>
+          </details>
+          <details id="rules">
+            <summary data-i18n="vb_rules_title">All VIBES rules</summary>
+            <div class="vp-faq-a">
+              <ul class="vb-rules">
+                <li data-i18n="vb_rule1"><strong>Validity:</strong> starts from your first visit, not from the purchase date.</li>
+                <li data-i18n="vb_rule2"><strong>Order of use:</strong> VIBES are taken from the earliest purchase first.</li>
+                <li data-i18n="vb_rule3"><strong>Top-up:</strong> any amount at the studio, %%topup%% = 1 VIBE.</li>
+                <li data-i18n="vb_rule4"><strong>Freeze:</strong> on request in your account, up to %%freeze%% days.</li>
+                <li data-i18n="vb_rule5"><strong>Personal:</strong> passes cannot be transferred. For gifts, see <a href="/gift-certificates">gift certificates</a>.</li>
+                <li data-i18n="vb_rule6"><strong>Cancellation:</strong> cancelling is free — please cancel early so someone else can take the spot.</li>
+              </ul>
+              <p class="vb-note" style="text-align:left" data-i18n="vb_rules_terms">Full terms — in the <a href="/terms#booking">Terms &amp; Conditions</a>.</p>
+            </div>
+          </details>
+        </div>
+      </section>
       <script>(function(){function o(){if(location.hash==='#rules'){var d=document.getElementById('rules');if(d){d.open=true;d.scrollIntoView();}}}window.addEventListener('hashchange',o);document.addEventListener('DOMContentLoaded',o);})();</script>
+
+      <!-- ── ФИНАЛЬНЫЙ CTA ── -->
+      <section class="vb-final" aria-labelledby="vbFinalTitle">
+        <h2 class="vb-h2" id="vbFinalTitle" data-i18n="vb_final_title">Start with any balance</h2>
+        <p class="vb-sub" data-i18n="vb_final_sub">Top up online in seconds, or explore the class schedule.</p>
+        <div class="vb-cta">
+          <a href="#passes" class="btn btn-primary" data-i18n="vb_cta_pass">Top up VIBES</a>
+          <a href="/schedule" class="vb-link-ghost" data-i18n="vb_cta_find">See schedule →</a>
+        </div>
+      </section>
 
     </div>
   </main>
@@ -543,16 +1210,16 @@
         <p class="footer-tagline" data-i18n="footer_tagline">Movement, mindfulness and community in Limassol, Cyprus.</p>
         <div class="footer-social">
           <a href="https://www.instagram.com/soul.vibe.space_cyprus" target="_blank" rel="noopener" aria-label="Instagram">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
           </a>
           <a href="https://www.tiktok.com/@soul.vibe.space.y" target="_blank" rel="noopener" aria-label="TikTok">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.17 8.17 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg>
           </a>
           <a href="https://wa.me/35795642888" target="_blank" rel="noopener" aria-label="WhatsApp">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
           </a>
           <a href="https://g.co/kgs/G6ZR1W7" target="_blank" rel="noopener" aria-label="Google Maps">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
           </a>
         </div>
       </div>
@@ -567,6 +1234,7 @@
           <a href="/about" data-i18n="footer_about">About</a>
           <a href="/rental" data-i18n="nav_rent">Rental &amp; Coworking</a>
           <a href="/reviews" data-i18n="footer_reviews">Reviews</a>
+          <a href="/contact#faq" data-i18n="nav_faq">FAQ</a>
           <a href="/schedule" onclick="if(window.ClassModal){event.preventDefault();ClassModal.open(null,null,null)}" data-i18n="footer_book">Book a class</a>
         </nav>
       </div>
@@ -604,7 +1272,7 @@
           <span class="booking-modal-title" id="authModalTitle">Soul Vibe Space</span>
         </div>
         <button class="booking-modal-close" id="authModalClose" aria-label="Close">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
       <div class="auth-modal-body">
@@ -644,7 +1312,7 @@
             <div class="input-wrap">
               <input class="form-input" type="password" id="authLoginPassword" placeholder="••••••••" autocomplete="current-password" required />
               <button type="button" class="pw-toggle" onclick="AuthModal.togglePw('authLoginPassword', this)" aria-label="Show password">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
               </button>
             </div>
           </div>
@@ -670,7 +1338,7 @@
             <div class="input-wrap">
               <input class="form-input" type="password" id="authRegPassword" placeholder="Create a password" autocomplete="new-password" required />
               <button type="button" class="pw-toggle" onclick="AuthModal.togglePw('authRegPassword', this)" aria-label="Show password">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
               </button>
             </div>
           </div>
@@ -704,7 +1372,7 @@
           <span class="booking-modal-title">Soul Vibe Space</span>
         </div>
         <button class="booking-modal-close" id="bookingModalClose" aria-label="Close">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
       <!-- Booking body -->
@@ -713,11 +1381,12 @@
   </div>
 
   <script src="i18n.js"></script>
-  <script defer src="pay-plan.js"></script>
   <script src="services-filter.js"></script>
+  <script defer src="pay-plan.js"></script>
   <script defer src="email-login.js"></script>
   <script defer src="booking-modal.js"></script>
   <script defer src="auth-modal.js"></script>
+  <script defer src="buy-online.js"></script>
   <script src="/cookie-banner.js" defer></script>
 
   <script>
@@ -749,6 +1418,14 @@
     })();
   </script>
 
+  <!-- Mobile sticky bar to Pricing (<= 768px only) -->
+  <div class="mob-vibes-bar">
+    <div>
+      <p class="vm-bar-title" data-i18n="vm_bar_title">Class Passes from €15 per class</p>
+      <p class="vm-bar-sub">Multi Pass 4 / 8 / 12 / 20</p>
+    </div>
+    <a href="/pricing" class="vm-bar-btn" data-i18n="vm_bar_btn">Choose</a>
+  </div>
   <script src="/compact.js" defer></script>
 </body>
 </html>

@@ -13,15 +13,17 @@
   <meta property="og:site_name" content="Soul Vibe Space" />
   <meta property="og:title" content="Contact | Soul Vibe Space" />
   <meta property="og:description" content="Get in touch with Soul Vibe Space in Limassol, Cyprus. Book a class, ask a question, or find us on the map." />
-  <meta property="og:url" content="https://soul-vibe-space.netlify.app/contact" />
-  <meta property="og:image" content="https://soul-vibe-space.netlify.app/images/hero.webp" />
+  <meta property="og:url" content="https://app.soulvibespace.com/contact" />
+  <meta property="og:image" content="https://app.soulvibespace.com/images/og-hero.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:locale:alternate" content="ru_RU" />
-  <meta property="og:locale:alternate" content="el_GR" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Contact | Soul Vibe Space" />
   <meta name="twitter:description" content="Get in touch with Soul Vibe Space in Limassol, Cyprus. Book a class, ask a question, or find us on the map." />
-  <meta name="twitter:image" content="https://soul-vibe-space.netlify.app/images/hero.webp" />
+  <meta name="twitter:image" content="https://app.soulvibespace.com/images/og-hero.jpg" />
   <!-- meta:end -->
 
   <link rel="icon" type="image/x-icon" href="favicon.ico" />
@@ -235,14 +237,164 @@
     .form-success.visible { display: block; }
     .form-success svg { color: #4caf50; margin-bottom: 12px; }
 
+    /* ── FAQ ── */
+    .faq-section {
+      margin-top: var(--block-gap);
+      padding-top: var(--block-gap);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: var(--split-gap);
+      align-items: start;
+      scroll-margin-top: 96px;
+    }
+    .faq-intro h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-weight: 400;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+    }
+    .faq-intro p { font-size: .93rem; color: var(--text-secondary); line-height: 1.7; }
+    .faq-intro .faq-more { margin-top: 14px; }
+    .faq-intro a, .faq-a a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+    .faq-list { border-top: 1px solid var(--border); }
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-item summary {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 18px 0; min-height: 48px; cursor: pointer; list-style: none;
+      font-size: 1rem; font-weight: 500; line-height: 1.45; color: var(--text-primary);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary:hover { color: var(--accent); }
+    .faq-item summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+    .faq-icon { flex: 0 0 auto; color: var(--accent); transition: transform .25s ease; }
+    .faq-item[open] .faq-icon { transform: rotate(180deg); }
+    .faq-a { padding: 0 36px 20px 0; font-size: .93rem; line-height: 1.7; color: var(--text-secondary); }
+    .faq-item[open] .faq-a { animation: faqIn .25s ease; }
+    @keyframes faqIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+    /* Кнопка «Как установить» — только на телефоне и не в установленном приложении. */
+    .faq-install-row { display: none; margin: -6px 0 20px; }
+    @media (max-width: 900px) { html:not(.svs-standalone) .faq-install-row { display: block; } }
+    @media (prefers-reduced-motion: reduce) { .faq-icon { transition: none; } .faq-item[open] .faq-a { animation: none; } }
+
     @media (max-width: 900px) {
       .contact-grid { grid-template-columns: 1fr; gap: 40px; }
       .contact-form-section { grid-template-columns: 1fr; gap: 32px; }
+      .faq-section { grid-template-columns: 1fr; gap: 24px; }
+      .faq-a { padding-right: 0; }
       .contact-map-wrap { aspect-ratio: 16/9; }
     }
     @media (max-width: 600px) {
       .contact-page { padding: var(--page-pt) 0 var(--page-pb); }
       .form-row { grid-template-columns: 1fr; }
+    }
+    .m3-contact-wrap { display: none; }
+    @media (max-width: 768px) {
+      .contact-page { padding: 14px 0 100px !important; }
+      .contact-page .page-eyebrow,
+      .contact-page .page-subtitle,
+      .contact-grid { display: none !important; }
+      .contact-page .page-title { font-size: 1.75rem; line-height: 1.12; margin: 0 0 12px; }
+      .m3-contact-wrap { display: block; }
+      .m3-c-card {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        overflow: hidden;
+        margin-bottom: 10px;
+      }
+      .m3-c-photo {
+        width: 100%;
+        aspect-ratio: 16 / 7.5;
+        object-fit: cover;
+        display: block;
+      }
+      .m3-c-loc {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 12px 14px;
+      }
+      .m3-c-loc strong { display: block; font-size: .95rem; color: var(--text-primary); }
+      .m3-c-loc span { font-size: .78rem; color: var(--text-secondary); }
+      .m3-c-route {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 10px 14px;
+        border-radius: 999px;
+        background: var(--accent, #6f5f8c);
+        color: #fff;
+        font-size: .8rem;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .m3-c-hours {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+      .m3-c-hour {
+        background: var(--accent-light, #f1eef6);
+        border-radius: 14px;
+        padding: 10px 12px;
+      }
+      .m3-c-hour span { display: block; font-size: .72rem; color: var(--text-secondary); margin-bottom: 2px; }
+      .m3-c-hour strong { font-size: .96rem; color: var(--text-primary); }
+      .m3-c-pills {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+      .m3-c-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 10px 8px;
+        border-radius: 999px;
+        background: #fff;
+        border: 1px solid var(--border);
+        color: var(--text-primary);
+        font-size: .8rem;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .m3-c-direct {
+        display: flex;
+        justify-content: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        font-size: .78rem;
+        color: var(--text-secondary);
+        margin-bottom: 18px;
+      }
+      .m3-c-direct a { color: var(--text-secondary); text-decoration: none; }
+      .faq-section {
+        margin-top: 8px !important;
+        padding-top: 14px !important;
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+      }
+      .faq-intro h2 { font-size: 1.4rem !important; margin: 0 !important; }
+      .faq-intro p { display: none; }
+      .faq-list {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 4px 14px;
+      }
+      .faq-item { border-bottom: 1px solid var(--border); padding: 2px 0; }
+      .faq-item:last-child { border-bottom: none; }
+      .faq-item summary { padding: 12px 0 !important; font-size: .9rem !important; }
     }
   </style>  <link rel="stylesheet" href="/compact.css" />
 </head>
@@ -269,10 +421,10 @@
 
       <div class="header-actions">
         <a href="https://www.instagram.com/soul.vibe.space_cyprus" target="_blank" rel="noopener" class="icon-btn" aria-label="Instagram">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
         </a>
-        <a href="https://wa.me/35795642888" target="_blank" rel="noopener" class="icon-btn" aria-label="WhatsApp">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <a href="https://wa.me/35795642888" target="_blank" rel="noopener" class="icon-btn header-wa-btn" aria-label="WhatsApp">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-2.99 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.83 2.02.9 2.17.07.15.12.32.02.51-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.23 1.61 1.99 1.11.98 2.04 1.29 2.33 1.43.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
         </a>
         <a href="https://www.tiktok.com/@soul.vibe.space.y" target="_blank" rel="noopener" class="icon-btn" aria-label="TikTok">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.17 8.17 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg>
@@ -280,35 +432,68 @@
         <div class="lang-switcher" aria-label="Language">
           <button class="lang-btn lang-active" data-lang-btn="en" onclick="SVS_I18N.setLang('en')" aria-pressed="true" title="English">EN</button>
           <button class="lang-btn" data-lang-btn="ru" onclick="SVS_I18N.setLang('ru')" aria-pressed="false" title="Русский">RU</button>
-          <button class="lang-btn" data-lang-btn="el" onclick="SVS_I18N.setLang('el')" aria-pressed="false" title="Ελληνικά">EL</button>
+          <!-- EL paused; translations preserved in i18n.js -->
         </div>
-        <a href="/schedule" onclick="if(window.ClassModal){event.preventDefault();ClassModal.open(null,null,null)}" class="btn btn-primary btn-sm" data-i18n="btn_book_now">Book a class</a>
+        <a href="/schedule" class="btn btn-primary btn-sm" data-i18n="btn_book_now">Book a class</a>
         <a href="/account" class="btn btn-outline btn-sm" id="headerAccountBtn" aria-label="My Account">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.25" r="3.75"/><path d="M4.5 20c1.1-3.5 3.9-5.25 7.5-5.25s6.4 1.75 7.5 5.25"/></svg>
           <span id="headerAccountLabel" data-i18n="nav_signin">Sign In</span>
         </a>
         <button class="mobile-signin-btn" id="mobileSignInBtn" aria-label="Sign In" onclick="event.preventDefault();if(window.getToken&&window.isTokenValid&&window.isTokenValid(window.getToken())){window.location.href='/account';}else if(typeof AuthModal!=='undefined'){AuthModal.open('login');}else{window.location.href='/account';}">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.25" r="3.75"/><path d="M4.5 20c1.1-3.5 3.9-5.25 7.5-5.25s6.4 1.75 7.5 5.25"/></svg>
         </button>
         <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <svg class="menu-ico-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <svg class="menu-ico-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
     </div>
 
     <div class="mobile-nav" id="mobileNav" aria-hidden="true">
-      <a href="/classes" class="mobile-nav-link" data-i18n="nav_classes">Classes</a>
-      <a href="/schedule" class="mobile-nav-link" data-i18n="nav_schedule">Schedule</a>
-      <a href="/pricing" class="mobile-nav-link" data-i18n="nav_pricing">Pricing</a>
-      <a href="/vibes" class="mobile-nav-link" data-i18n="nav_vibes">VIBES</a>
-      <a href="/gift-certificates" class="mobile-nav-link" data-i18n="nav_gift">Gift Certificates</a>
-      <a href="/about" class="mobile-nav-link" data-i18n="nav_about">About</a>
-      <a href="/rental" class="mobile-nav-link" data-i18n="nav_rent">Rental &amp; Coworking</a>
-      <a aria-current="page" href="/contact" class="mobile-nav-link active" data-i18n="nav_contact">Contact</a>
-      <a href="/reviews" class="mobile-nav-link" data-i18n="nav_reviews">Reviews</a>
-      <a href="/account" class="mobile-nav-link" data-i18n="nav_account">My Account</a>
-      <a href="https://www.instagram.com/soul.vibe.space_cyprus" class="mobile-nav-link mobile-nav-link--ext" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.tiktok.com/@soul.vibe.space.y" class="mobile-nav-link mobile-nav-link--ext" target="_blank" rel="noopener">TikTok</a>
+      <nav class="mobile-nav-group mobile-nav-group--main" aria-label="Menu">
+        <a href="/schedule" class="mobile-nav-link" data-i18n="nav_schedule">Schedule</a>
+        <a href="/classes" class="mobile-nav-link" data-i18n="nav_classes">Classes</a>
+        <a href="/pricing" class="mobile-nav-link" data-i18n="nav_passes">Class Passes</a>
+        <a href="/vibes" class="mobile-nav-link" data-i18n="nav_vibes">VIBES</a>
+      </nav>
+      <p class="mobile-nav-label" id="mobileNavStudio" data-i18n="nav_group_studio">Studio</p>
+      <nav class="mobile-nav-group mobile-nav-group--studio" aria-labelledby="mobileNavStudio">
+        <a href="/schedule?cat=yogaday" class="mobile-nav-link mobile-nav-link--featured">
+          <svg class="mobile-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <span class="mobile-nav-text">Open Yoga Day</span>
+          <span class="mobile-nav-badge">13.12</span>
+        </a>
+        <a href="/gift-certificates" class="mobile-nav-link">
+          <svg class="mobile-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+          <span class="mobile-nav-text" data-i18n="footer_gift">Gift Certificates</span>
+        </a>
+        <a href="/rental" class="mobile-nav-link">
+          <svg class="mobile-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></svg>
+          <span class="mobile-nav-text" data-i18n="nav_rent">Rental &amp; Coworking</span>
+        </a>
+        <a href="/about" class="mobile-nav-link">
+          <svg class="mobile-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span class="mobile-nav-text" data-i18n="nav_about">About</span>
+        </a>
+        <a href="/reviews" class="mobile-nav-link">
+          <svg class="mobile-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span class="mobile-nav-text" data-i18n="nav_reviews">Reviews</span>
+          <span class="mobile-nav-meta">5.0</span>
+        </a>
+        <a aria-current="page" href="/contact" class="mobile-nav-link active">
+          <svg class="mobile-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span class="mobile-nav-text" data-i18n="nav_contact">Contact</span>
+        </a>
+        <a href="/contact#faq" class="mobile-nav-link">
+          <svg class="mobile-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span class="mobile-nav-text" data-i18n="nav_faq">FAQ</span>
+        </a>
+      </nav>
+      <div class="mobile-nav-social">
+        <a href="https://www.instagram.com/soul.vibe.space_cyprus" class="mobile-nav-pill" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.25" cy="6.75" r="0.6" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a>
+        <a href="https://www.tiktok.com/@soul.vibe.space.y" class="mobile-nav-pill" target="_blank" rel="noopener" aria-label="TikTok"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.17 8.17 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg><span>TikTok</span></a>
+        <a href="https://wa.me/35795642888" class="mobile-nav-pill" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.75a8.5 8.5 0 0 1-12.4 7.55L3.5 20.5l1.25-4.4A8.5 8.5 0 1 1 20.5 11.75z"/></svg><span>WhatsApp</span></a>
+      </div>
     </div>
   </header>
 
@@ -319,6 +504,40 @@
       <p class="page-eyebrow" data-i18n="contact_eyebrow">Get in touch</p>
       <h1 class="page-title" data-i18n="contact_title">Ready to begin?</h1>
       <p class="page-subtitle" data-i18n="contact_p">Book a class, ask a question, or just say hello. We'd love to hear from you.</p>
+
+      <!-- Mobile-only app-style contact block -->
+      <div class="m3-contact-wrap">
+        <div class="m3-c-card">
+          <img class="m3-c-photo" src="/images/studio-entrance.webp" width="1400" height="1050" alt="Soul Vibe Space studio entrance" />
+          <div class="m3-c-loc">
+            <div>
+              <strong>Agias Zonis 50</strong>
+              <span>Limassol 3090</span>
+            </div>
+            <a href="https://g.co/kgs/G6ZR1W7" target="_blank" rel="noopener" class="m3-c-route" data-i18n="m3_contact_route">Open route</a>
+          </div>
+        </div>
+        <div class="m3-c-hours">
+          <div class="m3-c-hour">
+            <span data-i18n="contact_hours_classes">Classes: daily</span>
+            <strong>8:00–22:00</strong>
+          </div>
+          <div class="m3-c-hour">
+            <span data-i18n="contact_hours_admin">Administrator at the studio</span>
+            <strong>14:00–22:00</strong>
+          </div>
+        </div>
+        <div class="m3-c-pills">
+          <a href="https://wa.me/35795642888" target="_blank" rel="noopener" class="m3-c-pill">WhatsApp</a>
+          <a href="https://www.instagram.com/soul.vibe.space_cyprus" target="_blank" rel="noopener" class="m3-c-pill">Instagram</a>
+          <a href="https://www.tiktok.com/@soul.vibe.space.y" target="_blank" rel="noopener" class="m3-c-pill">TikTok</a>
+        </div>
+        <div class="m3-c-direct">
+          <a href="tel:+35795642888">+357 95 642 888</a>
+          <span>·</span>
+          <a href="mailto:soulvibespace@gmail.com">soulvibespace@gmail.com</a>
+        </div>
+      </div>
 
       <!-- Main contact grid -->
       <div class="contact-grid">
@@ -333,19 +552,19 @@
 
           <div class="contact-actions">
             <a href="tel:+35795642888" class="contact-action-btn">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.58 3.38 2 2 0 0 1 3.54 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.36a16 16 0 0 0 5.94 5.94l1.72-1.88a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.58 3.38 2 2 0 0 1 3.54 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.36a16 16 0 0 0 5.94 5.94l1.72-1.88a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
               +357 95 642 888
             </a>
             <a href="mailto:soulvibespace@gmail.com" class="contact-action-btn">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
               soulvibespace@gmail.com
             </a>
             <a href="https://wa.me/35795642888" target="_blank" rel="noopener" class="contact-action-btn">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
               <span data-i18n="contact_whatsapp">WhatsApp</span>
             </a>
             <a href="https://www.instagram.com/soul.vibe.space_cyprus" target="_blank" rel="noopener" class="contact-action-btn">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
               @soul.vibe.space_cyprus
             </a>
           </div>
@@ -357,8 +576,8 @@
           </div>
 
           <div>
-            <p style="font-size:.9rem;color:var(--text-secondary);margin-bottom:12px" data-i18n="contact_book_p">Book directly via our booking platform:</p>
-            <button class="btn btn-primary" onclick="ClassModal.open(null,null,null)" data-i18n="contact_book_btn">Book a class →</button>
+            <p style="font-size:.9rem;color:var(--text-secondary);margin-bottom:12px" data-i18n="contact_book_p">Choose a class and reserve your spot online:</p>
+            <a href="/schedule" class="btn btn-primary" data-i18n="contact_book_btn">Book a class →</a>
           </div>
 
         </div>
@@ -376,13 +595,61 @@
           </div>
           <p style="margin-top:12px;font-size:.8rem;color:var(--text-secondary)">
             <a href="https://g.co/kgs/G6ZR1W7" target="_blank" rel="noopener" style="color:var(--accent)">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:4px"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:4px"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
               <span data-i18n="contact_open_maps">Open in Google Maps</span>
             </a>
           </p>
         </div>
 
       </div>
+
+      <!-- Частые вопросы. Тексты — faq_* в i18n.js; разметку FAQPage (JSON-LD) из этого блока собирает tools/seo.py. -->
+      <section class="faq-section" id="faq" aria-labelledby="faqTitle">
+        <div class="faq-intro">
+          <h2 id="faqTitle" data-i18n="faq_title">Frequently asked questions</h2>
+          <p data-i18n="faq_sub">Quick answers about classes, Class Passes, VIBES and the studio.</p>
+          <p class="faq-more" data-i18n="faq_more">Didn’t find your answer? Message the administrator on <a href="https://wa.me/35795642888" target="_blank" rel="noopener">WhatsApp</a> — we’re happy to help.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" id="faq-1">
+            <summary><span data-i18n="faq_q1">What should I bring to class?</span><svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="faq-a" data-i18n="faq_a1">Comfortable clothes you can move in and a bottle of water. Mats, blocks, straps, bolsters and blankets are provided at the studio, so there’s no need to bring your own. Try to arrive 5–10 minutes early to change and settle in.</div>
+          </details>
+          <details class="faq-item" id="faq-2">
+            <summary><span data-i18n="faq_q2">Do I need to book in advance, and how do I cancel?</span><svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="faq-a" data-i18n="faq_a2">Yes, please book a spot through the <a href="/schedule">schedule</a> or your personal account. If plans change, cancel in your <a href="/account">account</a> early so someone else can take the spot. Cancelling is free; if that ever changes, we’ll let you know well in advance.</div>
+          </details>
+          <details class="faq-item" id="faq-3">
+            <summary><span data-i18n="faq_q3">Are the classes suitable for beginners?</span><svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="faq-a" data-i18n="faq_a3">Yes. Beginners and experienced practitioners are equally welcome, and we’ll help you find a practice that suits you. If you’re new to the studio, have a look at the <a href="/pricing">Starter Pack</a>, a one-time offer for your first classes. Not sure where to start? Message the administrator on <a href="https://wa.me/35795642888" target="_blank" rel="noopener">WhatsApp</a>.</div>
+          </details>
+          <details class="faq-item" id="faq-4">
+            <summary><span data-i18n="faq_q4">How do Class Passes and VIBES work?</span><svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="faq-a" data-i18n="faq_a4">VIBES is your studio balance. When you buy a Class Pass or a Starter Pack, VIBES are added to your balance automatically, and you can use them for any class or practice at the studio. Book as usual: %%class%% VIBES are deducted when you attend, not when you book. A Class Pass is valid from your first visit, not from the purchase date. More on the <a href="/vibes">VIBES</a> and <a href="/pricing">Pricing</a> pages.</div>
+          </details>
+          <details class="faq-item" id="faq-5">
+            <summary><span data-i18n="faq_q5">Can I freeze my Class Pass?</span><svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="faq-a" data-i18n="faq_a5">Yes. Send a freeze request from your <a href="/account">personal account</a>. The administrator reviews each request; a freeze can last up to %%freeze%% days, and your Class Pass is extended by the number of frozen days. Your VIBES balance stays the same.</div>
+          </details>
+          <details class="faq-item" id="faq-6">
+            <summary><span data-i18n="faq_q6">Where is the studio, and is there parking?</span><svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="faq-a" data-i18n="faq_a6">We’re at 50 Agias Zonis, Limassol 3090, Cyprus — <a href="https://g.co/kgs/G6ZR1W7" target="_blank" rel="noopener">open in Google Maps</a>. Classes run daily from 8:00 to 22:00, and the administrator is at the studio from 14:00 to 22:00. For the easiest place to park nearby, message the administrator on <a href="https://wa.me/35795642888" target="_blank" rel="noopener">WhatsApp</a> before your first visit.</div>
+          </details>
+          <details class="faq-item" id="faq-7">
+            <summary><span data-i18n="faq_q7">How do I buy and use a gift certificate?</span><svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="faq-a" data-i18n="faq_a7">Order online directly on the <a href="/gift-certificates">Gift Certificates</a> page, or message us on <a href="https://wa.me/35795642888" target="_blank" rel="noopener">WhatsApp</a> / call +357 95 642 888. Amounts range from €20 to €240, and %%dropin%% covers one drop-in class. Choose a digital certificate sent by email or a printed one to pick up at the studio from 14:00 to 22:00. A certificate is valid for 1 year from the date of purchase and can be used for any class from the regular schedule.</div>
+          </details>
+          <details class="faq-item" id="faq-8">
+            <summary><span data-i18n="faq_q8">How do coworking and room rental work?</span><svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="faq-a" data-i18n="faq_a8">The studio has 170 m² over two floors: two 35 m² halls upstairs (the Mirror Hall and the White Hall) and a 100 m² ground floor with open coworking that converts into an event space for up to 50 guests. You can book one room or the whole venue: tell us your dates and format, and we’ll send you an offer. Coworking between classes is free if you have more than %%class%% VIBES on your balance; otherwise, coworking rates apply. See <a href="/rental">Rental &amp; Coworking</a>.</div>
+          </details>
+          <details class="faq-item" id="faq-9">
+            <summary><span data-i18n="faq_q9">How do I install the Soul Vibe Space app on my phone?</span><svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="faq-a" data-i18n="faq_a9">The app installs straight from the website, no App Store or Google Play needed. On iPhone, open the site in Safari, tap Share and choose “Add to Home Screen”. On Android, open the browser menu ⋮ and choose “Add to Home screen” or “Install app”. Your schedule, bookings and VIBES are then one tap away.</div>
+            <p class="faq-install-row"><button type="button" class="btn btn-outline btn-sm faq-install" data-svs-install data-i18n="pwa_how_btn">How to install</button></p>
+          </details>
+        </div>
+      </section>
 
       <!-- Contact form -->
       <div class="contact-form-section">
@@ -440,16 +707,16 @@
         <p class="footer-tagline" data-i18n="footer_tagline">Movement, mindfulness and community in Limassol, Cyprus.</p>
         <div class="footer-social">
           <a href="https://www.instagram.com/soul.vibe.space_cyprus" target="_blank" rel="noopener" aria-label="Instagram">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
           </a>
           <a href="https://www.tiktok.com/@soul.vibe.space.y" target="_blank" rel="noopener" aria-label="TikTok">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.17 8.17 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg>
           </a>
           <a href="https://wa.me/35795642888" target="_blank" rel="noopener" aria-label="WhatsApp">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
           </a>
           <a href="https://g.co/kgs/G6ZR1W7" target="_blank" rel="noopener" aria-label="Google Maps">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
           </a>
         </div>
       </div>
@@ -464,6 +731,7 @@
           <a href="/about" data-i18n="footer_about">About</a>
           <a href="/rental" data-i18n="nav_rent">Rental &amp; Coworking</a>
           <a href="/reviews" data-i18n="footer_reviews">Reviews</a>
+          <a href="/contact#faq" data-i18n="nav_faq">FAQ</a>
           <a href="/schedule" onclick="if(window.ClassModal){event.preventDefault();ClassModal.open(null,null,null)}" data-i18n="footer_book">Book a class</a>
         </nav>
       </div>
@@ -501,7 +769,7 @@
           <span class="booking-modal-title">Soul Vibe Space</span>
         </div>
         <button class="booking-modal-close" id="bookingModalClose" aria-label="Close">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
       <!-- Booking body -->
@@ -549,7 +817,7 @@
     window.addEventListener('scroll', () => { header?.classList.toggle('scrolled', window.scrollY > 40); }, { passive: true });
 
     document.addEventListener('DOMContentLoaded', () => {
-      if (window.SVS_I18N) { const s = localStorage.getItem('svs_lang') || 'en'; SVS_I18N.setLang(s); }
+      if (window.SVS_I18N) { SVS_I18N.setLang(SVS_I18N.getLang()); }
       updateHeaderAuth();
     });
   })();

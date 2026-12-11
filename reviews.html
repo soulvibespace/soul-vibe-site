@@ -13,15 +13,17 @@
   <meta property="og:site_name" content="Soul Vibe Space" />
   <meta property="og:title" content="Client Reviews | Soul Vibe Space Limassol" />
   <meta property="og:description" content="Read real reviews from students and guests of Soul Vibe Space, a yoga studio and wellness space in Limassol, Cyprus." />
-  <meta property="og:url" content="https://soul-vibe-space.netlify.app/reviews" />
-  <meta property="og:image" content="https://soul-vibe-space.netlify.app/images/studio-entrance.webp" />
+  <meta property="og:url" content="https://app.soulvibespace.com/reviews" />
+  <meta property="og:image" content="https://app.soulvibespace.com/images/og-studio.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:locale:alternate" content="ru_RU" />
-  <meta property="og:locale:alternate" content="el_GR" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Client Reviews | Soul Vibe Space Limassol" />
   <meta name="twitter:description" content="Read real reviews from students and guests of Soul Vibe Space, a yoga studio and wellness space in Limassol, Cyprus." />
-  <meta name="twitter:image" content="https://soul-vibe-space.netlify.app/images/studio-entrance.webp" />
+  <meta name="twitter:image" content="https://app.soulvibespace.com/images/og-studio.jpg" />
   <!-- meta:end -->
 
   <link rel="icon" type="image/x-icon" href="favicon.ico" />
@@ -65,7 +67,190 @@
     .rv-card-stars { color: var(--accent); display: flex; gap: 2px; }
     .rv-card-subject { font-family: var(--font-serif); font-size: 1.1rem; font-weight: 400; color: var(--text-primary); line-height: 1.3; }
     .rv-card-text { font-size: .9rem; color: var(--text-secondary); line-height: 1.6; flex: 1; }
+    .rv-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .rv-card-source {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      background: var(--bg-soft, #f7f4fb);
+      white-space: nowrap;
+    }
+    .rv-card-source--google {
+      background: #f8f9fa;
+      color: #4a5568;
+    }
+    .rv-summary-cta {
+      margin-left: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+    .rv-write-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--color-primary, #6f5f8c);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+    .rv-write-btn:hover { background: var(--color-primary-hover, #5e4f7a); }
+    .rv-write-btn:active { transform: scale(0.98); }
+    .rv-card-source--website {
+      background: var(--color-primary-light, #f1eef6);
+      color: var(--color-primary-active, #50426a);
+      border-color: var(--color-primary-highlight, #ddd6e8);
+    }
+
+    /* Inline review modal */
+    .rv-modal[hidden] { display: none !important; }
+    .rv-modal {
+      position: fixed; inset: 0; z-index: 100050;
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px;
+    }
+    .rv-modal-backdrop {
+      position: absolute; inset: 0;
+      background: rgba(31, 25, 42, 0.46);
+      backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+    }
+    .rv-modal-panel {
+      position: relative; z-index: 1;
+      width: 100%; max-width: 480px; max-height: calc(100dvh - 32px); overflow-y: auto;
+      background: var(--surface, #ffffff);
+      border: 1px solid var(--border, #e5e0eb);
+      border-radius: 20px;
+      box-shadow: 0 20px 56px rgba(35, 28, 48, 0.22);
+      padding: 24px;
+    }
+    .rv-modal-head {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+      margin-bottom: 14px;
+    }
+    .rv-modal-title {
+      font-family: var(--font-serif); font-size: 1.5rem; font-weight: 400;
+      color: var(--text-primary); line-height: 1.2; margin: 0 0 4px;
+    }
+    .rv-modal-sub {
+      font-size: 0.86rem; color: var(--text-secondary); line-height: 1.5; margin: 0;
+    }
+    .rv-modal-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 10px; margin-bottom: 8px; border-radius: 999px;
+      background: #f1eef6; color: #50426a;
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.02em;
+    }
+    .rv-modal-close {
+      flex: 0 0 auto; width: 34px; height: 34px; border-radius: 999px;
+      border: 1px solid var(--border, #e5e0eb); background: transparent;
+      color: var(--text-secondary); cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .rv-modal-close:hover { background: #f1eef6; color: #50426a; }
+    .rv-field { margin-bottom: 14px; }
+    .rv-label {
+      display: block; font-size: 0.82rem; font-weight: 600;
+      color: var(--text-primary); margin-bottom: 6px;
+    }
+    .rv-input, .rv-textarea {
+      width: 100%; box-sizing: border-box;
+      padding: 11px 13px; border-radius: 12px;
+      border: 1px solid var(--border, #dcd6e5);
+      background: var(--bg, #fbfaf8); color: var(--text-primary);
+      font-family: inherit; font-size: 0.94rem; line-height: 1.45;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .rv-input:focus, .rv-textarea:focus {
+      outline: none; border-color: #6f5f8c;
+      box-shadow: 0 0 0 3px rgba(111, 95, 140, 0.16);
+      background: #ffffff;
+    }
+    .rv-textarea { min-height: 104px; resize: vertical; }
+    .rv-star-picker { display: inline-flex; gap: 6px; }
+    .rv-star-btn {
+      width: 40px; height: 40px; border-radius: 12px;
+      border: 1px solid var(--border, #e5e0eb);
+      background: #faf8fc; color: #c7bfd4;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+    .rv-star-btn svg { width: 20px; height: 20px; }
+    .rv-star-btn.is-on {
+      color: #6f5f8c; background: #f1eef6; border-color: #c9bedb;
+    }
+    .rv-star-btn:hover { transform: translateY(-1px); border-color: #6f5f8c; }
+    .rv-error {
+      margin: 0 0 12px; padding: 10px 12px; border-radius: 10px;
+      background: #fdf1f1; border: 1px solid #f2c6c6; color: #9c2b2b;
+      font-size: 0.84rem; line-height: 1.4;
+    }
+    .rv-submit {
+      width: 100%; padding: 12px 18px; border: 0; border-radius: 999px;
+      background: #6f5f8c; color: #ffffff;
+      font-family: inherit; font-size: 0.95rem; font-weight: 600;
+      cursor: pointer; transition: background-color 0.15s ease, opacity 0.15s ease;
+    }
+    .rv-submit:hover { background: #5e4f7a; }
+    .rv-submit:disabled { opacity: 0.65; cursor: wait; }
+    .rv-success {
+      text-align: center; padding: 12px 4px 4px;
+    }
+    .rv-success-ico {
+      width: 52px; height: 52px; margin: 0 auto 14px; border-radius: 999px;
+      background: #f1eef6; color: #6f5f8c;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .rv-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+    @media (max-width: 540px) {
+      .rv-modal { align-items: flex-end; padding: 0; }
+      .rv-modal-panel {
+        max-width: 100%; border-radius: 22px 22px 0 0;
+        padding: 20px 18px calc(22px + env(safe-area-inset-bottom, 0px));
+      }
+    }
+    .rv-write-bonus {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+    @media (max-width: 720px) {
+      .rv-summary { flex-wrap: wrap; }
+      .rv-summary-cta { margin-left: 0; align-items: flex-start; width: 100%; padding-top: 8px; border-top: 1px solid var(--border); }
+    }
     .rv-card-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 4px; }
+    .rv-card-reply {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: var(--bg-soft, #f7f4fb);
+      border-left: 3px solid var(--accent, #6B4FA0);
+      border-radius: 0 8px 8px 0;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+    .rv-card-reply-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent, #6B4FA0);
+      margin-bottom: 3px;
+    }
     .rv-card-name { font-family: var(--font-sans); font-size: .85rem; font-weight: 600; color: var(--text-primary); }
     .rv-card-date { font-size: .76rem; color: var(--text-secondary); }
 
@@ -82,6 +267,76 @@
     @media (max-width: 540px) {
       .rv-grid { grid-template-columns: 1fr; }
       .rv-summary { gap: 14px; padding: 18px 20px; }
+    }
+    .m3-rv-banner, .m3-rv-avatar { display: none; }
+    @media (max-width: 768px) {
+      .pricing-page { padding: 14px 0 100px !important; }
+      #reviewsRoot > div:first-child .page-eyebrow,
+      #reviewsRoot > div:first-child .page-lead { display: none; }
+      #reviewsRoot > div:first-child .page-title { font-size: 1.75rem; line-height: 1.12; margin: 0 0 10px; }
+      .rv-summary {
+        padding: 14px 16px !important;
+        border-radius: 18px !important;
+        margin-bottom: 10px !important;
+        gap: 14px !important;
+        flex-wrap: nowrap !important;
+      }
+      .rv-summary-score { font-size: 2.35rem !important; line-height: 1 !important; }
+      .rv-summary-score span { display: none; }
+      .rv-summary-cta { display: none !important; }
+      .m3-rv-banner {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 11px 12px;
+        border-radius: 16px;
+        background: #eaf2eb;
+        border: 1px solid #d4e4d6;
+        margin-bottom: 14px;
+      }
+      .m3-rv-banner-ico {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: #fff;
+        color: #3d6346;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .m3-rv-banner-body { flex: 1; min-width: 0; }
+      .m3-rv-banner-body strong { display: block; font-size: .84rem; color: var(--text-primary); line-height: 1.25; }
+      .m3-rv-banner-body span { font-size: .74rem; color: var(--text-secondary); }
+      .m3-rv-banner-btn {
+        border: none;
+        border-radius: 999px;
+        background: #47684f;
+        color: #fff;
+        padding: 8px 14px;
+        font-size: .8rem;
+        font-weight: 600;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+      .rv-grid { gap: 10px !important; }
+      .rv-card { padding: 14px 15px !important; border-radius: 16px !important; }
+      .rv-card-subject { font-size: .96rem !important; font-family: var(--font-sans) !important; font-weight: 600 !important; margin: 4px 0 !important; }
+      .rv-card-text { font-size: .86rem !important; line-height: 1.48 !important; }
+      .rv-card-author { display: inline-flex; align-items: center; gap: 8px; }
+      .m3-rv-avatar {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--accent-light, #f1eef6);
+        color: var(--accent, #6f5f8c);
+        font-size: .74rem;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
     }
   </style>
   <link rel="stylesheet" href="/compact.css" />
@@ -109,10 +364,10 @@
 
       <div class="header-actions">
         <a href="https://www.instagram.com/soul.vibe.space_cyprus" target="_blank" rel="noopener" class="icon-btn" aria-label="Instagram">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
         </a>
-        <a href="https://wa.me/35795642888" target="_blank" rel="noopener" class="icon-btn" aria-label="WhatsApp">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <a href="https://wa.me/35795642888" target="_blank" rel="noopener" class="icon-btn header-wa-btn" aria-label="WhatsApp">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-2.99 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.83 2.02.9 2.17.07.15.12.32.02.51-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.23 1.61 1.99 1.11.98 2.04 1.29 2.33 1.43.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
         </a>
         <a href="https://www.tiktok.com/@soul.vibe.space.y" target="_blank" rel="noopener" class="icon-btn" aria-label="TikTok">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.17 8.17 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg>
@@ -120,42 +375,82 @@
         <div class="lang-switcher" aria-label="Language">
           <button class="lang-btn lang-active" data-lang-btn="en" onclick="SVS_I18N.setLang('en')" aria-pressed="true" title="English">EN</button>
           <button class="lang-btn" data-lang-btn="ru" onclick="SVS_I18N.setLang('ru')" aria-pressed="false" title="Русский">RU</button>
-          <button class="lang-btn" data-lang-btn="el" onclick="SVS_I18N.setLang('el')" aria-pressed="false" title="Ελληνικά">EL</button>
+          <!-- EL paused; translations preserved in i18n.js -->
         </div>
-        <a href="/schedule" onclick="if(window.ClassModal){event.preventDefault();ClassModal.open(null,null,null)}" class="btn btn-primary btn-sm" data-i18n="btn_book_now">Book a class</a>
+        <a href="/schedule" class="btn btn-primary btn-sm" data-i18n="btn_book_now">Book a class</a>
         <a href="/account" class="btn btn-outline btn-sm" id="headerAccountBtn" aria-label="My Account">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.25" r="3.75"/><path d="M4.5 20c1.1-3.5 3.9-5.25 7.5-5.25s6.4 1.75 7.5 5.25"/></svg>
           <span id="headerAccountLabel" data-i18n="nav_signin">Sign In</span>
         </a>
         <button class="mobile-signin-btn" id="mobileSignInBtn" aria-label="Sign In" onclick="event.preventDefault();if(window.getToken&&window.isTokenValid&&window.isTokenValid(window.getToken())){window.location.href='/account';}else if(typeof AuthModal!=='undefined'){AuthModal.open('login');}else{window.location.href='/account';}">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.25" r="3.75"/><path d="M4.5 20c1.1-3.5 3.9-5.25 7.5-5.25s6.4 1.75 7.5 5.25"/></svg>
         </button>
         <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <svg class="menu-ico-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <svg class="menu-ico-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
     </div>
 
     <div class="mobile-nav" id="mobileNav" aria-hidden="true">
-      <a href="/classes" class="mobile-nav-link" data-i18n="nav_classes">Classes</a>
-      <a href="/schedule" class="mobile-nav-link" data-i18n="nav_schedule">Schedule</a>
-      <a href="/pricing" class="mobile-nav-link" data-i18n="nav_pricing">Pricing</a>
-      <a href="/vibes" class="mobile-nav-link" data-i18n="nav_vibes">VIBES</a>
-      <a href="/gift-certificates" class="mobile-nav-link" data-i18n="nav_gift">Gift Certificates</a>
-      <a href="/about" class="mobile-nav-link" data-i18n="nav_about">About</a>
-      <a href="/rental" class="mobile-nav-link" data-i18n="nav_rent">Rental &amp; Coworking</a>
-      <a href="/contact" class="mobile-nav-link" data-i18n="nav_contact">Contact</a>
-      <a aria-current="page" href="/reviews" class="mobile-nav-link active" data-i18n="nav_reviews">Reviews</a>
-      <a href="/account" class="mobile-nav-link" data-i18n="nav_account">My Account</a>
-      <a href="https://www.instagram.com/soul.vibe.space_cyprus" class="mobile-nav-link mobile-nav-link--ext" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.tiktok.com/@soul.vibe.space.y" class="mobile-nav-link mobile-nav-link--ext" target="_blank" rel="noopener">TikTok</a>
+      <nav class="mobile-nav-group mobile-nav-group--main" aria-label="Menu">
+        <a href="/schedule" class="mobile-nav-link" data-i18n="nav_schedule">Schedule</a>
+        <a href="/classes" class="mobile-nav-link" data-i18n="nav_classes">Classes</a>
+        <a href="/pricing" class="mobile-nav-link" data-i18n="nav_passes">Class Passes</a>
+        <a href="/vibes" class="mobile-nav-link" data-i18n="nav_vibes">VIBES</a>
+      </nav>
+      <p class="mobile-nav-label" id="mobileNavStudio" data-i18n="nav_group_studio">Studio</p>
+      <nav class="mobile-nav-group mobile-nav-group--studio" aria-labelledby="mobileNavStudio">
+        <a href="/schedule?cat=yogaday" class="mobile-nav-link mobile-nav-link--featured">
+          <svg class="mobile-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <span class="mobile-nav-text">Open Yoga Day</span>
+          <span class="mobile-nav-badge">13.12</span>
+        </a>
+        <a href="/gift-certificates" class="mobile-nav-link">
+          <svg class="mobile-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+          <span class="mobile-nav-text" data-i18n="footer_gift">Gift Certificates</span>
+        </a>
+        <a href="/rental" class="mobile-nav-link">
+          <svg class="mobile-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></svg>
+          <span class="mobile-nav-text" data-i18n="nav_rent">Rental &amp; Coworking</span>
+        </a>
+        <a href="/about" class="mobile-nav-link">
+          <svg class="mobile-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span class="mobile-nav-text" data-i18n="nav_about">About</span>
+        </a>
+        <a aria-current="page" href="/reviews" class="mobile-nav-link active">
+          <svg class="mobile-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span class="mobile-nav-text" data-i18n="nav_reviews">Reviews</span>
+          <span class="mobile-nav-meta">5.0</span>
+        </a>
+        <a href="/contact" class="mobile-nav-link">
+          <svg class="mobile-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span class="mobile-nav-text" data-i18n="nav_contact">Contact</span>
+        </a>
+        <a href="/contact#faq" class="mobile-nav-link">
+          <svg class="mobile-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span class="mobile-nav-text" data-i18n="nav_faq">FAQ</span>
+        </a>
+      </nav>
+      <div class="mobile-nav-social">
+        <a href="https://www.instagram.com/soul.vibe.space_cyprus" class="mobile-nav-pill" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.25" cy="6.75" r="0.6" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a>
+        <a href="https://www.tiktok.com/@soul.vibe.space.y" class="mobile-nav-pill" target="_blank" rel="noopener" aria-label="TikTok"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.17 8.17 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg><span>TikTok</span></a>
+        <a href="https://wa.me/35795642888" class="mobile-nav-pill" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.75a8.5 8.5 0 0 1-12.4 7.55L3.5 20.5l1.25-4.4A8.5 8.5 0 1 1 20.5 11.75z"/></svg><span>WhatsApp</span></a>
+      </div>
     </div>
   </header>
 
   <!-- ═══ MAIN ═══ -->
   <main class="pricing-page">
     <div class="container" id="reviewsRoot">
-      <div class="rlist-skeleton">Loading…</div>
+      <div class="svs-loader" role="status" aria-live="polite">
+        <div class="svs-loader-orb" aria-hidden="true">
+          <span class="svs-loader-ring"></span>
+          <span class="svs-loader-ring svs-loader-ring--inner"></span>
+          <span class="svs-loader-core"></span>
+        </div>
+        <p class="svs-loader-label" data-i18n="loading_reviews">Loading reviews…</p>
+      </div>
     </div>
   </main>
 
@@ -170,16 +465,16 @@
         <p class="footer-tagline" data-i18n="footer_tagline">Movement, mindfulness and community in Limassol, Cyprus.</p>
         <div class="footer-social">
           <a href="https://www.instagram.com/soul.vibe.space_cyprus" target="_blank" rel="noopener" aria-label="Instagram">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
           </a>
           <a href="https://www.tiktok.com/@soul.vibe.space.y" target="_blank" rel="noopener" aria-label="TikTok">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.17 8.17 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg>
           </a>
           <a href="https://wa.me/35795642888" target="_blank" rel="noopener" aria-label="WhatsApp">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
           </a>
           <a href="https://g.co/kgs/G6ZR1W7" target="_blank" rel="noopener" aria-label="Google Maps">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
           </a>
         </div>
       </div>
@@ -194,6 +489,7 @@
           <a href="/about" data-i18n="footer_about">About</a>
           <a href="/rental" data-i18n="nav_rent">Rental &amp; Coworking</a>
           <a href="/reviews" data-i18n="footer_reviews">Reviews</a>
+          <a href="/contact#faq" data-i18n="nav_faq">FAQ</a>
           <a href="/schedule" onclick="if(window.ClassModal){event.preventDefault();ClassModal.open(null,null,null)}" data-i18n="footer_book">Book a class</a>
         </nav>
       </div>
@@ -220,6 +516,12 @@
     </div>
   </footer>
 
+  <!-- ═══ INLINE REVIEW MODAL ═══ -->
+  <div id="rvModal" class="rv-modal" role="dialog" aria-modal="true" aria-labelledby="rvModalTitle" hidden>
+    <div class="rv-modal-backdrop" id="rvModalBackdrop"></div>
+    <div class="rv-modal-panel" id="rvModalPanel"></div>
+  </div>
+
   <!-- ═══ BOOKING MODAL (Custom) ═══ -->
   <div id="bookingModal" class="booking-modal" role="dialog" aria-modal="true" aria-label="Book a class" hidden>
     <div class="booking-modal-backdrop" id="bookingModalBackdrop"></div>
@@ -231,7 +533,7 @@
           <span class="booking-modal-title">Soul Vibe Space</span>
         </div>
         <button class="booking-modal-close" id="bookingModalClose" aria-label="Close">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
       <!-- Booking body -->
@@ -274,64 +576,146 @@
     })();
   </script>
 
-  <!-- Reviews content: data-driven, editable via /admin -->
+  <!-- Reviews content: live SimplyBook reviews in original language (fallback: /data/reviews.json) -->
   <script>
     (function () {
       let DATA = null;
       const STAR_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>';
+      const API_BASE = window.SVS_API_BASE
+        || (location.hostname === 'localhost' || location.hostname === '127.0.0.1'
+            ? 'http://localhost:3001'
+            : 'https://soul-vibe-api.onrender.com');
+      const DEFAULT_META = {
+        eyebrow: { en: 'CLIENT VOICES', ru: 'ОТЗЫВЫ КЛИЕНТОВ', el: 'ΦΩΝΕΣ ΠΕΛΑΤΩΝ' },
+        title: { en: 'What People Say About Us', ru: 'Что говорят о нас клиенты', el: 'Τι Λένε οι Πελάτες μας' },
+        lead: {
+          en: 'Verified reviews from our students and guests in their original language — from our website, booking platform, and Google.',
+          ru: 'Проверенные отзывы наших учеников и гостей на языке оригинала — с сайта студии, из системы записи и Google.',
+          el: 'Επαληθευμένες αξιολογήσεις από τους μαθητές και τους επισκέπτες μας.'
+        },
+        source_note: {
+          en: 'Verified client reviews from our website, booking platform, and Google.',
+          ru: 'Проверенные отзывы клиентов с сайта студии, из системы онлайн-записи и Google.',
+          el: 'Επαληθευμένες αξιολογήσεις πελατών από το SimplyBook και το Google.'
+        }
+      };
 
       function lang() {
         return (SVS_I18N && SVS_I18N.getLang) ? SVS_I18N.getLang() : 'en';
       }
+      function esc(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
       function tr(field) {
         if (!field) return '';
+        if (typeof field === 'string') return field;
         const l = lang();
         return field[l] || field.en || '';
+      }
+      function orig(field) {
+        if (!field) return '';
+        if (typeof field === 'string') return field;
+        return field.en || field.ru || field.el || '';
       }
       function stars(n) {
         return Array.from({ length: 5 }).map((_, i) => `<span style="opacity:${i < n ? 1 : .25}">${STAR_ICON}</span>`).join('');
       }
       function formatDate(iso) {
+        if (!iso) return '';
         const d = new Date(iso + 'T00:00:00');
+        if (isNaN(d.getTime())) return '';
         const l = lang();
         const locale = l === 'ru' ? 'ru-RU' : (l === 'el' ? 'el-GR' : 'en-GB');
         return d.toLocaleDateString(locale, { year: 'numeric', month: 'short' });
+      }
+      function countWord(n) {
+        const l = lang();
+        if (l === 'el') return 'αξιολογήσεις';
+        if (l !== 'ru') return n === 1 ? 'review' : 'reviews';
+        const m10 = n % 10, m100 = n % 100;
+        if (m10 === 1 && m100 !== 11) return 'отзыв';
+        if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return 'отзыва';
+        return 'отзывов';
       }
 
       function render() {
         const root = document.getElementById('reviewsRoot');
         if (!DATA || !root) return;
         const d = DATA;
+        const meta = d.meta || DEFAULT_META;
+        const reviews = d.reviews || [];
+        const avg = typeof d.avg_rating === 'number' ? d.avg_rating : (meta.avg_rating || 5.0);
+        const count = typeof d.count === 'number' ? d.count : (meta.count || reviews.length);
+        const replyLabel = lang() === 'ru' ? 'Ответ студии' : (lang() === 'el' ? 'Απάντηση στούντιο' : 'Studio reply');
+        const writeBtnLabel = lang() === 'ru' ? 'Оставить отзыв на сайте' : 'Leave a review on our website';
+        const writeBonusLabel = lang() === 'ru'
+          ? '+5 VIBES за честный отзыв на сайте студии'
+          : '+5 VIBES for an honest review on our website';
 
-        const cards = d.reviews.map(r => `
+        const cards = reviews.map(r => {
+          const subj = orig(r.subject);
+          const body = orig(r.text);
+          const reply = r.reply ? `<div class="rv-card-reply"><span class="rv-card-reply-label">${replyLabel}</span>${esc(r.reply)}</div>` : '';
+          const srcLabel = r.source === 'google'
+            ? 'Google'
+            : (r.source === 'website'
+                ? (lang() === 'ru' ? 'Сайт' : 'Website')
+                : (r.source === 'simplybook' ? 'SimplyBook' : ''));
+          const srcCls = r.source === 'google'
+            ? ' rv-card-source--google'
+            : (r.source === 'website' ? ' rv-card-source--website' : '');
+          const srcBadge = srcLabel
+            ? `<span class="rv-card-source${srcCls}">${srcLabel}</span>`
+            : '';
+          return `
           <div class="rv-card">
-            <div class="rv-card-stars">${stars(r.rating)}</div>
-            <p class="rv-card-subject">${tr(r.subject)}</p>
-            <p class="rv-card-text">${tr(r.text)}</p>
-            <div class="rv-card-footer">
-              <span class="rv-card-name">${r.name}</span>
-              <span class="rv-card-date">${formatDate(r.date)}</span>
+            <div class="rv-card-top">
+              <div class="rv-card-stars">${stars(r.rating)}</div>
+              ${srcBadge}
             </div>
-          </div>`).join('');
+            ${subj ? `<p class="rv-card-subject">${esc(subj)}</p>` : ''}
+            ${body ? `<p class="rv-card-text">${esc(body).replace(/\n/g, '<br>')}</p>` : ''}
+            ${reply}
+            <div class="rv-card-footer">
+              <span class="rv-card-author"><span class="m3-rv-avatar" aria-hidden="true">${esc((r.name || '?').trim().charAt(0).toUpperCase())}</span><span class="rv-card-name">${esc(r.name)}</span></span>
+              <span class="rv-card-date">${esc(formatDate(r.date))}</span>
+            </div>
+          </div>`;
+        }).join('');
 
         root.innerHTML = `
           <div style="margin-bottom: 8px;">
-            <p class="page-eyebrow">${tr(d.meta.eyebrow)}</p>
-            <h1 class="page-title">${tr(d.meta.title)}</h1>
-            <p class="page-lead">${tr(d.meta.lead)}</p>
+            <p class="page-eyebrow">${esc(tr(meta.eyebrow || DEFAULT_META.eyebrow))}</p>
+            <h1 class="page-title">${esc(tr(meta.title || DEFAULT_META.title))}</h1>
+            <p class="page-lead">${esc(tr(meta.lead || DEFAULT_META.lead))}</p>
           </div>
 
           <div class="rv-summary">
-            <div class="rv-summary-score">${d.meta.avg_rating.toFixed(1)}<span> / 5</span></div>
+            <div class="rv-summary-score">${Number(avg).toFixed(1)}<span> / 5</span></div>
             <div>
-              <div class="rv-stars">${stars(Math.round(d.meta.avg_rating))}</div>
-              <p class="rv-summary-meta">${d.meta.count} ${lang()==='ru'?'отзывов':(lang()==='el'?'αξιολογήσεις':'reviews')}</p>
+              <div class="rv-stars">${stars(Math.round(avg))}</div>
+              <p class="rv-summary-meta">${count} ${countWord(count)}</p>
             </div>
+            <div class="rv-summary-cta">
+              <button type="button" class="rv-write-btn" id="rvOpenModalBtn">${writeBtnLabel}</button>
+              <p class="rv-write-bonus">${writeBonusLabel}</p>
+            </div>
+          </div>
+
+          <div class="m3-rv-banner">
+            <span class="m3-rv-banner-ico" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4.5-3-7-6.5-7-10.5C5 7 7.5 4 12 3c4.5 1 7 4 7 7.5 0 4-2.5 7.5-7 10.5z"/><path d="M12 3v18"/></svg></span>
+            <div class="m3-rv-banner-body">
+              <strong>${lang() === 'ru' ? '+5 VIBES за честный отзыв' : '+5 VIBES for an honest review'}</strong>
+              <span>${lang() === 'ru' ? 'на сайте студии' : 'on our website'}</span>
+            </div>
+            <button type="button" class="m3-rv-banner-btn" id="rvOpenModalBtnMob" data-i18n="m3_rv_write">${lang() === 'ru' ? 'Написать' : 'Write'}</button>
           </div>
 
           <div class="rv-grid">${cards}</div>
 
-          <p class="rv-source-note">${tr(d.meta.source_note)}</p>
+          <p class="rv-source-note">${esc(tr(meta.source_note || DEFAULT_META.source_note))}</p>
         `;
         if (SVS_I18N && SVS_I18N.t) {
           root.querySelectorAll('[data-i18n]').forEach(el => {
@@ -340,15 +724,210 @@
             if (val && val !== key) el.textContent = val;
           });
         }
+        const openBtn = document.getElementById('rvOpenModalBtn');
+        if (openBtn) openBtn.addEventListener('click', openReviewModal);
+        const openBtnMob = document.getElementById('rvOpenModalBtnMob');
+        if (openBtnMob) openBtnMob.addEventListener('click', openReviewModal);
       }
 
-      fetch('/data/reviews.json', { cache: 'no-store' })
-        .then(r => r.json())
-        .then(json => { DATA = json; render(); })
-        .catch(() => {
+      /* ─── Inline Review Modal ─── */
+      const rvModal = document.getElementById('rvModal');
+      const rvModalPanel = document.getElementById('rvModalPanel');
+      const rvModalBackdrop = document.getElementById('rvModalBackdrop');
+      let modalRating = 5;
+      let modalSubmitted = false;
+
+      function getSavedUser() {
+        try {
+          const token = localStorage.getItem('svs_token');
+          if (!token) return null;
+          const payload = JSON.parse(decodeURIComponent(Array.prototype.map.call(
+            atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')),
+            function (c) { return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2); }
+          ).join('')));
+          if (!payload || (payload.exp && payload.exp * 1000 <= Date.now())) return null;
+          return { token, name: payload.name || '', email: payload.email || '' };
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function closeReviewModal() {
+        if (!rvModal) return;
+        rvModal.hidden = true;
+        document.body.style.overflow = '';
+      }
+
+      function renderModalBody() {
+        if (!rvModalPanel) return;
+        const isRu = lang() === 'ru';
+        const user = getSavedUser();
+        const closeBtnHtml = `
+          <button type="button" class="rv-modal-close" id="rvModalCloseBtn" aria-label="${isRu ? 'Закрыть' : 'Close'}">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>`;
+
+        if (modalSubmitted) {
+          rvModalPanel.innerHTML = `
+            <div style="display:flex;justify-content:flex-end;">${closeBtnHtml}</div>
+            <div class="rv-success">
+              <div class="rv-success-ico">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <h2 class="rv-modal-title" id="rvModalTitle">${isRu ? 'Спасибо за ваш отзыв' : 'Thank you for your review'}</h2>
+              <p class="rv-modal-sub" style="margin:8px 0 20px;">${isRu
+                ? 'Отзыв отправлен на проверку и скоро появится на сайте. После публикации мы начислим +5 VIBES на ваш счёт.'
+                : 'Your review has been sent for moderation and will appear on the website soon. Once published, we will add +5 VIBES to your account.'}</p>
+              <button type="button" class="rv-submit" id="rvDoneBtn">${isRu ? 'К отзывам' : 'Back to reviews'}</button>
+            </div>`;
+          const c = document.getElementById('rvModalCloseBtn');
+          const d = document.getElementById('rvDoneBtn');
+          if (c) c.addEventListener('click', closeReviewModal);
+          if (d) d.addEventListener('click', closeReviewModal);
+          return;
+        }
+
+        const starsHtml = [1, 2, 3, 4, 5].map(n => `
+          <button type="button" class="rv-star-btn${n <= modalRating ? ' is-on' : ''}" data-rv-star="${n}" aria-label="${n} / 5" aria-pressed="${n <= modalRating}">
+            ${STAR_ICON}
+          </button>`).join('');
+
+        rvModalPanel.innerHTML = `
+          <div class="rv-modal-head">
+            <div>
+              <span class="rv-modal-pill">+5 VIBES</span>
+              <h2 class="rv-modal-title" id="rvModalTitle">${isRu ? 'Оставить отзыв' : 'Leave a review'}</h2>
+              <p class="rv-modal-sub">${isRu
+                ? 'Поделитесь впечатлениями о Soul Vibe Space. После публикации администратор начислит +5 VIBES на ваш счёт.'
+                : 'Share your experience at Soul Vibe Space. Once published, we will add +5 VIBES to your account.'}</p>
+            </div>
+            ${closeBtnHtml}
+          </div>
+          <form id="rvForm" novalidate>
+            <div class="rv-field">
+              <span class="rv-label">${isRu ? 'Оценка' : 'Rating'}</span>
+              <div class="rv-star-picker" id="rvStarPicker">${starsHtml}</div>
+            </div>
+            <div class="rv-field">
+              <label class="rv-label" for="rvName">${isRu ? 'Ваше имя' : 'Your name'}</label>
+              <input class="rv-input" id="rvName" name="name" type="text" maxlength="80" required placeholder="${isRu ? 'Елена' : 'Elena'}" value="${esc(user ? user.name : '')}" />
+            </div>
+            <div class="rv-field">
+              <label class="rv-label" for="rvText">${isRu ? 'Ваш отзыв' : 'Your review'}</label>
+              <textarea class="rv-textarea" id="rvText" name="text" maxlength="2000" required placeholder="${isRu ? 'Что вам понравилось на занятии или в студии?' : 'What did you enjoy about the class or studio?'}"></textarea>
+            </div>
+            <div class="rv-field">
+              <label class="rv-label" for="rvEmail">${isRu ? 'Email для +5 VIBES (не публикуется)' : 'Email for +5 VIBES (optional, kept private)'}</label>
+              <input class="rv-input" id="rvEmail" name="email" type="email" maxlength="120" placeholder="you@example.com" value="${esc(user ? user.email : '')}" />
+            </div>
+            <input class="rv-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <p class="rv-error" id="rvFormError" hidden></p>
+            <button type="submit" class="rv-submit" id="rvSubmitBtn">${isRu ? 'Отправить отзыв' : 'Send review'}</button>
+          </form>`;
+
+        const closeBtn = document.getElementById('rvModalCloseBtn');
+        if (closeBtn) closeBtn.addEventListener('click', closeReviewModal);
+
+        rvModalPanel.querySelectorAll('[data-rv-star]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            modalRating = Number(btn.getAttribute('data-rv-star')) || 5;
+            rvModalPanel.querySelectorAll('[data-rv-star]').forEach(b => {
+              const v = Number(b.getAttribute('data-rv-star'));
+              b.classList.toggle('is-on', v <= modalRating);
+              b.setAttribute('aria-pressed', String(v <= modalRating));
+            });
+          });
+        });
+
+        const form = document.getElementById('rvForm');
+        if (form) {
+          form.addEventListener('submit', async (ev) => {
+            ev.preventDefault();
+            const errEl = document.getElementById('rvFormError');
+            const submitBtn = document.getElementById('rvSubmitBtn');
+            const name = (form.name.value || '').trim();
+            const text = (form.text.value || '').trim();
+            const email = (form.email.value || '').trim();
+            const website = (form.website.value || '').trim();
+
+            if (name.length < 2 || text.length < 10) {
+              errEl.textContent = isRu
+                ? 'Укажите ваше имя и напишите отзыв (от 10 символов).'
+                : 'Please enter your name and at least 10 characters for your review.';
+              errEl.hidden = false;
+              return;
+            }
+            errEl.hidden = true;
+            submitBtn.disabled = true;
+            submitBtn.textContent = isRu ? 'Отправляем...' : 'Sending...';
+
+            try {
+              const headers = { 'Content-Type': 'application/json' };
+              if (user && user.token) headers.Authorization = 'Bearer ' + user.token;
+              const resp = await fetch(API_BASE + '/api/reviews', {
+                method: 'POST',
+                headers,
+                body: JSON.stringify({
+                  name,
+                  text,
+                  email: email || undefined,
+                  rating: modalRating,
+                  lang: lang(),
+                  website,
+                }),
+              });
+              const data = await resp.json().catch(() => ({}));
+              if (!resp.ok || !data.ok) {
+                throw new Error(data.error || 'failed');
+              }
+              modalSubmitted = true;
+              renderModalBody();
+            } catch (_) {
+              errEl.textContent = isRu
+                ? 'Не удалось отправить отзыв. Попробуйте ещё раз.'
+                : 'Could not send your review. Please try again.';
+              errEl.hidden = false;
+              submitBtn.disabled = false;
+              submitBtn.textContent = isRu ? 'Отправить отзыв' : 'Send review';
+            }
+          });
+        }
+      }
+
+      function openReviewModal() {
+        if (!rvModal) return;
+        modalRating = 5;
+        modalSubmitted = false;
+        renderModalBody();
+        rvModal.hidden = false;
+        document.body.style.overflow = 'hidden';
+      }
+
+      if (rvModalBackdrop) rvModalBackdrop.addEventListener('click', closeReviewModal);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && rvModal && !rvModal.hidden) closeReviewModal();
+      });
+
+      function loadFallback() {
+        return fetch('/data/reviews.json', { cache: 'no-store' })
+          .then(r => r.json())
+          .then(json => { DATA = json; render(); });
+      }
+
+      fetch(API_BASE + '/api/reviews')
+        .then(r => r.ok ? r.json() : Promise.reject(new Error('api')))
+        .then(json => {
+          if (json && json.ok && Array.isArray(json.reviews) && json.reviews.length) {
+            DATA = { meta: DEFAULT_META, avg_rating: json.avg_rating, count: json.count, reviews: json.reviews };
+            render();
+          } else {
+            return loadFallback();
+          }
+        })
+        .catch(() => loadFallback().catch(() => {
           const root = document.getElementById('reviewsRoot');
           if (root) root.innerHTML = '<p class="rlist-skeleton">Could not load reviews. Please try again later.</p>';
-        });
+        }));
 
       window.addEventListener('svs:langchange', render);
     })();

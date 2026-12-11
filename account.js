@@ -184,8 +184,8 @@ function togglePw(inputId, btn) {
   const hidden = input.type === 'password';
   input.type = hidden ? 'text' : 'password';
   btn.innerHTML = hidden
-    ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>'
-    : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+    ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>'
+    : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
 }
 
 // ── Auth: Login ────────────────────────────────────────────────────────────────
@@ -297,9 +297,11 @@ function showDashboard(client) {
   if (authEl) authEl.style.display = 'none';
   if (dashEl) dashEl.classList.add('visible');
 
-  // Widen the right panel for dashboard
+  // Switch layout from 50/50 login split to full-width 2-column dashboard on desktop
+  const bodyEl = document.querySelector('.acc-body');
+  if (bodyEl) bodyEl.classList.add('is-dashboard');
   const rightEl = document.getElementById('accRight');
-  if (rightEl) rightEl.style.alignItems = 'flex-start';
+  if (rightEl) rightEl.style.alignItems = '';
 
   const firstName = (client.name || '').split(' ')[0];
   const fullName  = client.name || firstName;
@@ -428,8 +430,16 @@ function renderVibes() {
   if (!hasVibes && !pending) {
     if (head) head.style.display = 'none';
     box.classList.add('vibes-card--none');
-    box.innerHTML = '<p class="vibes-note">' + escHtml(vt('vibes_none_lead', 'Classes are cheaper with a Class Pass.')) + '</p>'
-      + '<a class="vibes-cta" href="/pricing">' + escHtml(vt('vibes_see_passes', 'See Class Passes')) + ' →</a>';
+    var userEmail = (parseJWT(getToken()) || {}).email || '';
+    var waTpl = vt('vibes_none_wa_msg', 'Hi! I signed in on the website with {email}, and I already have a Class Pass at the studio. Could you please link my balance?');
+    var waText = userEmail ? waTpl.replace('{email}', userEmail) : waTpl.replace(/\s*with \{email\}/, '').replace(/\s*с почтой \{email\}/, '').replace(/\s*με το \{email\}/, '');
+    var waHref = 'https://wa.me/35795642888?text=' + encodeURIComponent(waText);
+    box.innerHTML = '<div class="vibes-none-row">'
+      + '<p class="vibes-note">' + escHtml(vt('vibes_none_lead', 'Classes are cheaper with a Class Pass.')) + '</p>'
+      + '<a class="vibes-cta" href="/pricing">' + escHtml(vt('vibes_see_passes', 'See Class Passes')) + ' →</a>'
+      + '</div>'
+      + '<p class="vibes-none-help">' + escHtml(vt('vibes_none_help', 'Already have a Class Pass or Starter Pack at the studio?')) + ' '
+      + '<a class="vibes-none-wa" href="' + waHref + '" target="_blank" rel="noopener">' + escHtml(vt('vibes_none_wa', 'Message us on WhatsApp')) + '</a></p>';
     return;
   }
   if (head) head.style.display = '';
@@ -815,7 +825,7 @@ function renderBookingCard(b) {
   const teacher     = bkTeacher(b);
   const cancelBtn   = showCancel
     ? `<button type="button" class="booking-cancel-btn" onclick="cancelBooking('${escHtml(String(b.id))}', this)">
-         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
          <span>${escHtml(vt('bk_cancel_btn', 'Cancel booking'))}</span>
        </button>`
     : '';
@@ -1020,9 +1030,11 @@ function logout() {
   var vs = document.getElementById('vibesSection'); if (vs) vs.hidden = true;
   if (typeof resetBirthday === 'function') resetBirthday();
   if (typeof resetActivity === 'function') resetActivity();
+  const bodyEl  = document.querySelector('.acc-body');
   const dashEl  = document.getElementById('accDashboard');
   const authEl  = document.getElementById('accAuth');
   const rightEl = document.getElementById('accRight');
+  if (bodyEl)  bodyEl.classList.remove('is-dashboard');
   if (dashEl)  dashEl.classList.remove('visible');
   if (authEl)  authEl.style.display = '';
   if (rightEl) rightEl.style.alignItems = '';
@@ -1099,7 +1111,10 @@ function logout() {
       const avatarEl2 = document.getElementById('dashAvatar');
       if (avatarEl2) avatarEl2.textContent = firstName.charAt(0).toUpperCase();
       updateHeaderBtn(firstName);
-    } catch { logout(); }
+    } catch (err) {
+      // Log out only on real 401/403 auth failure, never on transient network/5xx hiccups
+      if (err && (err.status === 401 || err.status === 403)) logout();
+    }
   }
 })();
 
@@ -1129,6 +1144,12 @@ function refreshSubmitButtonLabels() {
 }
 window.addEventListener('svs:langchange', refreshSubmitButtonLabels);
 refreshSubmitButtonLabels();
+window.addEventListener('svs:booking-created', function () {
+  if (isTokenValid(getToken())) {
+    loadBookings(true);
+    loadVibes(true);
+  }
+});
 
 // ── Google Sign-In ─────────────────────────────────────────────────────────────
 async function handleGoogleSignIn(response) {
