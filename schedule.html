@@ -163,6 +163,16 @@
     }
     .filter-pill:hover { border-color: var(--accent); color: var(--accent); }
     .filter-pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .yd-info-strip {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      margin: 4px 0 12px; padding: 12px 16px; border-radius: 14px;
+      background: #f3eefb; border: 1px solid #dccff0; color: #4a2c7a;
+      font-size: 14px; line-height: 1.4; text-decoration: none;
+    }
+    .yd-info-strip[hidden] { display: none; }
+    .yd-info-strip:hover { background: #ebe2f8; }
+    .yd-info-strip strong { font-weight: 700; }
+    .yd-info-strip .yd-info-arrow { flex: 0 0 auto; font-weight: 700; white-space: nowrap; }
     .filter-pill--yogaday {
       display: inline-flex;
       align-items: center;
@@ -1004,6 +1014,9 @@
         </div>
       </div>
 
+      <!-- Open Yoga Day: link to the event page with full details -->
+      <a class="yd-info-strip" id="ydInfoStrip" href="https://yogaday.soulvibespace.com/" target="_blank" rel="noopener" hidden></a>
+
       <!-- Result count -->
       <p class="schedule-meta" id="scheduleMeta"></p>
 
@@ -1542,7 +1555,39 @@
     }
 
     // ── Render ───────────────────────────────────────────────────
+    function updateYdStrip() {
+      const el = document.getElementById('ydInfoStrip');
+      if (!el) return;
+      const on = _activeCat === 'YogaDay';
+      el.hidden = !on;
+      if (!on) return;
+      const ru = _lang() === 'ru';
+      el.innerHTML = '<span><strong>Open Yoga Day · 13.12</strong> — '
+        + (ru ? 'программа дня, преподаватели и детали праздника' : 'full programme, teachers and event details')
+        + '</span><span class="yd-info-arrow">' + (ru ? 'Подробнее →' : 'Details →') + '</span>';
+    }
+
+    // ── Direct booking links: /schedule?book=<service_id>&date=YYYY-MM-DD&time=HH:MM ──
+    (function initDeepBook() {
+      let sp;
+      try { sp = new URLSearchParams(location.search); } catch { return; }
+      const svc = (sp.get('book') || '').replace(/[^0-9]/g, '');
+      if (!svc) return;
+      const date = /^\d{4}-\d{2}-\d{2}$/.test(sp.get('date') || '') ? sp.get('date') : null;
+      let time = sp.get('time') || '';
+      time = /^\d{1,2}:\d{2}(:\d{2})?$/.test(time) ? (time.length <= 5 ? time.padStart(5, '0') + ':00' : time) : null;
+      let tries = 0;
+      const go = () => {
+        if (typeof BookingModal !== 'undefined' && document.getElementById('bookingModal')) {
+          BookingModal.open(svc, date, date ? time : null);
+          try { window.svsTrack && window.svsTrack('booking_deeplink', { service_id: svc, class_date: date || undefined }); } catch {}
+        } else if (++tries < 40) setTimeout(go, 150);
+      };
+      if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+    })();
+
     function render() {
+      updateYdStrip();
       hideSkeleton();
       updateNavLabel();
       updateViewToggle();
