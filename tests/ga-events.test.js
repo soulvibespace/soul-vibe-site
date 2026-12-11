@@ -179,6 +179,19 @@ t('booking-modal.js: _track чистит пустые параметры и не
   fn2('booking_start', {}); // без svsTrack — тихо
 });
 
+// ── booking-modal.js: язык писем о записи (#213) ─────────────────────────────
+t('booking-modal.js: /api/booking/book получает lang ru/en, греческий → en', () => {
+  const src = read('booking-modal.js');
+  const at = src.indexOf('/api/booking/book');
+  const req = src.slice(at, src.indexOf('})', src.indexOf('JSON.stringify({', at)));
+  assert.match(req, /lang: _bookLang\(\)/);
+  const fns = src.slice(src.indexOf('function _lang() {'), src.indexOf('function _t(dict)'));
+  for (const [html, want] of [['ru', 'ru'], ['ru-RU', 'ru'], ['en', 'en'], ['el', 'en'], ['', 'en'], ['de', 'en']]) {
+    const doc = { documentElement: { lang: html } };
+    assert.strictEqual(new Function('document', fns + '; return _bookLang();')(doc), want, `html lang=${html}`);
+  }
+});
+
 (async () => {
   for (const [name, fn] of tests) { await fn(); n++; console.log('ok -', name); }
   console.log(`ga-events: ${n} тестов, все прошли`);

@@ -114,6 +114,11 @@ const BookingModal = (() => {
     return (l === 'ru' || l === 'el') ? l : 'en';
   }
 
+  // Язык писем о записи (#213): у бэкенда только RU и EN, греческий → EN.
+  function _bookLang() {
+    return _lang() === 'ru' ? 'ru' : 'en';
+  }
+
   function _t(dict) {
     const l = _lang();
     return dict[l] || dict.en;
@@ -1275,7 +1280,8 @@ const BookingModal = (() => {
           service_id: _selectedService,
           unit_id,
           date: _selectedDate,
-          time: _selectedSlot
+          time: _selectedSlot,
+          lang: _bookLang()
         })
       });
       const data = await res.json();
