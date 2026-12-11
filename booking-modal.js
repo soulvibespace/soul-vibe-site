@@ -1272,8 +1272,19 @@ const BookingModal = (() => {
     const service = _services?.find(s => String(s.id) === String(_selectedService));
     const unit_id = service?.unit_ids?.[0] ? parseInt(service.unit_ids[0]) : null;
 
+    // SimplyBook sometimes needs 20–30 s to create a booking. Tell the client we
+    // are still working instead of leaving a bare "..." button, and stop waiting
+    // after 60 s with a hint to check "My bookings" (the booking may still go through).
+    const _ru = _lang() === 'ru';
+    const _slowTimer = setTimeout(() => {
+      if (btn) btn.textContent = _ru ? 'Подтверждаем запись… ещё несколько секунд' : 'Confirming your booking… a few more seconds';
+    }, 6000);
+    const _ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    const _abortTimer = _ctrl ? setTimeout(() => _ctrl.abort(), 60000) : null;
+
     try {
       const res = await fetch(`${API_BASE}/api/booking/book`, {
+        signal: _ctrl ? _ctrl.signal : undefined,
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
         body: JSON.stringify({
@@ -1285,6 +1296,7 @@ const BookingModal = (() => {
         })
       });
       const data = await res.json();
+      clearTimeout(_slowTimer); if (_abortTimer) clearTimeout(_abortTimer);
       if (!res.ok || !data.ok) throw new Error(data.error || 'Booking failed');
 
       _lastBooking = data.booking;
@@ -1297,7 +1309,15 @@ const BookingModal = (() => {
       _renderStep('success');
       try { window.dispatchEvent(new CustomEvent('svs:booking-created')); } catch (_) {}
     } catch (err) {
+      clearTimeout(_slowTimer); if (_abortTimer) clearTimeout(_abortTimer);
       if (btn) { btn.disabled = false; btn.textContent = _k('bm_confirm_btn'); }
+      if (err && err.name === 'AbortError' && errEl) {
+        errEl.textContent = _ru
+          ? 'Бронирование заняло дольше обычного. Запись могла пройти — загляните в «Мои записи» в кабинете, прежде чем записываться ещё раз.'
+          : 'This is taking longer than usual. Your booking may have gone through — please check My bookings in your account before trying again.';
+        errEl.style.display = '';
+        return;
+      }
       if (errEl) {
         // Show human-friendly error message
         const rawMsg = err.message || 'Booking failed';
