@@ -261,6 +261,30 @@
     .rv-card-name { font-family: var(--font-sans); font-size: .85rem; font-weight: 600; color: var(--text-primary); }
     .rv-card-date { font-size: .76rem; color: var(--text-secondary); }
 
+    /* Кнопка «Читать отзывы в Google» — ведёт на карточку студии на Google Картах */
+    .rv-google {
+      display: flex; align-items: center; gap: 14px;
+      margin-top: var(--space-8, 32px); padding: 16px 20px;
+      background: #fff; border: 1px solid var(--border, #e7e2ee); border-radius: 14px;
+      text-decoration: none; color: inherit;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    .rv-google:hover { border-color: var(--color-primary, #6f5f8c); box-shadow: 0 4px 14px rgba(60, 40, 90, .08); }
+    .rv-google-logo { flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; background: #f8f9fa; display: grid; place-items: center; }
+    .rv-google-body { flex: 1; min-width: 0; }
+    .rv-google-body strong { display: block; font-size: .95rem; color: var(--text-primary); line-height: 1.3; }
+    .rv-google-body span { display: block; margin-top: 2px; font-size: .8rem; color: var(--text-secondary); }
+    .rv-google-btn {
+      flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px;
+      padding: 9px 16px; border-radius: 999px; border: 1px solid var(--color-primary, #6f5f8c);
+      color: var(--color-primary, #6f5f8c); font-size: .84rem; font-weight: 600; white-space: nowrap;
+    }
+    .rv-google:hover .rv-google-btn { background: var(--color-primary, #6f5f8c); color: #fff; }
+    @media (max-width: 540px) {
+      .rv-google { flex-wrap: wrap; padding: 14px 16px; gap: 12px; }
+      .rv-google-btn { width: 100%; justify-content: center; }
+    }
+
     .rv-source-note {
       margin-top: var(--space-8); padding: 16px 20px; background: var(--surface); border-radius: 10px;
       font-size: .82rem; color: var(--text-secondary); line-height: 1.6; border-left: 3px solid var(--accent);
@@ -590,6 +614,7 @@
     (function () {
       let DATA = null;
       const STAR_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>';
+      const GOOGLE_G = '<svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
       const API_BASE = window.SVS_API_BASE
         || (location.hostname === 'localhost' || location.hostname === '127.0.0.1'
             ? 'http://localhost:3001'
@@ -598,13 +623,13 @@
         eyebrow: { en: 'CLIENT VOICES', ru: 'ОТЗЫВЫ КЛИЕНТОВ', el: 'ΦΩΝΕΣ ΠΕΛΑΤΩΝ' },
         title: { en: 'What People Say About Us', ru: 'Что говорят о нас клиенты', el: 'Τι Λένε οι Πελάτες μας' },
         lead: {
-          en: 'Verified reviews from our students and guests in their original language — from our website, booking platform, and Google.',
-          ru: 'Проверенные отзывы наших учеников и гостей на языке оригинала — с сайта студии, из системы записи и Google.',
+          en: 'Verified reviews from our students and guests, in their original language — from our website and booking platform.',
+          ru: 'Проверенные отзывы наших учеников и гостей на языке оригинала — с сайта студии и из системы записи.',
           el: 'Επαληθευμένες αξιολογήσεις από τους μαθητές και τους επισκέπτες μας.'
         },
         source_note: {
-          en: 'Verified client reviews from our website, booking platform, and Google.',
-          ru: 'Проверенные отзывы клиентов с сайта студии, из системы онлайн-записи и Google.',
+          en: 'Verified client reviews from our website and online booking system. You can find more reviews on our Google Maps page.',
+          ru: 'Проверенные отзывы клиентов с сайта студии и из системы онлайн-записи. Больше отзывов — на нашей странице в Google Картах.',
           el: 'Επαληθευμένες αξιολογήσεις πελατών από το SimplyBook και το Google.'
         }
       };
@@ -723,6 +748,15 @@
           </div>
 
           <div class="rv-grid">${cards}</div>
+
+          <a class="rv-google" href="https://g.co/kgs/G6ZR1W7" target="_blank" rel="noopener" data-track="reviews_google_click">
+            <span class="rv-google-logo" aria-hidden="true">${GOOGLE_G}</span>
+            <span class="rv-google-body">
+              <strong>${lang() === 'ru' ? 'Больше отзывов — в Google' : 'More reviews on Google'}</strong>
+              <span>${lang() === 'ru' ? 'Карточка Soul Vibe Space на Google Картах' : 'Soul Vibe Space on Google Maps'}</span>
+            </span>
+            <span class="rv-google-btn">${lang() === 'ru' ? 'Читать отзывы в Google' : 'Read reviews on Google'}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+          </a>
 
           <p class="rv-source-note">${esc(tr(meta.source_note || DEFAULT_META.source_note))}</p>
         `;
