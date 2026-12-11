@@ -2,14 +2,15 @@
 
 План в два этапа:
 1. **Сейчас (до 1 декабря): app.soulvibespace.com.** Новый сайт открывается параллельно, а soulvibespace.com и www остаются на Squarespace до Yoga Day **13.12**: там идут массовые регистрации. app.* закрыт от поиска (noindex).
-2. **Через несколько дней после 13.12: переключение апекса.** soulvibespace.com и www переходят на Netlify. Основной адрес: **https://www.soulvibespace.com**, голый домен Netlify сам ведёт на www. app.soulvibespace.com остаётся рабочим алиасом для установленных PWA, без редиректа и с noindex.
+2. **11.12.2026 (решение Виктории, до Yoga Day): переключение апекса.** soulvibespace.com и www переходят на Netlify. Основной адрес: **https://www.soulvibespace.com**, голый домен Netlify сам ведёт на www. app.soulvibespace.com остаётся рабочим алиасом для установленных PWA, без редиректа и с noindex.
 
 Почему основным будет www, а не голый домен:
 - В Google сейчас проиндексированы адреса `https://www.soulvibespace.com/…`. Если хост останется тем же, Google увидит переезд как обычное обновление страниц.
 - Netlify рекомендует при внешнем DNS делать основным поддомен: www работает через CDN по CNAME, а голый домен ходит через один балансировщик.
 - Поток GA4 `G-TK6J5M87YL` уже заведён на www.soulvibespace.com.
 
-Не трогаем никогда: `yoga-cyprus.com` (301 → soulvibespace.simplybook.it, используется в Google Картах), `book.soulvibespace.com` (SimplyBook), MX Mailgun, NS у Squarespace (бывший Google Domains: `ns-cloud-a1…a4.googledomains.com`).
+`yoga-cyprus.com` (GoDaddy, используется в Google Картах): переадресация меняется с SimplyBook на `https://www.soulvibespace.com/schedule` (решение 11.12.2026), домен и DNS не трогаем.
+Не трогаем никогда: `book.soulvibespace.com` (SimplyBook), MX Mailgun, NS у Squarespace (бывший Google Domains: `ns-cloud-a1…a4.googledomains.com`).
 DNS домена: регистратор Squarespace Domains, записи правятся в Squarespace → Domains → soulvibespace.com → DNS.
 
 ## Что уже готово в коде
@@ -50,7 +51,7 @@ DNS домена: регистратор Squarespace Domains, записи пр�
    - сквозная проверка с телефона и компьютера: вход по коду из письма, вход через Google, запись на занятие, кабинет, онлайн-оплата с возвратом на `app.…/payment`, отмена → `app.…/pricing?payment=cancelled`, ссылка в письме ведёт на app.*.
 8. [ ] Предупредить администратора: гости, вошедшие на soul-vibe-space.netlify.app, на app.* войдут заново. Вход хранится отдельно для каждого адреса, и cookie-баннер тоже спросит ещё раз.
 
-## Этап 2. Переключение апекса (через несколько дней после 13.12, утро, вне занятий)
+## Этап 2. Переключение апекса (11.12.2026, днём, вне пиковой записи)
 
 9. [ ] **Netlify → Domain management**: добавить `www.soulvibespace.com` и сделать его **Primary domain** (apex добавится сам и будет вести на www). `app.soulvibespace.com` оставить алиасом. Netlify автоматически перенаправляет только apex ↔ www, другие поддомены нет, поэтому app.* продолжит открываться без редиректа.
 10. [ ] **DNS в Squarespace Domains** (по [инструкции Netlify](https://docs.netlify.com/manage/domains/configure-domains/configure-external-dns/)):
