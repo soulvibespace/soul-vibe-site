@@ -34,6 +34,9 @@
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
 
+  <!-- #210: соединения заранее — шрифты Fontshare (CSS + файлы) -->
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
   <link href="https://api.fontshare.com/v2/css?f[]=zodiak@300,400,500,700&f[]=work-sans@300,400,500,600,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 
@@ -409,7 +412,7 @@
     <!-- Единая шапка: источник tools/header.html, вставляется tools/header.py. Не правьте вручную на страницах. -->
     <div class="header-inner container">
       <a href="/" class="logo" aria-label="Soul Vibe Space — Home">
-        <img src="/images/logo.png" alt="Soul Vibe Space" class="logo-full" width="200" height="96" />
+        <img src="/images/logo.webp" alt="Soul Vibe Space" class="logo-full" width="200" height="96" />
       </a>
 
       <nav class="nav" aria-label="Main navigation">
@@ -499,6 +502,8 @@
         <a href="https://wa.me/35795642888" class="mobile-nav-pill" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.75a8.5 8.5 0 0 1-12.4 7.55L3.5 20.5l1.25-4.4A8.5 8.5 0 1 1 20.5 11.75z"/></svg><span>WhatsApp</span></a>
       </div>
     </div>
+    <!-- #210: место под полоску «Новый сайт» резервируется сразу, пока cookie-banner.js не загрузился, — иначе вся страница прыгает вниз на 41px (CLS). Условия те же, что в cookie-banner.js; текст и кнопку туда же подставляет cookie-banner.js, а если полоска не нужна — убирает заготовку. -->
+    <script>(function(){try{var h=document.currentScript&&document.currentScript.parentNode,n=navigator,m=window.matchMedia,p=(location.pathname||'/').replace(/\/+$/,'')||'/';if(!h||!h.parentNode||(m&&m('(display-mode: standalone)').matches)||n.standalone===true||Date.now()>Date.parse('2027-01-31T23:59:59Z')||p.indexOf('/admin')===0||['/account','/account.html','/payment','/payment.html','/auth-callback','/auth-callback.html','/404','/404.html'].indexOf(p)!==-1||localStorage.getItem('svs_new_site_welcome_v1')==='1'||localStorage.getItem('svs_token'))return;if(!(m?m('(max-width: 900px)').matches:window.innerWidth<=900)&&!/Android|iPhone|iPad|iPod|Mobile/i.test(n.userAgent||''))return;var s=document.createElement('div');s.id='svs-welcome-strip';s.className='svs-welcome-strip svs-welcome-strip--pending';s.setAttribute('aria-hidden','true');s.innerHTML='<span class="svs-welcome-strip-ph"></span>';h.parentNode.insertBefore(s,h.nextSibling)}catch(e){}})();</script>
   </header>
 
   <!-- ═══ CONTACT PAGE ═══ -->
@@ -706,7 +711,7 @@
     <div class="container footer-inner">
       <div class="footer-brand">
         <a href="/" class="logo" aria-label="Soul Vibe Space">
-          <img src="/images/logo.png" alt="Soul Vibe Space" class="logo-full logo-full--footer" width="180" height="87" loading="lazy" />
+          <img src="/images/logo.webp" alt="Soul Vibe Space" class="logo-full logo-full--footer" width="180" height="87" loading="lazy" />
         </a>
         <p class="footer-tagline" data-i18n="footer_tagline">Movement, mindfulness and community in Limassol, Cyprus.</p>
         <div class="footer-social">
@@ -736,7 +741,7 @@
           <a href="/rental" data-i18n="nav_rent">Rental &amp; Coworking</a>
           <a href="/reviews" data-i18n="footer_reviews">Reviews</a>
           <a href="/contact#faq" data-i18n="nav_faq">FAQ</a>
-          <a href="/schedule" onclick="if(window.ClassModal){event.preventDefault();ClassModal.open(null,null,null)}" data-i18n="footer_book">Book a class</a>
+          <a href="/schedule" data-i18n="footer_book">Book a class</a>
         </nav>
       </div>
       <div class="footer-contact">
@@ -781,6 +786,7 @@
     </div>
   </div>
 
+  <script src="/cookie-banner.js" async></script>
   <script src="i18n.js"></script>
   <script src="services-filter.js"></script>
   <script defer src="contact-form.js"></script>
@@ -826,7 +832,6 @@
     });
   })();
   </script>
-<script src="/cookie-banner.js" defer></script>
   <script src="/compact.js" defer></script>
 </body>
 </html>

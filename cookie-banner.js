@@ -47,8 +47,20 @@
     try { return (localStorage.getItem(LANG_KEY) || 'en').toLowerCase(); } catch(e) { return 'en'; }
   }
 
-  function render() {
-    var lang = getLang();
+  // Язык до того, как i18n.js (init на DOMContentLoaded) сохранит выбор: ?lang=, путь /ru/, сохранённый.
+  // Нужен только для раннего показа (#210); итоговый текст после svs:langchange — как раньше, getLang().
+  function earlyLang() {
+    try {
+      var q = (new URLSearchParams(location.search).get('lang') || '').toLowerCase();
+      if (q === 'en' || q === 'ru') return q;
+    } catch (e) {}
+    var p = location.pathname || '/';
+    if (p === '/ru' || p.indexOf('/ru/') === 0) return 'ru';
+    return getLang();
+  }
+
+  function render(langOverride) {
+    var lang = langOverride || getLang();
     var t = T[lang] || T.en;
 
     var banner = document.createElement('div');
@@ -105,10 +117,24 @@
     banner.appendChild(msg);
     banner.appendChild(btnWrap);
     document.body.appendChild(banner);
+
+    // Тексты на языке страницы, когда i18n.js его определил (или пользователь переключил).
+    window.addEventListener('svs:langchange', function () {
+      if (!banner.parentNode) return;
+      var tt = T[getLang()] || T.en;
+      banner.setAttribute('aria-label', tt.label);
+      msg.innerHTML = tt.text + ' <a href="' + PRIVACY_COOKIES_URL + '" style="color:var(--accent,#9b7ab8);text-decoration:underline">' + tt.link + '</a>.';
+      btnAccept.textContent = tt.accept;
+      btnReject.textContent = tt.reject;
+    });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', render);
+  // #210: скрипт подключён с async в конце <body> — показываем плашку сразу, не дожидаясь
+  // DOMContentLoaded (иначе она ждёт все defer-скрипты и на телефоне появляется через секунды).
+  if (document.readyState === 'loading' && document.body) {
+    render(earlyLang());
+  } else if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { render(); });
   } else {
     render();
   }
@@ -183,11 +209,19 @@
   }
 
   function mountMobileStrip() {
-    if (stripEl || isDesktop() || !shouldShowBase()) return;
+    // Заготовку (#210) ставит скрипт в шапке (tools/header.html) ещё до загрузки страницы,
+    // чтобы место под полоску было сразу. Здесь её заполняем или убираем, если полоска не нужна.
+    var pending = document.getElementById('svs-welcome-strip');
+    if (stripEl) return;
+    if (isDesktop() || !shouldShowBase()) {
+      if (pending && pending.parentNode) pending.parentNode.removeChild(pending);
+      return;
+    }
     var header = document.querySelector('header.header, header');
-    stripEl = document.createElement('div');
+    stripEl = pending || document.createElement('div');
     stripEl.id = 'svs-welcome-strip';
     stripEl.className = 'svs-welcome-strip';
+    stripEl.removeAttribute('aria-hidden');
     stripEl.setAttribute('role', 'region');
     stripEl.setAttribute('aria-label', t('welcome_badge', 'New website'));
     fillStrip(stripEl);
@@ -203,7 +237,9 @@
     window.addEventListener('svs:langchange', function () {
       if (stripEl) fillStrip(stripEl);
     });
-    if (header && header.parentNode) {
+    if (pending) {
+      // уже на месте, сразу под шапкой
+    } else if (header && header.parentNode) {
       header.parentNode.insertBefore(stripEl, header.nextSibling);
     } else if (document.body) {
       document.body.insertBefore(stripEl, document.body.firstChild);
@@ -271,6 +307,8 @@
       mountMobileStrip();
       return;
     }
+    var pendingStrip = document.getElementById('svs-welcome-strip');
+    if (pendingStrip && pendingStrip.parentNode) pendingStrip.parentNode.removeChild(pendingStrip);
     if (!shouldShow()) return;
     if (document.getElementById('svs-cookie-banner')) {
       window.addEventListener('svs:consent', function onConsent() {

@@ -3,6 +3,12 @@
   publish = "dist"
   command = "bash build.sh"
 
+# Netlify Image CDN (#210): фото занятий и преподавателей из SimplyBook отдаются через
+# /.netlify/images?url=…&w=… — ужатыми до размера показа (WebP/AVIF), а не полным JPEG.
+# Адреса строит svsImgCdn() в i18n.js; при ошибке картинка откатывается на исходный URL.
+[images]
+  remote_images = ["https://simplybook\\.me/uploads/.*"]
+
 # Studio & Space Rental lives on its own page again (rental.html → /rental).
 # Old in-page anchors (/pricing#rooms etc.) are forwarded to /rental by a small
 # script in pricing.html, because URL fragments never reach the server.

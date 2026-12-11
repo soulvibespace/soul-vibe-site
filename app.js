@@ -121,6 +121,12 @@
     return SB_CDN_HOME + '/uploads/soulvibespace/image_files/preview/' + p.replace(/^\/.*\//g, '').replace(/^.*\//, '');
   }
 
+  // Фото из SimplyBook — через Netlify Image CDN (svsImgCdn в i18n.js), с откатом на исходный адрес.
+  function sbImg(url, w, h) {
+    return (typeof window.svsImgCdn === 'function') ? window.svsImgCdn(url, w, h) : url;
+  }
+  var SB_IMG_FB = 'if(window.svsImgFallback&&svsImgFallback(this))return;';
+
   function escH(s) {
     return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
@@ -320,7 +326,7 @@
               + '<span class="mob-slot-time">' + escH(time) + '</span>'
             + '</div>'
             + (pic
-                ? '<img class="mob-slot-thumb" src="' + escH(pic) + '" alt="" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">'
+                ? '<img class="mob-slot-thumb" src="' + escH(sbImg(pic, 144, 144)) + '" data-svs-orig="' + escH(pic) + '" alt="" loading="lazy" decoding="async" onerror="' + SB_IMG_FB + 'this.style.display=\'none\'">'
                 : '<span class="mob-slot-thumb" aria-hidden="true"></span>')
             + '<div class="mob-slot-info">'
               + '<p class="mob-slot-title">' + escH(title) + '</p>'
@@ -421,7 +427,7 @@
             return '<div class="service-card" onclick="ClassModal.open(\'' + svc.id + '\',null,null)" style="cursor:pointer">'
               + '<div class="service-card-img-wrap">'
               + (photo
-                ? '<img class="service-card-img" src="' + photo + '" alt="' + escH(svc.name) + '" loading="lazy" onerror="this.parentNode.style.background=\'var(--surface-2)\';this.style.display=\'none\'" />'
+                ? '<img class="service-card-img" src="' + escH(sbImg(photo, 720)) + '" data-svs-orig="' + escH(photo) + '" alt="' + escH(svc.name) + '" loading="lazy" decoding="async" onerror="' + SB_IMG_FB + 'this.parentNode.style.background=\'var(--surface-2)\';this.style.display=\'none\'" />'
                 : '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;opacity:.2"><svg width=48 height=48 viewBox=\'0 0 24 24\' fill=none stroke=currentColor stroke-width=1.2><path d=\'M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\'/></svg></div>')
               + (catLbl ? '<span class="service-badge" style="--badge-color:' + color + '">' + escH(catLbl) + '</span>' : '')
               + '</div><div class="service-card-body">'
