@@ -16,6 +16,32 @@
   (document.head || document.documentElement).appendChild(s);
 })();
 
+// ── Фото из SimplyBook через Netlify Image CDN (#210) ────────────────────────
+// Фото занятий и преподавателей приходят из API полноразмерными JPEG (100–270 КБ),
+// а показываются миниатюрами. svsImgCdn(url, w, h) отдаёт адрес /.netlify/images
+// (ужатый WebP/AVIF нужного размера); h задан — кадрирование fit=cover по центру,
+// как object-fit: cover в CSS. Разрешённые хосты — [images] remote_images в netlify.toml.
+// Если CDN недоступен (локальный сервер, сбой), svsImgFallback(img) в onerror
+// один раз подставляет исходный адрес из data-svs-orig.
+(function () {
+  if (typeof window === 'undefined' || window.svsImgCdn) return;
+  var REMOTE = /^https:\/\/simplybook\.me\/uploads\//i;
+  window.svsImgCdn = function (url, w, h) {
+    url = url == null ? '' : String(url);
+    if (!REMOTE.test(url) || !w) return url;
+    var q = '/.netlify/images?url=' + encodeURIComponent(url) + '&w=' + Math.round(w);
+    if (h) q += '&h=' + Math.round(h) + '&fit=cover';
+    return q;
+  };
+  window.svsImgFallback = function (img) {
+    var orig = img && img.getAttribute('data-svs-orig');
+    if (!orig || img.getAttribute('data-svs-fb')) return false;
+    img.setAttribute('data-svs-fb', '1');
+    img.setAttribute('src', orig);
+    return true;
+  };
+})();
+
 // ── Термины: единый словарь ──────────────────────────────────────────────────
 // Названия продуктов студии живут ТОЛЬКО здесь. В переводах ниже вместо слов
 // пишем плейсхолдеры, а движок подставляет нужную форму на языке страницы:

@@ -410,7 +410,7 @@ const BookingModal = (() => {
         const instructor = (s.instructor_name && (typeof svsIsPersonName !== 'function' || svsIsPersonName(s.instructor_name))) ? `<span class="bm-instructor-tag" title="${_esc(_s('instructor'))}">👤 ${_esc(s.instructor_name)}</span>` : '';
         const name = _svcName(s);
         html += `<div class="bm-service-card" data-id="${s.id}" onclick="BookingModal._pickService('${s.id}')">
-          ${imgUrl ? `<div class="bm-service-img-wrap"><img class="bm-service-img" src="${imgUrl}" alt="${_esc(name)}" loading="lazy" onerror="this.parentElement.style.display='none'"></div>` : ''}
+          ${imgUrl ? `<div class="bm-service-img-wrap"><img class="bm-service-img" src="${_esc(_sbImg(imgUrl, 600))}" data-svs-orig="${_esc(imgUrl)}" alt="${_esc(name)}" loading="lazy" decoding="async" onerror="if(window.svsImgFallback&&svsImgFallback(this))return;this.parentElement.style.display='none'"></div>` : ''}
           <div class="bm-service-info">
             <div class="bm-service-name">${_esc(name)}</div>
             ${desc ? (() => {
@@ -510,7 +510,7 @@ const BookingModal = (() => {
       metaParts.push(_t({ en: 'Class Pass or drop-in', ru: 'По абонементу или разово', el: 'Με κάρτα ή μεμονωμένο' }));
     }
     const thumbHtml = service?.picture
-      ? `<img class="bm-class-thumb" src="${_esc(service.picture)}" alt="" loading="lazy" onerror="this.style.display='none'">`
+      ? `<img class="bm-class-thumb" src="${_esc(_sbImg(service.picture, 168, 168))}" data-svs-orig="${_esc(service.picture)}" alt="" loading="lazy" decoding="async" onerror="if(window.svsImgFallback&&svsImgFallback(this))return;this.style.display='none'">`
       : '';
     const backRow = _directService
       ? ''
@@ -1194,7 +1194,7 @@ const BookingModal = (() => {
     };
     const L = (k) => labels[k]?.[lang] || labels[k]?.en;
     const confirmThumb = service?.picture
-      ? `<img class="bm-confirm-thumb" src="${_esc(service.picture)}" alt="" onerror="this.style.display='none'">`
+      ? `<img class="bm-confirm-thumb" src="${_esc(_sbImg(service.picture, 144, 144))}" data-svs-orig="${_esc(service.picture)}" alt="" onerror="if(window.svsImgFallback&&svsImgFallback(this))return;this.style.display='none'">`
       : '';
 
     body.innerHTML = `
@@ -1964,6 +1964,11 @@ const BookingModal = (() => {
   // ── Helpers ───────────────────────────────────────────────────
   function _getToken() {
     try { return window['local'+'Storage'].getItem('svs_token'); } catch { return null; }
+  }
+
+  // Фото из SimplyBook — через Netlify Image CDN (svsImgCdn в i18n.js), с откатом на исходный адрес.
+  function _sbImg(url, w, h) {
+    return (typeof window.svsImgCdn === 'function') ? window.svsImgCdn(url, w, h) : url;
   }
 
   function _esc(str) {

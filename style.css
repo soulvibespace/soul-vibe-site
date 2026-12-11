@@ -3441,6 +3441,8 @@ a.bm-confirm-btn:hover { color: #fff; }
   font-size: 0.78rem;
   line-height: 1.3;
 }
+/* Заготовка полоски до загрузки cookie-banner.js (#210): та же высота, что у кнопки закрытия (24px). */
+.svs-welcome-strip-ph { display: block; height: 24px; }
 .svs-welcome-strip-link {
   color: inherit;
   text-decoration: none;
@@ -3959,6 +3961,9 @@ html.svs-standalone .svs-install-link, html.svs-standalone .svs-pop { display: n
     flex-direction: column;
     gap: 10px;
   }
+  /* #210: пока грузятся ближайшие занятия, держим место под 3 карточки (3 × 68px + 2 × 10px),
+     чтобы блоки ниже не прыгали (CLS). Как только пришли карточки или пустое состояние — правило не действует. */
+  .mob-upcoming-list:not(:has(.mob-slot-card, .mob-upcoming-empty)) { min-height: 224px; }
   .mob-slot-skeleton {
     height: 70px;
     border-radius: 14px;
