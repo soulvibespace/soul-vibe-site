@@ -32,6 +32,15 @@
     return isFinite(n) ? n : Number.MAX_SAFE_INTEGER;
   }
 
+  // Open Yoga Day · Christmas Gathering (13.12.2026) — all classes on this date are free;
+  // no VIBES are deducted and bookings on this date do not reserve VIBES for other days.
+  var FREE_EVENT_DATES = { '2026-12-13': true };
+
+  function isFreeDay(cls) {
+    if (!cls || !cls.date) return false;
+    return !!FREE_EVENT_DATES[localDate(cls.date)] && !(Number(cls.price) > 0);
+  }
+
   // A special event: SimplyBook price differs from a regular drop-in class. Its VIBES cost
   // is set per class in the panel (studio_classes.vibes_cost), the site does not know it.
   function isSpecial(cls) {
@@ -75,6 +84,9 @@
    */
   function planPayment(vibes, bookings, cls, now) {
     var price = CLASS_VIBES;
+    if (isFreeDay(cls)) {
+      return { kind: 'free', price: 0, freeDate: localDate(cls.date) };
+    }
     if (isSpecial(cls)) {
       var hasLots = !!(vibes && vibes.linked && (vibes.lots || []).some(function (l) {
         return l.status === 'active' && Number(l.remaining_vibes) > 0;
@@ -118,7 +130,11 @@
 
     // Other future confirmed bookings + the class being booked, in time order.
     var queue = (bookings || [])
-      .filter(function (b) { return b && b.status !== 'cancelled' && b.date && slotKey(b.date, b.time) >= nowKey && !sameAsTarget(b); })
+      .filter(function (b) {
+        return b && b.status !== 'cancelled' && b.date
+          && !FREE_EVENT_DATES[localDate(b.date)]
+          && slotKey(b.date, b.time) >= nowKey && !sameAsTarget(b);
+      })
       .map(function (b) { return { key: slotKey(b.date, b.time), date: String(b.date), target: false }; });
     var others = queue.length;
     queue.push({ key: target, date: String(cls.date), target: true });
@@ -163,7 +179,15 @@
     return out;
   }
 
-  var api = { planPayment: planPayment, hadPass: hadPass, localDate: localDate, CLASS_VIBES: CLASS_VIBES, isSpecial: isSpecial };
+  var api = {
+    planPayment: planPayment,
+    hadPass: hadPass,
+    localDate: localDate,
+    CLASS_VIBES: CLASS_VIBES,
+    isSpecial: isSpecial,
+    isFreeDay: isFreeDay,
+    FREE_EVENT_DATES: FREE_EVENT_DATES,
+  };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.SVSPayPlan = api;
 })(typeof window !== 'undefined' ? window : this);

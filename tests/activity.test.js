@@ -35,10 +35,9 @@ t('EN', () => {
   assert.match(view('en', 1), /1 time\./);
   assert.match(view('en', 10), /You’ll get the maximum: \+20 VIBES for November\./);
 });
-t('EL', () => {
-  assert.strictEqual(view('el', 3), 'Τον Νοέμβριο ήρθατε σε μαθήματα 3 φορές. Ακόμη 1 και παίρνετε +10 VIBES.');
-  assert.match(view('el', 9), /Τα \+10 VIBES είναι εξασφαλισμένα, ακόμη 1 για \+20\./);
-  assert.match(view('el', 15), /Θα πάρετε το μέγιστο: \+20 VIBES για τον Νοέμβριο\./);
+t('EL (paused -> falls back to EN)', () => {
+  assert.strictEqual(view('el', 3), 'In November you have been to class 3 times. 1 more and you get +10 VIBES.');
+  assert.strictEqual(I.getLang(), 'en');
 });
 t('правило из ступеней панели', () => {
   I.setLang('ru');

@@ -16,7 +16,26 @@
 [[headers]]
   for = "/images/*"
   [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
+    Cache-Control = "public, max-age=86400, must-revalidate"
+
+# Приложение (PWA, #104): service worker и офлайн-страница всегда свежие, иначе телефоны
+# неделями держат старую версию. Манифест — с правильным типом и коротким кэшем.
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+    Service-Worker-Allowed = "/"
+
+[[headers]]
+  for = "/app/offline.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json"
+    Cache-Control = "public, max-age=3600"
 
 [[headers]]
   for = "/*"
@@ -24,6 +43,37 @@
     X-Content-Type-Options = "nosniff"
     X-Frame-Options = "SAMEORIGIN"
     Referrer-Policy = "strict-origin-when-cross-origin"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Структура сайта 2026-11: /space и /price-list удалены.
+# Зал, галерея и удобства — на /about (id="space"), коворкинг и мероприятия — на /rental
+# (id="coworking", id="events"), индивидуальная программа — на /pricing (id="personal").
+# Якорь в 301 не передать (фрагмент не доходит до сервера), поэтому — просто /about и /rental.
+# force = true: правило сработает, даже если старый .html где-то останется в dist.
+# Языковые варианты (/ru/space и т. п.) добавляются вместе с S2 (#150) — выше правил /ru/* и /el/*.
+[[redirects]]
+  from = "/space"
+  to = "/about"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/space.html"
+  to = "/about"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/price-list"
+  to = "/rental"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/price-list.html"
+  to = "/rental"
+  status = 301
+  force = true
 
 # ─────────────────────────────────────────────────────────────────────────────
 # S5 (#136) — 301-редиректы со старого сайта Squarespace. ЧЕРНОВИК, НЕ ВКЛЮЧЁН.

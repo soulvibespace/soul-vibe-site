@@ -30,12 +30,12 @@ DEFAULT_BASE = 'https://www.soulvibespace.com'
 NETLIFY_BASE = 'https://soul-vibe-space.netlify.app'  # технический адрес Netlify (не меняется)
 CANONICAL = True
 SKIP = {'auth-callback.html', 'payment.html'}
-DEFAULT_IMAGE = '/images/hero.webp'
+NOINDEX_META = {'404.html', 'account.html', 'payment.html', 'auth-callback.html'}
+DEFAULT_IMAGE = '/images/og-hero.jpg'
 IMAGES = {
-    'price-list.html': '/images/coworking.webp',
-    'reviews.html': '/images/studio-entrance.webp',
-    'about.html': '/images/studio-entrance.webp',
-    'gift-certificates.html': '/images/gift-hero-960.webp',
+    'reviews.html': '/images/og-studio.jpg',
+    'about.html': '/images/og-studio.jpg',
+    'gift-certificates.html': '/images/og-gift.jpg',
 }
 
 START, END = '<!-- meta:start -->', '<!-- meta:end -->'
@@ -50,6 +50,11 @@ DESC_RE = re.compile(r'<meta\s+name="description"\s+content="([^"]*)"\s*/?>[ \t]
 def page_path(fname):
     name = fname[:-5]
     return '/' if name == 'index' else '/' + name
+
+
+def ru_page_path(fname):
+    name = fname[:-5]
+    return '/ru/' if name == 'index' else '/ru/' + name
 
 
 def attr(s):
@@ -70,15 +75,23 @@ def block(fname, src, base):
         f'<meta property="og:description" content="{desc}" />',
         f'<meta property="og:url" content="{url}" />',
         f'<meta property="og:image" content="{img}" />',
+        '<meta property="og:image:type" content="image/jpeg" />',
+        '<meta property="og:image:width" content="1200" />',
+        '<meta property="og:image:height" content="630" />',
         '<meta property="og:locale" content="en_US" />',
         '<meta property="og:locale:alternate" content="ru_RU" />',
-        '<meta property="og:locale:alternate" content="el_GR" />',
+        # el_GR paused; translations preserved in i18n.js
         '<meta name="twitter:card" content="summary_large_image" />',
         f'<meta name="twitter:title" content="{title}" />',
         f'<meta name="twitter:description" content="{desc}" />',
         f'<meta name="twitter:image" content="{img}" />',
     ]
-    if CANONICAL:
+    if fname not in NOINDEX_META:
+        ru_url = base + ru_page_path(fname)
+        tags.append(f'<link rel="alternate" hreflang="en" href="{url}" />')
+        tags.append(f'<link rel="alternate" hreflang="ru" href="{ru_url}" />')
+        tags.append(f'<link rel="alternate" hreflang="x-default" href="{url}" />')
+    if CANONICAL and fname not in NOINDEX_META:
         tags.append(f'<link rel="canonical" href="{url}" />')
     tags.append(END)
     return ''.join('  ' + t + '\n' for t in tags)

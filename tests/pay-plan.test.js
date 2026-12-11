@@ -104,4 +104,17 @@ t('hadPass по истории операций', () => {
   assert.strictEqual(hadPass(V([], { transactions: [{ category: 'starter_pack' }] })), true);
   assert.strictEqual(hadPass(V([lot({ source_type: 'bonus', status: 'expired' })])), false);
 });
+t('Open Yoga Day (13.12.2026): бесплатное занятие → free, VIBES не списываются', () => {
+  const ydCls = { date: '2026-12-13', time: '10:00', service_id: 99, price: 0 };
+  const p = planPayment(V([lot({ remaining_vibes: 60, expires_at: '2027-01-30' })]), [], ydCls, NOW);
+  assert.deepStrictEqual([p.kind, p.price], ['free', 0]);
+  const g = planPayment(null, [], ydCls, NOW);
+  assert.deepStrictEqual([g.kind, g.price], ['free', 0]);
+});
+t('бронь на Open Yoga Day (13.12.2026) не резервирует VIBES для обычных занятий', () => {
+  const regularAfter = { date: '2026-12-14', time: '18:00', service_id: 7, price: 20 };
+  const ydBooking = { id: 777, date: '2026-12-13', time: '10:00', service_id: 99, status: 'confirmed' };
+  const p = planPayment(V([lot({ remaining_vibes: 20, expires_at: '2027-01-30' })]), [ydBooking], regularAfter, NOW);
+  assert.deepStrictEqual([p.kind, p.covered, p.left, p.withBookings], ['full', 20, 0, false]);
+});
 console.log(`\n${n} тестов пройдено`);

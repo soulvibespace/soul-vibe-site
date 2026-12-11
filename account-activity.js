@@ -61,16 +61,29 @@ function renderActivity() {
   if (!a || a.active === false || !a.month) { section.hidden = true; box.innerHTML = ''; return; }
   var v = activityView(a);
   var pct = Math.max(0, Math.min(100, v.visits / v.top * 100));
-  var h = '<p class="act-lead">' + escHtml(v.lines[0]) + '</p>'
-    + '<p class="act-status' + (v.max ? ' act-status--max' : '') + '">' + escHtml(v.status) + '</p>'
-    + '<div class="act-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + v.top + '" aria-valuenow="' + Math.min(v.visits, v.top) + '" aria-label="'
-    + escHtml(actFill(vt('act_bar_label', 'Visits this month: {n} of {max}'), { n: v.visits, max: v.top })) + '">'
-    + '<div class="act-bar-track"><div class="act-bar-fill" style="width:' + pct.toFixed(1) + '%"></div>';
-  v.tiers.forEach(function (t) {
-    var at = Math.min(100, t.visits / v.top * 100);
-    h += '<span class="act-mark' + (v.visits >= t.visits ? ' done' : '') + (at > 92 ? ' end' : '') + '" style="left:' + at.toFixed(1) + '%">'
-      + '<span class="act-mark-label">' + t.visits + ' · +' + t.vibes + '</span></span>';
-  });
+  var r = 36, circ = 2 * Math.PI * r;
+  var dashOff = (circ * (1 - pct / 100)).toFixed(1);
+  var ringLabel = actFill(vt('act_bar_label', 'Visits this month: {n} of {max}'), { n: v.visits, max: v.top });
+  var h = '<div class="act-top">'
+    + '<div class="act-ring' + (v.max ? ' act-ring--max' : '') + '" role="progressbar" aria-valuemin="0" aria-valuemax="' + v.top + '" aria-valuenow="' + Math.min(v.visits, v.top) + '" aria-label="' + escHtml(ringLabel) + '">'
+    + '<svg viewBox="0 0 88 88" aria-hidden="true">'
+    + '<defs><linearGradient id="actRingGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#9b6fd4"/><stop offset="100%" stop-color="#6B4FA0"/></linearGradient></defs>'
+    + '<circle class="act-ring-track" cx="44" cy="44" r="' + r + '"/>'
+    + '<circle class="act-ring-fill" cx="44" cy="44" r="' + r + '" transform="rotate(-90 44 44)" style="stroke:' + (v.max ? '#2f8a4c' : 'url(#actRingGrad)') + '" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + dashOff + '"/>'
+    + '</svg>'
+    + '<div class="act-ring-center"><span class="act-ring-num">' + v.visits + '</span><span class="act-ring-max">/ ' + v.top + '</span></div>'
+    + '</div>'
+    + '<div class="act-info">'
+    + '<p class="act-lead">' + escHtml(v.lines[0]) + '</p>'
+    + '<p class="act-status' + (v.max ? ' act-status--max' : '') + '">' + escHtml(v.status) + '</p>';
+  if (v.tiers.length) {
+    h += '<div class="act-tiers">';
+    v.tiers.forEach(function (t) {
+      var done = v.visits >= t.visits;
+      h += '<span class="act-tier' + (done ? ' done' : '') + '">' + (done ? '✓ ' : '') + t.visits + ' · +' + t.vibes + ' VIBES</span>';
+    });
+    h += '</div>';
+  }
   h += '</div></div>';
   if (v.credit) h += '<p class="act-note">' + escHtml(v.credit) + '</p>';
   if (v.rule) h += '<p class="act-note act-rule">' + escHtml(v.rule) + '</p>';
