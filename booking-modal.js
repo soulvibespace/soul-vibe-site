@@ -15,10 +15,12 @@ const BookingModal = (() => {
   // often run out of slots late in the current month, so a single-month window
   // made the calendar look completely empty. Always look ahead.
   const HORIZON_MONTHS = 3;
-  // SimplyBook rejects long ranges outright ("Period too long", ~31 days max) and
-  // starts timing out around 30 days, so the horizon is fetched as several short
-  // chunks in parallel instead of one long request.
-  const CHUNK_DAYS = 21;
+  // SimplyBook rejects long ranges outright ("Period too long", ~31 days max), so the
+  // horizon is fetched in chunks. 28 days = the API's cache window (soul-vibe-api
+  // sb-windows.js): 3 months are 4 requests instead of 5, at most 2 at a time —
+  // SimplyBook allows 5000 API requests a day and 2 in parallel (11.12: limit hit).
+  const CHUNK_DAYS = 28;
+  const SLOT_CHUNKS_PARALLEL = 2;
 
   const MONTH_NAMES = {
     en: ['January','February','March','April','May','June','July','August','September','October','November','December'],
@@ -94,6 +96,7 @@ const BookingModal = (() => {
   let _loading = false;
   // Availability-loading state
   let _slotsError = false;
+  let _slotsBusy = false;   // the API answered «SimplyBook request limit» (503 sb_rate_limited / 429)
   let _slotsLoading = false;
   let _loadedFrom = null;   // ISO date string of the currently cached window
   let _loadedTo = null;
@@ -135,6 +138,7 @@ const BookingModal = (() => {
   function _resetSlotState() {
     _slots = {};
     _slotsError = false;
+    _slotsBusy = false;
     _slotsLoading = false;
     _loadedFrom = null;
     _loadedTo = null;
@@ -600,7 +604,7 @@ const BookingModal = (() => {
       return;
     }
     if (_slotsError) {
-      el.innerHTML = `<div class="bm-slots-error">${_t({ ru: 'Не удалось загрузить расписание', el: 'Αποτυχία φόρτωσης διαθεσιμότητας', en: "Couldn't load availability" })}</div>`
+      el.innerHTML = `<div class="bm-slots-error">${_slotsBusy ? _t({ ru: 'Запись сейчас перегружена. Попробуйте через несколько минут или напишите нам — запишем вручную.', en: 'Booking is very busy right now. Please try again in a few minutes, or message us and we\u2019ll book you in.' }) : _t({ ru: 'Не удалось загрузить расписание', el: 'Αποτυχία φόρτωσης διαθεσιμότητας', en: "Couldn't load availability" })}</div>`
         + `<button class="bm-continue-btn" onclick="BookingModal._retryLoadSlots()">${_t({ ru: 'Попробовать снова', el: 'Δοκιμάστε ξανά', en: 'Try again' })}</button>`;
       return;
     }
@@ -730,9 +734,11 @@ const BookingModal = (() => {
     cal.innerHTML = html;
   }
 
-  // Fetch one availability window, retrying on transient failures (Render cold
-  // start can take ~30s on the first request after idle).
-  async function _fetchSlotsRange(from, to, retries = 3, delayMs = 4000) {
+  // Fetch one availability window. One retry on a transient failure (Render cold
+  // start, network). No retry when the API says SimplyBook's request limit is
+  // reached (503 { code: 'sb_rate_limited' } or 429): every retry would only
+  // spend more of the daily limit — the error is shown at once instead.
+  async function _fetchSlotsRange(from, to, retries = 2, delayMs = 4000) {
     let lastErr;
     for (let i = 0; i < retries; i++) {
       try {
@@ -740,6 +746,15 @@ const BookingModal = (() => {
           + `?service_id=${encodeURIComponent(_selectedService)}`
           + `&from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`;
         const res = await fetch(url);
+        if (res.status === 429 || res.status === 503) {
+          let code = '';
+          try { code = ((await res.json()) || {}).code || ''; } catch (_) {}
+          if (res.status === 429 || code === 'sb_rate_limited') {
+            const busy = new Error(`HTTP ${res.status} ${code}`.trim());
+            busy.busy = true;
+            throw busy;
+          }
+        }
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         if (data && data.error) throw new Error(String(data.error));
@@ -747,6 +762,7 @@ const BookingModal = (() => {
         return data.slots;
       } catch (e) {
         lastErr = e;
+        if (e && e.busy) throw e;
         if (i < retries - 1) await new Promise(r => setTimeout(r, delayMs));
       }
     }
@@ -775,6 +791,7 @@ const BookingModal = (() => {
     }
 
     _slotsError = false;
+    _slotsBusy = false;
     _slotsLoading = true;
 
     const slotEl = _el('bmSlots');
@@ -789,16 +806,25 @@ const BookingModal = (() => {
         + `<div class="bm-slots-placeholder">${loadingLabel}</div></div>`;
     }
 
+    // In order, at most SLOT_CHUNKS_PARALLEL at a time; after a "busy" answer the
+    // remaining chunks are not requested at all.
     const chunks = _splitRange(start, end);
-    const results = await Promise.all(chunks.map(async ([f, t]) => {
-      try {
-        return { from: f, to: t, slots: await _fetchSlotsRange(f, t) };
-      } catch (e) {
-        console.error('[BookingModal] Availability chunk failed',
-          { service_id: _selectedService, from: f, to: t }, e);
-        return { from: f, to: t, slots: null };
+    const results = chunks.map(([f, t]) => ({ from: f, to: t, slots: null }));
+    let next = 0;
+    const worker = async () => {
+      while (next < chunks.length && !_slotsBusy) {
+        const i = next++;
+        const [f, t] = chunks[i];
+        try {
+          results[i].slots = await _fetchSlotsRange(f, t);
+        } catch (e) {
+          if (e && e.busy) _slotsBusy = true;
+          console.error('[BookingModal] Availability chunk failed',
+            { service_id: _selectedService, from: f, to: t }, e);
+        }
       }
-    }));
+    };
+    await Promise.all(Array.from({ length: Math.min(SLOT_CHUNKS_PARALLEL, chunks.length) }, worker));
 
     const ok = results.filter(r => r.slots !== null);
 
@@ -857,7 +883,7 @@ const BookingModal = (() => {
     }
 
     if (_slotsError) {
-      const msg = _t({
+      const msg = _slotsBusy ? _t({ ru: 'Запись сейчас перегружена. Попробуйте через несколько минут или напишите нам — запишем вручную.', en: 'Booking is very busy right now. Please try again in a few minutes, or message us and we\u2019ll book you in.' }) : _t({
         ru: 'Не удалось загрузить расписание',
         el: 'Αποτυχία φόρτωσης διαθεσιμότητας',
         en: "Couldn't load availability"
