@@ -381,20 +381,11 @@ const BookingModal = (() => {
       <h2 class="bm-title">${_s('choose_class')}</h2>
     </div>`;
     if (pillKeys.length > 1) {
-      const ydIdx = pillKeys.indexOf('yogaday');
-      if (ydIdx > 0) {
-        pillKeys.splice(ydIdx, 1);
-        pillKeys.unshift('yogaday');
-      }
-      const freeText = lang === 'ru' ? 'Бесплатно' : 'Free';
       html += `<div class="bm-filters" role="group">`
         + `<button type="button" class="bm-filter${_svcFilter ? '' : ' active'}" aria-pressed="${!_svcFilter}" onclick="BookingModal._filterServices('')">${allLabel}</button>`
         + pillKeys.map(k => {
-            const isYd = k === 'yogaday';
-            const cls = `bm-filter${isYd ? ' bm-filter--yogaday' : ''}${_svcFilter === k ? ' active' : ''}`;
-            const inner = isYd
-              ? `<span class="bm-filter-dot" aria-hidden="true"></span><span>${_esc(G.label(k, lang))}</span><span class="bm-filter-tag">${freeText}</span>`
-              : _esc(G.label(k, lang));
+            const cls = `bm-filter${_svcFilter === k ? ' active' : ''}`;
+            const inner = _esc(G.label(k, lang));
             return `<button type="button" class="${cls}" aria-pressed="${_svcFilter === k}" onclick="BookingModal._filterServices('${k}')">${inner}</button>`;
           }).join('')
         + `</div>`;
@@ -404,12 +395,9 @@ const BookingModal = (() => {
         <div class="bm-services-grid">`;
       for (const s of ordered) {
         const g = groupOf(s);
-        if (_svcFilter ? g !== _svcFilter : g === 'yogaday') continue;
+        if (_svcFilter && g !== _svcFilter) continue;
         const duration = s.duration ? `${s.duration} ${_s('min')}` : '';
-        const isFreeYd = g === 'yogaday' && !(s.price > 0);
-        const price    = isFreeYd
-          ? (lang === 'ru' ? 'Бесплатно' : 'Free')
-          : (s.price > 0 ? `€${s.price.toFixed(0)}` : _esc(_k('sched_price_dropin', '€' + ((window.SVS_PRICES && SVS_PRICES.dropin_eur) || 20))));
+        const price    = s.price > 0 ? `€${s.price.toFixed(0)}` : _esc(_k('sched_price_dropin', '€' + ((window.SVS_PRICES && SVS_PRICES.dropin_eur) || 20)));
         const imgUrl   = _svcImg(s);
         // Strip HTML + decode entities for clean display
         const rawDesc  = s.description
@@ -508,12 +496,9 @@ const BookingModal = (() => {
     const toggle = `<button type="button" class="bm-view-toggle" id="bmViewToggle" onclick="BookingModal._toggleView()"
         aria-pressed="${isList ? 'false' : 'true'}">${_esc(_t(isList ? SCH.to_cal : SCH.to_list))}</button>`;
 
-    const isYd = !!(service && (window.SVSServicesFilter?.groupOf?.(service) === 'yogaday' || /yoga\s*day|13\.12/i.test(service.name || '')));
     const metaParts = [];
     if (service?.duration) metaParts.push(`${service.duration} ${_s('min')}`);
-    if (isYd) {
-      metaParts.push(_t({ en: 'Free · Yoga Day', ru: 'Бесплатно · Yoga Day', el: 'Δωρεάν · Yoga Day' }));
-    } else if (service?.price > 0) {
+    if (service?.price > 0) {
       metaParts.push(`€${Number(service.price).toFixed(0)}`);
     } else if (service) {
       metaParts.push(_t({ en: 'Class Pass or drop-in', ru: 'По абонементу или разово', el: 'Με κάρτα ή μεμονωμένο' }));
@@ -527,7 +512,7 @@ const BookingModal = (() => {
 
     const head = `
       ${backRow}
-      <div class="bm-class-summary${isYd ? ' bm-class-summary--yd' : ''}">
+      <div class="bm-class-summary">
         ${thumbHtml}
         <div class="bm-class-summary-text">
           <div class="bm-selected-service">${serviceName}</div>

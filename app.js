@@ -394,7 +394,7 @@
           var visible = (typeof SvsGroups !== 'undefined')
             ? SvsGroups.orderServices(services, data.order).filter(function(s) {
                 var g = SvsGroups.groupOf(s);
-                return g !== 'coworking' && g !== 'yogaday';
+                return g !== 'coworking';
               })
             : services.filter(function(s) {
                 return (s.category_ids || []).some(function(cid) { return !!CAT_MAP_HOME[Number(cid)]; });
