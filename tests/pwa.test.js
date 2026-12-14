@@ -250,7 +250,8 @@ t('мобильное меню: две группы, без «Мой кабин�
     .filter((k) => k !== 'nav_group_studio');
   assert.deepStrictEqual(hrefs, ['nav_schedule', 'nav_classes', 'nav_passes', 'nav_vibes', 'footer_gift', 'nav_rent', 'nav_about', 'nav_reviews', 'nav_contact', 'nav_faq']);
   assert.ok(!mob.includes('nav_account'));
-  assert.ok(mob.includes('/schedule?cat=yogaday') && mob.includes('Open Yoga Day'));
+  // Open Yoga Day (13.12.2026) прошёл — выделенного пункта в меню больше нет.
+  assert.ok(!mob.includes('cat=yogaday') && !mob.includes('Open Yoga Day'));
   assert.ok(mob.includes('mobile-nav-group--main') && mob.includes('data-i18n="nav_group_studio"'));
   const social = mob.slice(mob.indexOf('mobile-nav-social'));
   assert.deepStrictEqual([...social.matchAll(/aria-label="([A-Za-z]+)"/g)].map((m) => m[1]), ['Instagram', 'TikTok', 'WhatsApp']);
