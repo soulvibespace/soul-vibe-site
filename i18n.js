@@ -231,7 +231,7 @@ const SVS_TRANSLATIONS = {
     pm_vibes_note:       'Your Class Pass tops up your VIBES balance: 20 VIBES = 1 class. Validity starts from your first visit; freeze up to 90 days.',
     pm_per_class:        'per class',
     pm_save_tpl:         'Instead of €{full} drop-in — save €{save}',
-    pm_bonus_tpl:        '+{vibes} bonus VIBES',
+    pm_bonus_tpl:        '+{vibes} gift VIBES',
     pm_classes_days:     '{n} classes · {d} days',
     pm_dropin_line:      'Single drop-in class — %%dropin%%, paid at the studio.',
     pm_sp_note:          '20 VIBES = 1 class. For new guests only — valid 30 days from your first visit.',

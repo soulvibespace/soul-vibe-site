@@ -352,7 +352,7 @@ function vibesLotName(lot) {
     var key = lot.source_type === 'membership' ? 'vibes_multipass' : 'vibes_starter';
     return vt(key, lot.source_type === 'membership' ? 'Class Pass' : 'Starter Pack') + (code ? ' ' + code : '');
   }
-  return vt('vibes_src_' + lot.source_type, vt('vibes_src_bonus', 'Bonus VIBES'));
+  return vt('vibes_src_' + lot.source_type, vt('vibes_src_bonus', 'Gift VIBES'));
 }
 function vibesTxName(tx) {
   var c = tx.category === 'reward_birthday' ? 'birthday' : tx.category;
@@ -363,7 +363,7 @@ function vibesTxName(tx) {
   }
   if (c === 'membership' || c === 'starter_pack') return vibesLotName({ source_type: c, source_label: tx.source_label });
   if (c === 'deposit') return vt('vibes_tx_deposit', 'Top-up');
-  return vt('vibes_src_' + c, vt('vibes_src_bonus', 'Bonus VIBES'));
+  return vt('vibes_src_' + c, vt('vibes_src_bonus', 'Gift VIBES'));
 }
 
 // «≈ 1 занятие / 2 занятия / 5 занятий» — plural form for the page language (Intl.PluralRules).
