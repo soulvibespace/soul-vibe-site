@@ -102,6 +102,14 @@
       flex-direction: column;
       gap: 10px;
     }
+    .bg-class { overflow: hidden; }
+    .bg-class-img {
+      display: block;
+      width: calc(100% + 44px); max-width: none; height: auto;
+      aspect-ratio: 16 / 10; object-fit: cover;
+      margin: -22px -22px 6px;
+      background: var(--color-primary-light);
+    }
     .bg-class-n {
       width: 30px; height: 30px; flex: 0 0 auto;
       display: grid; place-items: center;
@@ -226,6 +234,12 @@
         grid-template-columns: 30px minmax(0, 1fr);
         column-gap: 12px;
         align-items: center;
+      }
+      .bg-class-img {
+        grid-column: 1 / -1;
+        width: calc(100% + 32px);
+        aspect-ratio: 16 / 9;
+        margin: -14px -16px 6px;
       }
       .bg-class h3 { font-size: 1rem; }
       .bg-class p { grid-column: 1 / -1; font-size: .9rem; line-height: 1.55; }
@@ -379,7 +393,7 @@
       <section class="bg-hero" aria-labelledby="bgTitle">
         <div class="bg-hero-text">
           <h1 class="bg-title" id="bgTitle" data-i18n="beg_h1">Yoga for beginners in Limassol</h1>
-          <p class="bg-intro" data-i18n="beg_intro">Never done yoga before, or coming back after a long break? You’re in the right place. Our studio at 50 Agias Zonis runs classes every day from 8 am to 10 pm, and many of them are made for a gentle start. You don’t need to be flexible or fit. Just come as you are.</p>
+          <p class="bg-intro" data-i18n="beg_intro">Never done yoga before, or coming back after a long break? You’re in the right place. Our studio at 50 Agias Zonis runs classes throughout the week, from early morning to evening, and many of them are made for a gentle start. You don’t need to be flexible or fit. Just come as you are.</p>
         </div>
         <div class="bg-hero-photo">
           <img src="images/hero-960.webp" alt="Yoga class at Soul Vibe Space studio in Limassol" width="960" height="439" fetchpriority="high"
@@ -392,26 +406,31 @@
         <h2 class="bg-h2" id="bgStartTitle" data-i18n="beg_start_title">Where to start</h2>
         <ul class="bg-classes">
           <li class="bg-class">
+            <img class="bg-class-img" src="images/class-hatha-640.webp" srcset="images/class-hatha-640.webp 640w, images/class-hatha-1280.webp 1280w" sizes="(max-width: 768px) calc(100vw - 32px), 560px" width="640" height="480" loading="lazy" decoding="async" data-i18n-alt="beg_c1_name" alt="Hatha Yoga" />
             <span class="bg-class-n" aria-hidden="true">1</span>
             <h3 data-i18n="beg_c1_name">Hatha Yoga</h3>
             <p data-i18n="beg_c1_text">Classic poses at a calm pace, with attention to breath and alignment. The best first class for most people. Early morning Hatha is a lovely way to start the day.</p>
           </li>
           <li class="bg-class">
+            <img class="bg-class-img" src="images/class-yin-640.webp" srcset="images/class-yin-640.webp 640w, images/class-yin-1280.webp 1280w" sizes="(max-width: 768px) calc(100vw - 32px), 560px" width="640" height="480" loading="lazy" decoding="async" data-i18n-alt="beg_c2_name" alt="Yin Yoga" />
             <span class="bg-class-n" aria-hidden="true">2</span>
             <h3 data-i18n="beg_c2_name">Yin Yoga</h3>
             <p data-i18n="beg_c2_text">Slow, supported stretches held for a few minutes. Good for stiff bodies and busy minds.</p>
           </li>
           <li class="bg-class">
+            <img class="bg-class-img" src="images/class-therapy-640.webp" srcset="images/class-therapy-640.webp 640w, images/class-therapy-1280.webp 1280w" sizes="(max-width: 768px) calc(100vw - 32px), 560px" width="640" height="480" loading="lazy" decoding="async" data-i18n-alt="beg_c3_name" alt="Therapy Yoga: Healthy Back" />
             <span class="bg-class-n" aria-hidden="true">3</span>
             <h3 data-i18n="beg_c3_name">Therapy Yoga: Healthy Back</h3>
             <p data-i18n="beg_c3_text">Gentle poses and exercises for posture and back comfort. Ideal if you sit a lot.</p>
           </li>
           <li class="bg-class">
+            <img class="bg-class-img" src="images/class-hammock-640.webp" srcset="images/class-hammock-640.webp 640w, images/class-hammock-1280.webp 1280w" sizes="(max-width: 768px) calc(100vw - 32px), 560px" width="640" height="480" loading="lazy" decoding="async" data-i18n-alt="beg_c4_name" alt="Low Hammock: Healthy Spine" />
             <span class="bg-class-n" aria-hidden="true">4</span>
             <h3 data-i18n="beg_c4_name">Low Hammock: Healthy Spine</h3>
             <p data-i18n="beg_c4_text">The hammock supports you, so stretching feels easier and safer.</p>
           </li>
           <li class="bg-class">
+            <img class="bg-class-img" src="images/class-qigong-640.webp" srcset="images/class-qigong-640.webp 640w, images/class-qigong-1280.webp 1280w" sizes="(max-width: 768px) calc(100vw - 32px), 560px" width="640" height="480" loading="lazy" decoding="async" data-i18n-alt="beg_c5_name" alt="Qigong" />
             <span class="bg-class-n" aria-hidden="true">5</span>
             <h3 data-i18n="beg_c5_name">Qigong</h3>
             <p data-i18n="beg_c5_text">Soft, flowing movement and breathing. A calm way in if yoga poses feel too much at first.</p>

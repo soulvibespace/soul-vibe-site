@@ -5,6 +5,7 @@
  * Usage: add data-i18n="key" to any element.
  * For placeholders: data-i18n-placeholder="key"
  * For aria-label: data-i18n-aria="key"
+ * For image alt: data-i18n-alt="key"
  */
 
 // Pages that do not include /theme.js in <head> still get the shared, saved
@@ -1500,6 +1501,10 @@ const SVS_I18N = (function() {
     document.querySelectorAll('[data-i18n-aria]').forEach(el => {
       const key = el.getAttribute('data-i18n-aria');
       el.setAttribute('aria-label', t(key));
+    });
+    // Image alt text
+    document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+      el.setAttribute('alt', t(el.getAttribute('data-i18n-alt')));
     });
   }
 
@@ -3447,7 +3452,7 @@ Object.assign(SVS_TRANSLATIONS.el, {
 // beg_cta — кнопки целиком: у RU свои адреса /ru/schedule и /ru/pricing.
 Object.assign(SVS_TRANSLATIONS.en, {
   beg_h1: 'Yoga for beginners in Limassol',
-  beg_intro: 'Never done yoga before, or coming back after a long break? You’re in the right place. Our studio at 50 Agias Zonis runs classes every day from 8 am to 10 pm, and many of them are made for a gentle start. You don’t need to be flexible or fit. Just come as you are.',
+  beg_intro: 'Never done yoga before, or coming back after a long break? You’re in the right place. Our studio at 50 Agias Zonis runs classes throughout the week, from early morning to evening, and many of them are made for a gentle start. You don’t need to be flexible or fit. Just come as you are.',
   beg_start_title: 'Where to start',
   beg_c1_name: 'Hatha Yoga',
   beg_c1_text: 'Classic poses at a calm pace, with attention to breath and alignment. The best first class for most people. Early morning Hatha is a lovely way to start the day.',
@@ -3479,7 +3484,7 @@ Object.assign(SVS_TRANSLATIONS.en, {
 });
 Object.assign(SVS_TRANSLATIONS.ru, {
   beg_h1: 'Йога для начинающих в Лимассоле',
-  beg_intro: 'Никогда не занимались йогой или возвращаетесь после долгого перерыва? Вы по адресу. Наша студия на Agias Zonis, 50 открыта каждый день с 8:00 до 22:00, и многие занятия подходят для мягкого старта. Гибкость и спортивная форма не нужны. Приходите такими, какие вы есть.',
+  beg_intro: 'Никогда не занимались йогой или возвращаетесь после долгого перерыва? Вы по адресу. В нашей студии на Agias Zonis, 50 занятия проходят всю неделю, с раннего утра до вечера, и многие из них подходят для мягкого старта. Гибкость и спортивная форма не нужны. Приходите такими, какие вы есть.',
   beg_start_title: 'С чего начать',
   beg_c1_name: 'Хатха-йога',
   beg_c1_text: 'Классические асаны в спокойном темпе, с вниманием к дыханию и выравниванию. Лучшее первое занятие для большинства. Утренняя хатха — хороший способ начать день.',

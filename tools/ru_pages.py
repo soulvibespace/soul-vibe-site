@@ -104,6 +104,11 @@ DATA_I18N_RE = re.compile(
     r'(<(?P<tag>h[1-6]|p|span|a|button|li|label|option|dt|dd|th|td|div|strong|em|small)\b[^>]*\bdata-i18n="(?P<key>[A-Za-z0-9_.-]+)"[^>]*>)(?P<body>.*?)(</(?P=tag)>)',
     re.S,
 )
+# alt у картинок: <img ... data-i18n-alt="key" ... alt="..."> (атрибут data-i18n-alt должен идти до alt)
+ALT_RE = re.compile(
+    r'(<img\b[^>]*\bdata-i18n-alt="([A-Za-z0-9_.-]+)"[^>]*\balt=")([^"]*)(")',
+    re.I,
+)
 PLACEHOLDER_RE = re.compile(
     r'(<(?:input|textarea)\b[^>]*\bdata-i18n-placeholder="([A-Za-z0-9_.-]+)"[^>]*\bplaceholder=")([^"]*)(")',
     re.I,
@@ -213,6 +218,7 @@ def apply_ru_i18n(src, ru_dict):
             return m.group(0)
         return m.group(1) + html_lib.escape(val, quote=True) + m.group(4)
     src = PLACEHOLDER_RE.sub(repl_ph, src)
+    src = ALT_RE.sub(repl_ph, src)
     return src
 
 
