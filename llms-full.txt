@@ -49,7 +49,7 @@ All prices are in EUR and generated directly from the studio's live price list (
 - **How VIBES work** ([VIBES page]({{BASE}}/vibes)):
   - Every student has a personal VIBES balance.
   - One regular class costs %%class%% VIBES, deducted when you attend (not when you book).
-  - Class Passes credit bonus VIBES compared to a standard studio top-up (%%topup%% = 1 VIBE).
+  - Class Passes add gift VIBES on top of a standard studio top-up (%%topup%% = 1 VIBE).
   - Active Class Passes can be frozen for up to %%freeze%% days from the student account; the validity extends by the frozen days.
 
 ---

@@ -33,7 +33,7 @@ This file is a concise guide for AI assistants and search engines. For the full 
 - Class Pass — 8 classes: %%MP8.price%%, valid %%MP8.days%% days from the first visit (%%MP8.per%% per class)
 - Class Pass — 12 classes: %%MP12.price%%, valid %%MP12.days%% days from the first visit (%%MP12.per%% per class)
 - Class Pass — 20 classes: %%MP20.price%%, valid %%MP20.days%% days from the first visit (%%MP20.per%% per class)
-- VIBES studio balance: 1 regular class = %%class%% VIBES (deducted on attendance, not at booking); Class Passes credit bonus VIBES; passes can be frozen up to %%freeze%% days. Top-up at the studio: %%topup%% = 1 VIBE
+- VIBES studio balance: 1 regular class = %%class%% VIBES (deducted on attendance, not at booking); Class Passes add gift VIBES to your balance; passes can be frozen up to %%freeze%% days. Top-up at the studio: %%topup%% = 1 VIBE
 - Gift certificates: €20–€240, buy online at {{BASE}}/gift-certificates (digital email or printed studio pickup), valid 1 year from purchase
 
 ## Studio & Event Space Rental (EUR / hour)
