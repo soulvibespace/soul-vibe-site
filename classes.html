@@ -67,6 +67,10 @@
       margin-bottom: var(--head-gap);
       max-width: 540px;
     }
+    /* Ссылка на /beginners под подзаголовком */
+    .classes-beginners { margin: -14px 0 var(--head-gap); font-size: .93rem; }
+    .classes-beginners a { color: var(--accent); font-weight: 600; text-decoration: none; }
+    .classes-beginners a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
     /* ── Category filter ── */
     .classes-filters {
@@ -324,6 +328,7 @@
         line-height: 1.4;
         margin-bottom: 12px;
       }
+      .classes-beginners { margin: -6px 0 12px; font-size: .85rem; }
       .classes-filters {
         margin-bottom: 10px;
         gap: 6px;
@@ -490,6 +495,7 @@
         </a>
       </div>
       <p class="page-subtitle" data-i18n="classes_lead">From gentle morning yoga to sound healing and Ecstatic Dance — choose a practice and book your spot.</p>
+      <p class="classes-beginners"><a href="/beginners" data-i18n="classes_beginners_link">New to yoga? Yoga for beginners →</a></p>
 
       <!-- Category filter pills -->
       <div class="classes-filters" id="classesFilters">

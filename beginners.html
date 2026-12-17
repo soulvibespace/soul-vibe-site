@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Saved light/dark theme, applied before first paint -->
+  <script src="/theme.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yoga for Beginners in Limassol | Soul Vibe Space</title>
+  <meta name="description" content="New to yoga? Gentle classes in English and Russian in central Limassol. Mats and props provided. Start with a Starter Pack from %%SP1.price%% and book online." />
+  <!-- meta:start -->
+  <!-- Генерируется tools/meta.py из <title> и meta description. Не правьте вручную. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Soul Vibe Space" />
+  <meta property="og:title" content="Yoga for Beginners in Limassol | Soul Vibe Space" />
+  <meta property="og:description" content="New to yoga? Gentle classes in English and Russian in central Limassol. Mats and props provided. Start with a Starter Pack from %%SP1.price%% and book online." />
+  <meta property="og:url" content="https://www.soulvibespace.com/beginners" />
+  <meta property="og:image" content="https://www.soulvibespace.com/images/og-hero.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="ru_RU" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Yoga for Beginners in Limassol | Soul Vibe Space" />
+  <meta name="twitter:description" content="New to yoga? Gentle classes in English and Russian in central Limassol. Mats and props provided. Start with a Starter Pack from %%SP1.price%% and book online." />
+  <meta name="twitter:image" content="https://www.soulvibespace.com/images/og-hero.jpg" />
+  <link rel="alternate" hreflang="en" href="https://www.soulvibespace.com/beginners" />
+  <link rel="alternate" hreflang="ru" href="https://www.soulvibespace.com/ru/beginners" />
+  <link rel="alternate" hreflang="x-default" href="https://www.soulvibespace.com/beginners" />
+  <link rel="canonical" href="https://www.soulvibespace.com/beginners" />
+  <!-- meta:end -->
+
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+
+  <!-- #210: соединения заранее — шрифты Fontshare (CSS + файлы) -->
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=zodiak@300,400,500,700&f[]=work-sans@300,400,500,600,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    /* ── /beginners — «Йога для начинающих». Тексты — beg_* в i18n.js (EN продублирован здесь). ── */
+    .beginners-page { padding: var(--page-pt) 0 var(--page-pb); }
+    .bg-hero {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: var(--split-gap);
+      align-items: center;
+      margin-bottom: var(--block-gap-lg);
+    }
+    .bg-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 400;
+      color: var(--text-primary);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .bg-intro {
+      font-size: 1.02rem;
+      line-height: 1.75;
+      color: var(--text-secondary);
+      max-width: 540px;
+    }
+    .bg-hero-photo {
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      background: var(--color-surface-2);
+    }
+    .bg-hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block; }
+
+    .bg-section {
+      margin-top: var(--block-gap);
+      padding-top: var(--block-gap);
+      border-top: 1px solid var(--border);
+    }
+    .bg-h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-weight: 400;
+      color: var(--text-primary);
+      line-height: 1.2;
+      margin-bottom: var(--head-gap);
+    }
+
+    /* С чего начать — карточки классов */
+    .bg-classes {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .bg-class {
+      background: var(--color-surface);
+      border: 1px solid var(--color-divider);
+      border-radius: var(--radius-xl);
+      padding: 22px 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .bg-class { overflow: hidden; }
+    .bg-class-img {
+      display: block;
+      width: calc(100% + 44px); max-width: none; height: auto;
+      aspect-ratio: 16 / 10; object-fit: cover;
+      margin: -22px -22px 6px;
+      background: var(--color-primary-light);
+    }
+    .bg-class-n {
+      width: 30px; height: 30px; flex: 0 0 auto;
+      display: grid; place-items: center;
+      border-radius: 50%;
+      background: var(--color-primary-light);
+      color: var(--color-primary);
+      font-size: .85rem; font-weight: 600; line-height: 1;
+    }
+    .bg-class h3 {
+      font-family: var(--font-sans);
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--text-primary);
+    }
+    .bg-class p { font-size: .93rem; line-height: 1.65; color: var(--text-secondary); max-width: none; }
+    .bg-note {
+      margin-top: 18px;
+      font-size: .93rem;
+      color: var(--text-secondary);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .bg-note svg { color: var(--accent); flex: 0 0 auto; }
+
+    /* Первый визит */
+    .bg-visit {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px 40px;
+    }
+    .bg-visit li {
+      display: flex; gap: 14px; align-items: flex-start;
+      font-size: .97rem; line-height: 1.65; color: var(--text-primary);
+    }
+    .bg-visit-ico {
+      width: 44px; height: 44px; flex: 0 0 auto;
+      display: grid; place-items: center;
+      border-radius: var(--radius-lg);
+      background: var(--color-primary-light);
+      color: var(--color-primary);
+    }
+    .bg-visit-text { padding-top: 10px; }
+    .bg-visit a, .bg-faq .faq-a a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+
+    /* Стартер пак */
+    .bg-starter {
+      background: var(--color-primary-light);
+      border-radius: var(--radius-2xl);
+      padding: clamp(24px, 4vw, 44px);
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: var(--split-gap);
+      align-items: center;
+    }
+    .bg-starter .bg-h2 { margin-bottom: 14px; }
+    .bg-starter-text { font-size: .98rem; line-height: 1.75; color: var(--text-primary); max-width: 560px; }
+    .bg-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 22px; }
+    .bg-cta-link { color: var(--accent); font-weight: 600; font-size: .95rem; text-decoration: underline; text-underline-offset: 3px; }
+    .bg-cta-link:hover { color: var(--color-primary-hover); }
+    .bg-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .bg-tile {
+      background: var(--color-surface);
+      border-radius: var(--radius-xl);
+      padding: 18px 12px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .bg-tile-price { display: block; font-family: var(--font-serif); font-size: clamp(1.6rem, 2.6vw, 2.1rem); line-height: 1.1; color: var(--color-primary); }
+    .bg-tile-label { display: block; margin-top: 6px; font-size: .85rem; color: var(--text-secondary); }
+
+    /* Вопрос-ответ */
+    .bg-faq { display: grid; grid-template-columns: 1fr 1.4fr; gap: var(--split-gap); align-items: start; scroll-margin-top: 96px; }
+    .bg-faq .bg-h2 { margin-bottom: 0; }
+    .faq-list { border-top: 1px solid var(--border); }
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-item summary {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 18px 0; min-height: 48px; cursor: pointer; list-style: none;
+      font-size: 1rem; font-weight: 500; line-height: 1.45; color: var(--text-primary);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary:hover { color: var(--accent); }
+    .faq-item summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+    .faq-icon { flex: 0 0 auto; color: var(--accent); transition: transform .25s ease; }
+    .faq-item[open] .faq-icon { transform: rotate(180deg); }
+    .faq-a { padding: 0 36px 20px 0; font-size: .93rem; line-height: 1.7; color: var(--text-secondary); }
+    @media (prefers-reduced-motion: reduce) { .faq-icon { transition: none; } }
+
+    /* 5 карточек: 2 широкие сверху (Hatha, Yin), 3 снизу — без пустой ячейки */
+    @media (min-width: 1025px) {
+      .bg-classes { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .bg-class { grid-column: span 2; }
+      .bg-class:nth-child(-n+2) { grid-column: span 3; }
+    }
+    @media (max-width: 1024px) {
+      .bg-classes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 900px) {
+      .bg-hero, .bg-starter, .bg-faq { grid-template-columns: 1fr; }
+      .bg-faq { gap: 16px; }
+      .faq-a { padding-right: 0; }
+    }
+
+    /* ── Телефон: стиль мобильной версии (карточки, палитра логотипа) ── */
+    @media (max-width: 768px) {
+      .beginners-page { padding: 14px 0 100px !important; }
+      .bg-hero { display: flex; flex-direction: column-reverse; gap: 14px; margin-bottom: 8px; }
+      .bg-hero-photo { border-radius: 18px; aspect-ratio: 16 / 9; width: 100%; }
+      .bg-title { font-size: 1.75rem; line-height: 1.12; margin: 0 0 10px; }
+      .bg-intro { font-size: .95rem; line-height: 1.65; }
+      .bg-section { margin-top: 26px; padding-top: 0; border-top: none; }
+      .bg-h2 { font-size: 1.4rem; margin-bottom: 12px; }
+      .bg-classes { grid-template-columns: 1fr; gap: 10px; }
+      .bg-class {
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 14px 16px 16px;
+        gap: 6px;
+        display: grid;
+        grid-template-columns: 30px minmax(0, 1fr);
+        column-gap: 12px;
+        align-items: center;
+      }
+      .bg-class-img {
+        grid-column: 1 / -1;
+        width: calc(100% + 32px);
+        aspect-ratio: 16 / 9;
+        margin: -14px -16px 6px;
+      }
+      .bg-class h3 { font-size: 1rem; }
+      .bg-class p { grid-column: 1 / -1; font-size: .9rem; line-height: 1.55; }
+      .bg-note { font-size: .86rem; margin-top: 12px; align-items: flex-start; }
+      .bg-visit {
+        grid-template-columns: 1fr;
+        gap: 0;
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 4px 14px;
+      }
+      .bg-visit li { padding: 12px 0; border-bottom: 1px solid var(--border); font-size: .92rem; line-height: 1.55; gap: 12px; align-items: center; }
+      .bg-visit li:last-child { border-bottom: none; }
+      .bg-visit-ico { width: 36px; height: 36px; border-radius: 12px; }
+      .bg-visit-text { padding-top: 0; }
+      .bg-starter {
+        background: var(--color-primary);
+        color: #fff;
+        border-radius: 20px;
+        padding: 20px 18px;
+        gap: 16px;
+        box-shadow: 0 8px 20px rgba(111, 95, 140, 0.24);
+      }
+      .bg-starter .bg-h2 { color: #fff; margin-bottom: 8px; }
+      .bg-starter-text { color: rgba(255, 255, 255, 0.92); font-size: .92rem; line-height: 1.6; }
+      .bg-starter-body { display: contents; }
+      .bg-starter .bg-h2 { order: 1; margin-bottom: -8px; }
+      .bg-starter-text { order: 2; }
+      .bg-tiles { gap: 8px; order: 3; }
+      .bg-cta { order: 4; }
+      .bg-tile { padding: 12px 6px; border-radius: 14px; box-shadow: none; }
+      .bg-tile-price { font-size: 1.45rem; }
+      .bg-tile-label { font-size: .76rem; }
+      .bg-cta { flex-direction: column; align-items: stretch; gap: 10px; margin-top: 0; }
+      .bg-cta .btn {
+        width: 100%; min-height: 50px; justify-content: center; border-radius: 999px;
+        background: #fff; color: var(--color-primary); font-size: 1rem; font-weight: 600;
+        text-transform: none; letter-spacing: normal;
+      }
+      .bg-cta-link { color: #fff; text-align: center; font-size: .92rem; padding: 6px 0; }
+      .bg-cta-link:hover { color: #fff; }
+      .faq-list { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 4px 14px; }
+      .faq-item { border-bottom: none; padding: 2px 0; }
+      .faq-item summary { padding: 12px 0 !important; font-size: .95rem !important; }
+      .faq-a { font-size: .9rem; padding-bottom: 14px; }
+    }
+  </style>  <link rel="stylesheet" href="/compact.css" />
+</head>
+<body>
+
+  <!-- ═══ HEADER ═══ -->
+  <header class="header" id="header">
+    <!-- Единая шапка: источник tools/header.html, вставляется tools/header.py. Не правьте вручную на страницах. -->
+    <div class="header-inner container">
+      <a href="/" class="logo" aria-label="Soul Vibe Space — Home">
+        <img src="/images/logo.webp" alt="Soul Vibe Space" class="logo-full" width="200" height="96" />
+      </a>
+
+      <nav class="nav" aria-label="Main navigation">
+        <a href="/classes" class="nav-link" data-i18n="nav_classes">Classes</a>
+        <a href="/schedule" class="nav-link" data-i18n="nav_schedule">Schedule</a>
+        <a href="/pricing" class="nav-link" data-i18n="nav_pricing">Pricing</a>
+        <a href="/vibes" class="nav-link" data-i18n="nav_vibes">VIBES</a>
+        <a href="/gift-certificates" class="nav-link" data-i18n="nav_gift">Gift Certificates</a>
+        <a href="/about" class="nav-link" data-i18n="nav_about">About</a>
+        <a href="/rental" class="nav-link" data-i18n="nav_rent">Rental &amp; Coworking</a>
+        <a href="/contact" class="nav-link" data-i18n="nav_contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://www.instagram.com/soul.vibe.space_cyprus" target="_blank" rel="noopener" class="icon-btn" aria-label="Instagram">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="https://wa.me/35795642888" target="_blank" rel="noopener" class="icon-btn header-wa-btn" aria-label="WhatsApp">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-2.99 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.83 2.02.9 2.17.07.15.12.32.02.51-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.23 1.61 1.99 1.11.98 2.04 1.29 2.33 1.43.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
+        </a>
+        <a href="https://www.tiktok.com/@soul.vibe.space.y" target="_blank" rel="noopener" class="icon-btn" aria-label="TikTok">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.17 8.17 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg>
+        </a>
+        <div class="lang-switcher" aria-label="Language">
+          <button class="lang-btn lang-active" data-lang-btn="en" onclick="SVS_I18N.setLang('en')" aria-pressed="true" title="English">EN</button>
+          <button class="lang-btn" data-lang-btn="ru" onclick="SVS_I18N.setLang('ru')" aria-pressed="false" title="Русский">RU</button>
+          <!-- EL paused; translations preserved in i18n.js -->
+        </div>
+        <a href="/schedule" class="btn btn-primary btn-sm" data-i18n="btn_book_now">Book a class</a>
+        <a href="/account" class="btn btn-outline btn-sm" id="headerAccountBtn" aria-label="My Account">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.25" r="3.75"/><path d="M4.5 20c1.1-3.5 3.9-5.25 7.5-5.25s6.4 1.75 7.5 5.25"/></svg>
+          <span id="headerAccountLabel" data-i18n="nav_signin">Sign In</span>
+        </a>
+        <button class="mobile-signin-btn" id="mobileSignInBtn" aria-label="Sign In" onclick="event.preventDefault();if(window.getToken&&window.isTokenValid&&window.isTokenValid(window.getToken())){window.location.href='/account';}else if(typeof AuthModal!=='undefined'){AuthModal.open('login');}else{window.location.href='/account';}">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.25" r="3.75"/><path d="M4.5 20c1.1-3.5 3.9-5.25 7.5-5.25s6.4 1.75 7.5 5.25"/></svg>
+        </button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false">
+          <svg class="menu-ico-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <svg class="menu-ico-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+      <nav class="mobile-nav-group mobile-nav-group--main" aria-label="Menu">
+        <a href="/schedule" class="mobile-nav-link" data-i18n="nav_schedule">Schedule</a>
+        <a href="/classes" class="mobile-nav-link" data-i18n="nav_classes">Classes</a>
+        <a href="/pricing" class="mobile-nav-link" data-i18n="nav_passes">Class Passes</a>
+        <a href="/vibes" class="mobile-nav-link" data-i18n="nav_vibes">VIBES</a>
+      </nav>
+      <p class="mobile-nav-label" id="mobileNavStudio" data-i18n="nav_group_studio">Studio</p>
+      <nav class="mobile-nav-group mobile-nav-group--studio" aria-labelledby="mobileNavStudio">
+        <a href="/gift-certificates" class="mobile-nav-link">
+          <svg class="mobile-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+          <span class="mobile-nav-text" data-i18n="footer_gift">Gift Certificates</span>
+        </a>
+        <a href="/rental" class="mobile-nav-link">
+          <svg class="mobile-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></svg>
+          <span class="mobile-nav-text" data-i18n="nav_rent">Rental &amp; Coworking</span>
+        </a>
+        <a href="/about" class="mobile-nav-link">
+          <svg class="mobile-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span class="mobile-nav-text" data-i18n="nav_about">About</span>
+        </a>
+        <a href="/reviews" class="mobile-nav-link">
+          <svg class="mobile-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span class="mobile-nav-text" data-i18n="nav_reviews">Reviews</span>
+          <span class="mobile-nav-meta">5.0</span>
+        </a>
+        <a href="/contact" class="mobile-nav-link">
+          <svg class="mobile-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span class="mobile-nav-text" data-i18n="nav_contact">Contact</span>
+        </a>
+        <a href="/contact#faq" class="mobile-nav-link">
+          <svg class="mobile-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span class="mobile-nav-text" data-i18n="nav_faq">FAQ</span>
+        </a>
+      </nav>
+      <div class="mobile-nav-social">
+        <a href="https://www.instagram.com/soul.vibe.space_cyprus" class="mobile-nav-pill" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.25" cy="6.75" r="0.6" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a>
+        <a href="https://www.tiktok.com/@soul.vibe.space.y" class="mobile-nav-pill" target="_blank" rel="noopener" aria-label="TikTok"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.17 8.17 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg><span>TikTok</span></a>
+        <a href="https://wa.me/35795642888" class="mobile-nav-pill" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.75a8.5 8.5 0 0 1-12.4 7.55L3.5 20.5l1.25-4.4A8.5 8.5 0 1 1 20.5 11.75z"/></svg><span>WhatsApp</span></a>
+      </div>
+    </div>
+    <!-- #210: место под полоску «Новый сайт» резервируется сразу, пока cookie-banner.js не загрузился, — иначе вся страница прыгает вниз на 41px (CLS). Условия те же, что в cookie-banner.js; текст и кнопку туда же подставляет cookie-banner.js, а если полоска не нужна — убирает заготовку. -->
+    <script>(function(){try{var h=document.currentScript&&document.currentScript.parentNode,n=navigator,m=window.matchMedia,p=(location.pathname||'/').replace(/\/+$/,'')||'/';if(!h||!h.parentNode||(m&&m('(display-mode: standalone)').matches)||n.standalone===true||Date.now()>Date.parse('2027-01-31T23:59:59Z')||p.indexOf('/admin')===0||['/account','/account.html','/payment','/payment.html','/auth-callback','/auth-callback.html','/404','/404.html'].indexOf(p)!==-1||localStorage.getItem('svs_new_site_welcome_v1')==='1'||localStorage.getItem('svs_token'))return;if(!(m?m('(max-width: 900px)').matches:window.innerWidth<=900)&&!/Android|iPhone|iPad|iPod|Mobile/i.test(n.userAgent||''))return;var s=document.createElement('div');s.id='svs-welcome-strip';s.className='svs-welcome-strip svs-welcome-strip--pending';s.setAttribute('aria-hidden','true');s.innerHTML='<span class="svs-welcome-strip-ph"></span>';h.parentNode.insertBefore(s,h.nextSibling)}catch(e){}})();</script>
+  </header>
+
+  <!-- ═══ BEGINNERS PAGE ═══ -->
+  <!-- Тексты — beg_* в i18n.js (EN продублирован здесь); FAQPage в JSON-LD собирает tools/seo.py из блока #faq. -->
+  <main class="beginners-page">
+    <div class="container">
+
+      <section class="bg-hero" aria-labelledby="bgTitle">
+        <div class="bg-hero-text">
+          <h1 class="bg-title" id="bgTitle" data-i18n="beg_h1">Yoga for beginners in Limassol</h1>
+          <p class="bg-intro" data-i18n="beg_intro">Never done yoga before, or coming back after a long break? You’re in the right place. Our studio at 50 Agias Zonis runs classes throughout the week, from early morning to evening, and many of them are made for a gentle start. You don’t need to be flexible or fit. Just come as you are.</p>
+        </div>
+        <div class="bg-hero-photo">
+          <img src="images/hero-960.webp" alt="Yoga class at Soul Vibe Space studio in Limassol" width="960" height="439" fetchpriority="high"
+               srcset="images/hero-960.webp 960w, images/hero-1280.webp 1280w, images/hero-1680.webp 1680w"
+               sizes="(max-width: 900px) 100vw, 560px" />
+        </div>
+      </section>
+
+      <section class="bg-section" aria-labelledby="bgStartTitle">
+        <h2 class="bg-h2" id="bgStartTitle" data-i18n="beg_start_title">Where to start</h2>
+        <ul class="bg-classes">
+          <li class="bg-class">
+            <img class="bg-class-img" src="images/class-hatha-640.webp" srcset="images/class-hatha-640.webp 640w, images/class-hatha-1280.webp 1280w" sizes="(max-width: 768px) calc(100vw - 32px), 560px" width="640" height="480" loading="lazy" decoding="async" data-i18n-alt="beg_c1_name" alt="Hatha Yoga" />
+            <span class="bg-class-n" aria-hidden="true">1</span>
+            <h3 data-i18n="beg_c1_name">Hatha Yoga</h3>
+            <p data-i18n="beg_c1_text">Classic poses at a calm pace, with attention to breath and alignment. The best first class for most people. Early morning Hatha is a lovely way to start the day.</p>
+          </li>
+          <li class="bg-class">
+            <img class="bg-class-img" src="images/class-yin-640.webp" srcset="images/class-yin-640.webp 640w, images/class-yin-1280.webp 1280w" sizes="(max-width: 768px) calc(100vw - 32px), 560px" width="640" height="480" loading="lazy" decoding="async" data-i18n-alt="beg_c2_name" alt="Yin Yoga" />
+            <span class="bg-class-n" aria-hidden="true">2</span>
+            <h3 data-i18n="beg_c2_name">Yin Yoga</h3>
+            <p data-i18n="beg_c2_text">Slow, supported stretches held for a few minutes. Good for stiff bodies and busy minds.</p>
+          </li>
+          <li class="bg-class">
+            <img class="bg-class-img" src="images/class-therapy-640.webp" srcset="images/class-therapy-640.webp 640w, images/class-therapy-1280.webp 1280w" sizes="(max-width: 768px) calc(100vw - 32px), 560px" width="640" height="480" loading="lazy" decoding="async" data-i18n-alt="beg_c3_name" alt="Therapy Yoga: Healthy Back" />
+            <span class="bg-class-n" aria-hidden="true">3</span>
+            <h3 data-i18n="beg_c3_name">Therapy Yoga: Healthy Back</h3>
+            <p data-i18n="beg_c3_text">Gentle poses and exercises for posture and back comfort. Ideal if you sit a lot.</p>
+          </li>
+          <li class="bg-class">
+            <img class="bg-class-img" src="images/class-hammock-640.webp" srcset="images/class-hammock-640.webp 640w, images/class-hammock-1280.webp 1280w" sizes="(max-width: 768px) calc(100vw - 32px), 560px" width="640" height="480" loading="lazy" decoding="async" data-i18n-alt="beg_c4_name" alt="Low Hammock: Healthy Spine" />
+            <span class="bg-class-n" aria-hidden="true">4</span>
+            <h3 data-i18n="beg_c4_name">Low Hammock: Healthy Spine</h3>
+            <p data-i18n="beg_c4_text">The hammock supports you, so stretching feels easier and safer.</p>
+          </li>
+          <li class="bg-class">
+            <img class="bg-class-img" src="images/class-qigong-640.webp" srcset="images/class-qigong-640.webp 640w, images/class-qigong-1280.webp 1280w" sizes="(max-width: 768px) calc(100vw - 32px), 560px" width="640" height="480" loading="lazy" decoding="async" data-i18n-alt="beg_c5_name" alt="Qigong" />
+            <span class="bg-class-n" aria-hidden="true">5</span>
+            <h3 data-i18n="beg_c5_name">Qigong</h3>
+            <p data-i18n="beg_c5_text">Soft, flowing movement and breathing. A calm way in if yoga poses feel too much at first.</p>
+          </li>
+        </ul>
+        <p class="bg-note">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span data-i18n="beg_lang_note">Each class in the schedule shows its language, English or Russian.</span>
+        </p>
+      </section>
+
+      <section class="bg-section" aria-labelledby="bgVisitTitle">
+        <h2 class="bg-h2" id="bgVisitTitle" data-i18n="beg_visit_title">Your first visit</h2>
+        <ul class="bg-visit">
+          <li>
+            <span class="bg-visit-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="5"/><circle cx="8" cy="12" r="2"/></svg></span>
+            <span class="bg-visit-text" data-i18n="beg_v1">Everything is provided: mats, blocks, straps, bolsters and blankets.</span>
+          </li>
+          <li>
+            <span class="bg-visit-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5s-6 6.4-6 10.5a6 6 0 0 0 12 0c0-4.1-6-10.5-6-10.5z"/></svg></span>
+            <span class="bg-visit-text" data-i18n="beg_v2">Wear something comfortable you can move in, and bring water.</span>
+          </li>
+          <li>
+            <span class="bg-visit-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-3.4 3.7-5.2 7-5.2s6 1.8 7 5.2"/></svg></span>
+            <span class="bg-visit-text" data-i18n="beg_v3">Tell the teacher it’s your first class and mention any injuries. They’ll offer easier options.</span>
+          </li>
+          <li>
+            <span class="bg-visit-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.75a8.5 8.5 0 0 1-12.4 7.55L3.5 20.5l1.25-4.4A8.5 8.5 0 1 1 20.5 11.75z"/></svg></span>
+            <span class="bg-visit-text" data-i18n="beg_v4">Questions before you come? Message our administrator on <a href="https://wa.me/35795642888" target="_blank" rel="noopener">WhatsApp</a>.</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="bg-section" aria-labelledby="bgStarterTitle">
+        <div class="bg-starter">
+          <div class="bg-starter-body">
+            <h2 class="bg-h2" id="bgStarterTitle" data-i18n="beg_starter_title">Starter Pack for your first classes</h2>
+            <p class="bg-starter-text" data-i18n="beg_starter_text">A one-time offer for new guests: %%SP1.classes%% class %%SP1.price%%, %%SP2.classes%% classes %%SP2.price%% or %%SP4.classes%% classes %%SP4.price%%, valid for %%SP1.days%% days from your first visit. It’s the easiest way to try a few different styles and see what suits you.</p>
+            <div class="bg-cta" data-i18n="beg_cta"><a href="/schedule?utm_source=site&amp;utm_medium=beginners_page&amp;utm_campaign=beginners" class="btn btn-primary">See the schedule</a><a href="/pricing" class="bg-cta-link">Starter Pack prices</a></div>
+          </div>
+          <div class="bg-tiles" aria-hidden="true">
+            <div class="bg-tile"><span class="bg-tile-price">%%SP1.price%%</span><span class="bg-tile-label" data-i18n="beg_tile1">1 class</span></div>
+            <div class="bg-tile"><span class="bg-tile-price">%%SP2.price%%</span><span class="bg-tile-label" data-i18n="beg_tile2">2 classes</span></div>
+            <div class="bg-tile"><span class="bg-tile-price">%%SP4.price%%</span><span class="bg-tile-label" data-i18n="beg_tile4">4 classes</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-section bg-faq" id="faq" aria-labelledby="bgFaqTitle">
+        <h2 class="bg-h2" id="bgFaqTitle" data-i18n="beg_faq_title">FAQ</h2>
+        <div class="faq-list">
+          <details class="faq-item" id="faq-1" open>
+            <summary><span data-i18n="beg_faq_q1">Do I need to be flexible to start yoga?</span><svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="faq-a" data-i18n="beg_faq_a1">No. Flexibility comes with practice, not before it. Our teachers adapt every pose, so you can work at your own level from the very first class.</div>
+          </details>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="footer" id="footer">
+    <!-- Единый подвал: источник tools/footer.html, вставляется tools/footer.py. Не правьте вручную на страницах. -->
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="/" class="logo" aria-label="Soul Vibe Space">
+          <img src="/images/logo.webp" alt="Soul Vibe Space" class="logo-full logo-full--footer" width="180" height="87" loading="lazy" />
+        </a>
+        <p class="footer-tagline" data-i18n="footer_tagline">Movement, mindfulness and community in Limassol, Cyprus.</p>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/soul.vibe.space_cyprus" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@soul.vibe.space.y" target="_blank" rel="noopener" aria-label="TikTok">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.17 8.17 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg>
+          </a>
+          <a href="https://wa.me/35795642888" target="_blank" rel="noopener" aria-label="WhatsApp">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </a>
+          <a href="https://g.co/kgs/G6ZR1W7" target="_blank" rel="noopener" aria-label="Google Maps">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4 data-i18n="footer_studio">Studio</h4>
+        <nav aria-label="Footer navigation">
+          <a href="/classes" data-i18n="nav_classes">Classes</a>
+          <a href="/schedule" data-i18n="nav_schedule">Schedule</a>
+          <a href="/pricing" data-i18n="nav_pricing">Pricing</a>
+          <a href="/vibes" data-i18n="footer_vibes">VIBES</a>
+          <a href="/gift-certificates" data-i18n="footer_gift">Gift Certificates</a>
+          <a href="/about" data-i18n="footer_about">About</a>
+          <a href="/rental" data-i18n="nav_rent">Rental &amp; Coworking</a>
+          <a href="/reviews" data-i18n="footer_reviews">Reviews</a>
+          <a href="/contact#faq" data-i18n="nav_faq">FAQ</a>
+          <a href="/schedule" data-i18n="footer_book">Book a class</a>
+        </nav>
+      </div>
+      <div class="footer-contact">
+        <h4 data-i18n="footer_visit">Visit us</h4>
+        <address>
+          <p>50 Agias Zonis<br>Limassol 3090, Cyprus</p>
+          <p><a href="tel:+35795642888">+357 95 642 888</a></p>
+          <p><a href="mailto:soulvibespace@gmail.com">soulvibespace@gmail.com</a></p>
+          <p class="footer-hours"><span data-i18n="footer_hours">Classes: daily 8:00 am – 10:00 pm</span><br><span data-i18n="footer_hours_admin">Administrator at the studio: 2:00 pm – 10:00 pm</span></p>
+          <p><a href="/contact" data-i18n="nav_contact">Contact</a></p>
+        </address>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <span data-i18n="footer_copy">© 2026 Soul Vibe Space LTD</span>
+        <nav class="footer-legal" aria-label="Legal">
+          <a href="/terms" data-i18n="footer_terms">Terms &amp; Conditions</a>
+          <a href="/privacy" data-i18n="footer_privacy">Privacy Policy</a>
+          <a href="/privacy#cookies" data-i18n="footer_cookies">Cookies</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══ BOOKING MODAL (Custom) ═══ -->
+  <div id="bookingModal" class="booking-modal" role="dialog" aria-modal="true" aria-label="Book a class" hidden>
+    <div class="booking-modal-backdrop" id="bookingModalBackdrop"></div>
+    <div class="booking-modal-panel bm-panel">
+      <!-- Header -->
+      <div class="booking-modal-header">
+        <div class="booking-modal-header-info">
+          <img src="images/logo-icon.png" alt="" class="booking-modal-logo" />
+          <span class="booking-modal-title">Soul Vibe Space</span>
+        </div>
+        <button class="booking-modal-close" id="bookingModalClose" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <!-- Booking body -->
+      <div id="bookingModalBody" class="bm-body"></div>
+    </div>
+  </div>
+
+  <script src="/cookie-banner.js" async></script>
+  <script src="i18n.js"></script>
+  <script src="services-filter.js"></script>
+  <script defer src="pay-plan.js"></script>
+  <script defer src="email-login.js"></script>
+  <script defer src="booking-modal.js"></script>
+  <script defer src="auth-modal.js"></script>
+
+  <script>
+  (() => {
+    // ── Header auth ────────────────────────────────────────────────
+    function updateHeaderAuth() {
+      try {
+        const token = localStorage.getItem('svs_token');
+        const user = token ? JSON.parse(localStorage.getItem('svs_user') || 'null') : null;
+        const label = document.getElementById('headerAccountLabel');
+        if (label && user) label.textContent = user.name ? user.name.split(' ')[0] : SVS_I18N.t('nav_account');
+      } catch {}
+    }
+
+    // ── Mobile menu ────────────────────────────────────────────────
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    if (mobileMenuBtn && mobileNav) {
+      mobileMenuBtn.addEventListener('click', () => {
+        const open = mobileNav.classList.toggle('is-open');
+        mobileMenuBtn.setAttribute('aria-expanded', open);
+        mobileNav.setAttribute('aria-hidden', !open);
+      });
+    }
+
+    // Theme: handled by /theme.js (saved choice is shared by all pages)
+
+    // ── Scroll header ──────────────────────────────────────────────
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => { header?.classList.toggle('scrolled', window.scrollY > 40); }, { passive: true });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.SVS_I18N) { SVS_I18N.setLang(SVS_I18N.getLang()); }
+      updateHeaderAuth();
+    });
+  })();
+  </script>
+  <script src="/compact.js" defer></script>
+</body>
+</html>

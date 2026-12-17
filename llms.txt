@@ -48,6 +48,7 @@ This file is a concise guide for AI assistants and search engines. For the full 
 
 - [Home]({{BASE}}/): studio overview and upcoming classes
 - [Classes]({{BASE}}/classes): all 16+ class styles (Hatha, Aerial, Low Hammock, Kundalini, Vinyasa, Yin, Therapy, Prenatal, Qigong, Sound Healing, Ecstatic Dance, Kids Hip-Hop)
+- [Yoga for Beginners]({{BASE}}/beginners): where to start (Hatha, Yin, Therapy Yoga Healthy Back, Low Hammock Healthy Spine, Qigong), first visit tips, Starter Pack from %%SP1.price%%
 - [Schedule]({{BASE}}/schedule): live weekly timetable with instant online booking
 - [Prices]({{BASE}}/pricing): Class Passes, Starter Pack, drop-in, individual monthly program
 - [VIBES]({{BASE}}/vibes): how the studio balance, pass validity and gift VIBES work

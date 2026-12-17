@@ -27,6 +27,7 @@ import seo    # noqa: E402
 PUBLIC_PAGES = [
     'index.html',
     'classes.html',
+    'beginners.html',
     'schedule.html',
     'pricing.html',
     'vibes.html',
@@ -47,6 +48,10 @@ RU_META = {
     'classes.html': (
         'Йога, аэройога, звукотерапия и танцы в Лимассоле — 16+ направлений | Soul Vibe Space',
         'Все регулярные занятия студии Soul Vibe Space в Лимассоле: хатха, аэройога, гамаки, кундалини, виньяса, инь-йога, йога для беременных, цигун, sound healing и Ecstatic Dance. RU и EN.',
+    ),
+    'beginners.html': (
+        'Йога для начинающих в Лимассоле | Soul Vibe Space',
+        'Впервые на йоге? Мягкие занятия на русском и английском в центре Лимассола. Коврики и всё нужное есть в студии. Стартер пак от %%SP1.price%%, запись онлайн.',
     ),
     'schedule.html': (
         'Расписание йоги в Лимассоле — онлайн-запись на занятия | Soul Vibe Space',
@@ -98,6 +103,11 @@ SRCSET_RE = re.compile(r'(\bsrcset=")([^"]+)(")', re.I)
 DATA_I18N_RE = re.compile(
     r'(<(?P<tag>h[1-6]|p|span|a|button|li|label|option|dt|dd|th|td|div|strong|em|small)\b[^>]*\bdata-i18n="(?P<key>[A-Za-z0-9_.-]+)"[^>]*>)(?P<body>.*?)(</(?P=tag)>)',
     re.S,
+)
+# alt у картинок: <img ... data-i18n-alt="key" ... alt="..."> (атрибут data-i18n-alt должен идти до alt)
+ALT_RE = re.compile(
+    r'(<img\b[^>]*\bdata-i18n-alt="([A-Za-z0-9_.-]+)"[^>]*\balt=")([^"]*)(")',
+    re.I,
 )
 PLACEHOLDER_RE = re.compile(
     r'(<(?:input|textarea)\b[^>]*\bdata-i18n-placeholder="([A-Za-z0-9_.-]+)"[^>]*\bplaceholder=")([^"]*)(")',
@@ -208,6 +218,7 @@ def apply_ru_i18n(src, ru_dict):
             return m.group(0)
         return m.group(1) + html_lib.escape(val, quote=True) + m.group(4)
     src = PLACEHOLDER_RE.sub(repl_ph, src)
+    src = ALT_RE.sub(repl_ph, src)
     return src
 
 

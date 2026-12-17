@@ -5,6 +5,7 @@
  * Usage: add data-i18n="key" to any element.
  * For placeholders: data-i18n-placeholder="key"
  * For aria-label: data-i18n-aria="key"
+ * For image alt: data-i18n-alt="key"
  */
 
 // Pages that do not include /theme.js in <head> still get the shared, saved
@@ -1500,6 +1501,10 @@ const SVS_I18N = (function() {
     document.querySelectorAll('[data-i18n-aria]').forEach(el => {
       const key = el.getAttribute('data-i18n-aria');
       el.setAttribute('aria-label', t(key));
+    });
+    // Image alt text
+    document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+      el.setAttribute('alt', t(el.getAttribute('data-i18n-alt')));
     });
   }
 
@@ -3379,7 +3384,7 @@ Object.assign(SVS_TRANSLATIONS.en, {
   faq_q2: 'Do I need to book in advance, and how do I cancel?',
   faq_a2: 'Yes, please book a spot through the <a href="/schedule">schedule</a> or your personal account. If plans change, cancel in your <a href="/account">account</a> early so someone else can take the spot. Cancelling is free; if that ever changes, we’ll let you know well in advance.',
   faq_q3: 'Are the classes suitable for beginners?',
-  faq_a3: 'Yes. Beginners and experienced practitioners are equally welcome, and we’ll help you find a practice that suits you. If you’re new to the studio, have a look at the <a href="/pricing">{{starter}}</a>, a one-time offer for your first classes. Not sure where to start? Message the administrator on <a href="https://wa.me/35795642888" target="_blank" rel="noopener">WhatsApp</a>.',
+  faq_a3: 'Yes. Beginners and experienced practitioners are equally welcome, and we’ll help you find a practice that suits you. If you’re new to the studio, have a look at the <a href="/pricing">{{starter}}</a>, a one-time offer for your first classes. Not sure where to start? See <a href="/beginners">Yoga for beginners</a> or message the administrator on <a href="https://wa.me/35795642888" target="_blank" rel="noopener">WhatsApp</a>.',
   faq_q4: 'How do {{pass:pl}} and VIBES work?',
   faq_a4: 'VIBES is your studio balance. When you buy a {{pass}} or a {{starter}}, VIBES are added to your balance automatically, and you can use them for any class or practice at the studio. Book as usual: %%class%% VIBES are deducted when you attend, not when you book. A {{pass}} is valid from your first visit, not from the purchase date. More on the <a href="/vibes">VIBES</a> and <a href="/pricing">Pricing</a> pages.',
   faq_q5: 'Can I freeze my {{pass}}?',
@@ -3403,7 +3408,7 @@ Object.assign(SVS_TRANSLATIONS.ru, {
   faq_q2: 'Нужна ли предварительная запись и как отменить занятие?',
   faq_a2: 'Да, запишитесь заранее через <a href="/schedule">расписание</a> на сайте или в личном кабинете. Если планы изменились, отмените запись в <a href="/account">личном кабинете</a> как можно раньше — так место достанется другому. Отмена бесплатная; если условия изменятся, мы предупредим заранее.',
   faq_q3: 'Подходят ли занятия для новичков?',
-  faq_a3: 'Да. Мы одинаково рады и новичкам, и тем, кто практикует давно, и поможем подобрать практику, которая подойдёт именно вам. Если вы у нас впервые, посмотрите <a href="/pricing">{{starter}}</a> — разовое предложение для первых занятий. Не знаете, с чего начать? Напишите администратору в <a href="https://wa.me/35795642888" target="_blank" rel="noopener">WhatsApp</a>.',
+  faq_a3: 'Да. Мы одинаково рады и новичкам, и тем, кто практикует давно, и поможем подобрать практику, которая подойдёт именно вам. Если вы у нас впервые, посмотрите <a href="/pricing">{{starter}}</a> — разовое предложение для первых занятий. Не знаете, с чего начать? Загляните в раздел <a href="/ru/beginners">«Йога для начинающих»</a> или напишите администратору в <a href="https://wa.me/35795642888" target="_blank" rel="noopener">WhatsApp</a>.',
   faq_q4: 'Как работают {{pass:pl}} и баланс VIBES?',
   faq_a4: 'VIBES — это баланс студии. Когда вы покупаете {{pass}} или {{starter}}, VIBES автоматически зачисляются на баланс, и ими можно оплатить любое занятие или практику. Записывайтесь как обычно: %%class%% VIBES списываются, когда вы приходите, а не в момент записи. Срок действия {{pass:gen}} начинается с первого посещения, а не с даты покупки. Подробнее — на страницах <a href="/vibes">VIBES</a> и <a href="/pricing">Цены</a>.',
   faq_q5: 'Можно ли заморозить {{pass}}?',
@@ -3440,6 +3445,74 @@ Object.assign(SVS_TRANSLATIONS.el, {
   faq_a8: 'Το στούντιο έχει 170 m² σε δύο ορόφους: δύο αίθουσες των 35 m² στον πάνω όροφο (την Αίθουσα με Καθρέφτες και τη Λευκή Αίθουσα) και ισόγειο 100 m² με ανοιχτό coworking, που μετατρέπεται σε χώρο εκδηλώσεων έως 50 ατόμων. Μπορείτε να κλείσετε μία αίθουσα ή ολόκληρο τον χώρο: πείτε μας ημερομηνίες και μορφή και θα σας στείλουμε προσφορά. Το coworking ανάμεσα στα μαθήματα είναι δωρεάν αν έχετε πάνω από %%class%% VIBES στο υπόλοιπό σας· διαφορετικά ισχύουν οι τιμές coworking. Δείτε τη σελίδα <a href="/rental">Ενοικίαση &amp; Coworking</a>.',
   faq_q9: 'Πώς εγκαθιστώ την εφαρμογή Soul Vibe Space στο κινητό;',
   faq_a9: 'Η εφαρμογή εγκαθίσταται κατευθείαν από τον ιστότοπο, χωρίς App Store ή Google Play. Σε iPhone ανοίξτε τον ιστότοπο στο Safari, πατήστε «Κοινοποίηση» και επιλέξτε «Προσθήκη στην οθόνη Αφετηρίας». Σε Android ανοίξτε το μενού του προγράμματος περιήγησης ⋮ και επιλέξτε «Προσθήκη στην αρχική οθόνη» ή «Εγκατάσταση εφαρμογής». Έτσι το πρόγραμμα, οι κρατήσεις σας και τα VIBES είναι πάντα δίπλα σας.',
+});
+
+// ── Йога для начинающих (/beginners, /ru/beginners). EN-тексты продублированы в beginners.html;
+// FAQPage в JSON-LD собирает tools/seo.py. EL не добавляем (греческая версия на паузе) — откат на EN.
+// beg_cta — кнопки целиком: у RU свои адреса /ru/schedule и /ru/pricing.
+Object.assign(SVS_TRANSLATIONS.en, {
+  beg_h1: 'Yoga for beginners in Limassol',
+  beg_intro: 'Never done yoga before, or coming back after a long break? You’re in the right place. Our studio at 50 Agias Zonis runs classes throughout the week, from early morning to evening, and many of them are made for a gentle start. You don’t need to be flexible or fit. Just come as you are.',
+  beg_start_title: 'Where to start',
+  beg_c1_name: 'Hatha Yoga',
+  beg_c1_text: 'Classic poses at a calm pace, with attention to breath and alignment. The best first class for most people. Early morning Hatha is a lovely way to start the day.',
+  beg_c2_name: 'Yin Yoga',
+  beg_c2_text: 'Slow, supported stretches held for a few minutes. Good for stiff bodies and busy minds.',
+  beg_c3_name: 'Therapy Yoga: Healthy Back',
+  beg_c3_text: 'Gentle poses and exercises for posture and back comfort. Ideal if you sit a lot.',
+  beg_c4_name: 'Low Hammock: Healthy Spine',
+  beg_c4_text: 'The hammock supports you, so stretching feels easier and safer.',
+  beg_c5_name: 'Qigong',
+  beg_c5_text: 'Soft, flowing movement and breathing. A calm way in if yoga poses feel too much at first.',
+  beg_lang_note: 'Each class in the schedule shows its language, English or Russian.',
+  beg_visit_title: 'Your first visit',
+  beg_v1: 'Everything is provided: mats, blocks, straps, bolsters and blankets.',
+  beg_v2: 'Wear something comfortable you can move in, and bring water.',
+  beg_v3: 'Tell the teacher it’s your first class and mention any injuries. They’ll offer easier options.',
+  beg_v4: 'Questions before you come? Message our administrator on <a href="https://wa.me/35795642888" target="_blank" rel="noopener">WhatsApp</a>.',
+  beg_starter_title: '{{starter}} for your first classes',
+  beg_starter_text: 'A one-time offer for new guests: %%SP1.classes%% class %%SP1.price%%, %%SP2.classes%% classes %%SP2.price%% or %%SP4.classes%% classes %%SP4.price%%, valid for %%SP1.days%% days from your first visit. It’s the easiest way to try a few different styles and see what suits you.',
+  beg_cta: '<a href="/schedule?utm_source=site&amp;utm_medium=beginners_page&amp;utm_campaign=beginners" class="btn btn-primary">See the schedule</a><a href="/pricing" class="bg-cta-link">{{starter}} prices</a>',
+  beg_tile1: '1 class',
+  beg_tile2: '2 classes',
+  beg_tile4: '4 classes',
+  beg_faq_title: 'FAQ',
+  beg_faq_q1: 'Do I need to be flexible to start yoga?',
+  beg_faq_a1: 'No. Flexibility comes with practice, not before it. Our teachers adapt every pose, so you can work at your own level from the very first class.',
+  home_beginners_link: 'Yoga for beginners →',
+  classes_beginners_link: 'New to yoga? Yoga for beginners →',
+});
+Object.assign(SVS_TRANSLATIONS.ru, {
+  beg_h1: 'Йога для начинающих в Лимассоле',
+  beg_intro: 'Никогда не занимались йогой или возвращаетесь после долгого перерыва? Вы по адресу. В нашей студии на Agias Zonis, 50 занятия проходят всю неделю, с раннего утра до вечера, и многие из них подходят для мягкого старта. Гибкость и спортивная форма не нужны. Приходите такими, какие вы есть.',
+  beg_start_title: 'С чего начать',
+  beg_c1_name: 'Хатха-йога',
+  beg_c1_text: 'Классические асаны в спокойном темпе, с вниманием к дыханию и выравниванию. Лучшее первое занятие для большинства. Утренняя хатха — хороший способ начать день.',
+  beg_c2_name: 'Инь-йога',
+  beg_c2_text: 'Медленные растяжки с опорой, позы держим несколько минут. Подходит, если тело зажато, а голова занята.',
+  beg_c3_name: 'Терапевтическая йога: здоровая спина',
+  beg_c3_text: 'Мягкие позы и упражнения для осанки и спины. Особенно если вы много сидите.',
+  beg_c4_name: 'Низкий гамак: здоровая спина',
+  beg_c4_text: 'Гамак поддерживает, поэтому растягиваться легче и безопаснее.',
+  beg_c5_name: 'Цигун',
+  beg_c5_text: 'Плавные движения и дыхание. Спокойный вход, если асаны поначалу кажутся сложными.',
+  beg_lang_note: 'В расписании у каждого занятия указан язык: русский или английский.',
+  beg_visit_title: 'Первый визит',
+  beg_v1: 'Всё есть в студии: коврики, блоки, ремни, болстеры и пледы.',
+  beg_v2: 'Наденьте удобную одежду и возьмите воду.',
+  beg_v3: 'Скажите преподавателю, что вы впервые, и о травмах, если они есть. Вам предложат более лёгкие варианты.',
+  beg_v4: 'Есть вопросы до визита? Напишите администратору в <a href="https://wa.me/35795642888" target="_blank" rel="noopener">WhatsApp</a>.',
+  beg_starter_title: '{{starter}} для первых занятий',
+  beg_starter_text: 'Разовое предложение для новых гостей: %%SP1.classes%% занятие %%SP1.price%%, %%SP2.classes%% занятия %%SP2.price%% или %%SP4.classes%% занятия %%SP4.price%%, действует %%SP1.days%% дней с первого визита. Так проще попробовать разные направления и найти своё.',
+  beg_cta: '<a href="/ru/schedule?utm_source=site&amp;utm_medium=beginners_page&amp;utm_campaign=beginners" class="btn btn-primary">Смотреть расписание</a><a href="/ru/pricing" class="bg-cta-link">Цены на {{starter:acc}}</a>',
+  beg_tile1: '1 занятие',
+  beg_tile2: '2 занятия',
+  beg_tile4: '4 занятия',
+  beg_faq_title: 'Вопрос-ответ',
+  beg_faq_q1: 'Нужна ли гибкость, чтобы начать заниматься йогой?',
+  beg_faq_a1: 'Нет. Гибкость приходит с практикой, а не до неё. Преподаватели адаптируют каждую позу, поэтому с первого занятия вы работаете в своём темпе.',
+  home_beginners_link: 'Йога для начинающих →',
+  classes_beginners_link: 'Впервые на йоге? Йога для начинающих →',
 });
 
 if (document.readyState === 'loading') {
