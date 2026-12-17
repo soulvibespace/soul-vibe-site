@@ -488,6 +488,8 @@ button { cursor: pointer; background: none; border: none; }
 }
 .feature-item strong { display: block; font-weight: 600; font-size: var(--text-base); color: var(--color-text); margin-bottom: 2px; }
 .feature-item p { font-size: var(--text-sm); color: var(--color-text-muted); margin: 0; max-width: none; }
+.feature-item .feature-link { display: inline-block; margin-top: 4px; font-size: var(--text-sm); font-weight: 600; color: var(--color-primary); text-decoration: none; }
+.feature-item .feature-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* ── PRACTICES ───────────────────────────────────────────────────── */
 .practices { background: var(--color-surface-2); }

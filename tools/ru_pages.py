@@ -27,6 +27,7 @@ import seo    # noqa: E402
 PUBLIC_PAGES = [
     'index.html',
     'classes.html',
+    'beginners.html',
     'schedule.html',
     'pricing.html',
     'vibes.html',
@@ -47,6 +48,10 @@ RU_META = {
     'classes.html': (
         'Йога, аэройога, звукотерапия и танцы в Лимассоле — 16+ направлений | Soul Vibe Space',
         'Все регулярные занятия студии Soul Vibe Space в Лимассоле: хатха, аэройога, гамаки, кундалини, виньяса, инь-йога, йога для беременных, цигун, sound healing и Ecstatic Dance. RU и EN.',
+    ),
+    'beginners.html': (
+        'Йога для начинающих в Лимассоле | Soul Vibe Space',
+        'Впервые на йоге? Мягкие занятия на русском и английском в центре Лимассола. Коврики и всё нужное есть в студии. Стартер пак от %%SP1.price%%, запись онлайн.',
     ),
     'schedule.html': (
         'Расписание йоги в Лимассоле — онлайн-запись на занятия | Soul Vibe Space',
