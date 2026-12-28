@@ -1165,11 +1165,13 @@ async function handleGoogleSignIn(response) {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ id_token: idToken })
     });
-    const data = await res.json();
-    if (!res.ok || !data.token) throw new Error(data.error || 'Google sign-in failed');
+    const data = await res.json().catch(() => ({}));
+    // New client: the sign-in form above asks for the phone and opens the account.
+    if (res.ok && data.needs_profile && window.SVSEmailLogin) { SVSEmailLogin.startGoogleProfile(data); return; }
+    if (!res.ok || !data.token) throw new Error(t(res.status === 503 ? 'ec_err_unavailable' : 'ec_err_generic', 'Something went wrong. Please try again.'));
     saveToken(data.token);
     showDashboard({ name: data.client?.name || name, email: data.client?.email || email });
-  } catch (err) { showError(err.message || 'Google sign-in failed. Please try again.'); }
+  } catch (err) { showError(/failed to fetch|networkerror|load failed/i.test(err.message || '') ? t('ec_err_network', err.message) : err.message); }
 }
 
 // Google's own button is drawn in one language; re-draw it when the site language changes.

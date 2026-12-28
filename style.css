@@ -3298,6 +3298,12 @@ a.bm-confirm-btn:hover { color: #fff; }
 .svs-ec-footer .svs-ec-small:hover { color: var(--color-primary, #6B4FA0); }
 .svs-ec-dot { color: var(--color-text-muted, #aaa); font-size: 0.82rem; }
 .svs-ec-divider { margin: 18px 0 14px; }
+.svs-ec-who { overflow-wrap: anywhere; }
+.svs-ec-who strong { font-weight: 600; color: var(--color-text, #1a1a1a); }
+.svs-ec-link.svs-ec-inline { display: inline; padding: 0; font-size: inherit; }
+.svs-ec-why { margin-top: 6px; }
+/* Instagram / Facebook / TikTok in-app browser: Google refuses sign-in there (email-login.js) */
+.svs-inapp .google-signin-wrap, .svs-inapp .acc-google-wrap, .svs-inapp #bmGoogleSlot, .svs-inapp #bmGoogleFallback, .svs-inapp .svs-ec-divider { display: none !important; }
 @media (max-width: 600px) { .svs-ec-form input { font-size: 16px; } .svs-ec-form .svs-ec-code { font-size: 1.5rem; } }
 
 /* ═══ Приветственный баннер нового сайта (cookie-banner.js) ═════════ */
