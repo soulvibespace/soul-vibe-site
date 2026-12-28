@@ -51,6 +51,20 @@
   function save(s) { try { if (s) sessionStorage.setItem(STORE, JSON.stringify(s)); else sessionStorage.removeItem(STORE); } catch (_) {} }
   function validEmail(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(e || '')); }
   function digits(s) { return String(s || '').replace(/\D/g, ''); }
+  // Phone from the Google step: «99 123456» → +357…, 00… → +…; any other number needs its country code.
+  // Returns '' when the number cannot be used as it is.
+  function fullPhone(s) {
+    var raw = String(s || '').trim(), d = digits(raw);
+    if (/^\+/.test(raw)) { /* already with a code */ }
+    else if (/^00/.test(d)) d = d.slice(2);
+    else if (d.length === 8) d = '357' + d;
+    else if (!(d.length === 11 && d.indexOf('357') === 0)) return '';
+    if (d.indexOf('357') === 0 && d.length !== 11) return '';
+    return d.length >= 8 && d.length <= 15 ? '+' + d : '';
+  }
+  // Google refuses sign-in inside in-app browsers (Instagram, Facebook, TikTok): hide its button there
+  // (style.css, .svs-inapp) and leave the email code.
+  if (/Instagram|FBAN|FBAV|FB_IAB|FBIOS|musical_ly|Bytedance|TikTok/i.test(navigator.userAgent || '')) document.documentElement.classList.add('svs-inapp');
 
   async function post(path, body) {
     var res;
@@ -121,6 +135,24 @@
         + '</div>'
         + '<p class="svs-ec-note" id="' + id + 'Spam">' + esc(t('ec_spam')) + '</p>'
         + '</form>';
+    } else if (this.step === 'profile' && s.via === 'google') {
+      // New client after Google: name and email are known, SimplyBook only needs a phone number.
+      var askName = !s.name || this.editName;
+      html = '<form class="svs-ec-form" novalidate data-ec="profile">'
+        + '<p class="svs-ec-welcome">' + esc(t('ec_g_title')) + '</p>'
+        + '<p class="svs-ec-hint svs-ec-who">' + (askName ? t('ec_g_as_email', { email: '<strong>' + esc(s.email) + '</strong>' })
+          : t('ec_g_as', { name: '<strong>' + esc(s.name) + '</strong>', email: esc(s.email) })
+            + ' <button type="button" class="svs-ec-link svs-ec-inline" data-ec-act="editname">' + esc(t('ec_g_edit_name')) + '</button>') + '</p>'
+        + (askName ? '<div class="' + c.field + '"><label class="' + c.label + '" for="' + id + 'Name">' + esc(t('ec_name')) + '</label>'
+          + '<input class="' + c.input + '" id="' + id + 'Name" name="name" type="text" autocomplete="name" required maxlength="100" value="' + esc(s.name || '') + '" /></div>' : '')
+        + '<div class="' + c.field + '"><label class="' + c.label + '" for="' + id + 'Phone">' + esc(t('ec_phone')) + '</label>'
+        + '<input class="' + c.input + '" id="' + id + 'Phone" name="tel" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+357 99 123456" maxlength="32" aria-describedby="' + id + 'PhoneWhy" />'
+        + '<p class="svs-ec-note svs-ec-why" id="' + id + 'PhoneWhy">' + esc(t('ec_g_phone_why')) + '</p></div>'
+        + '<label class="svs-ec-check"><input type="checkbox" id="' + id + 'Terms" /> <span>' + t('consent_terms') + '</span></label>'
+        + '<div class="' + c.error + ' svs-ec-err" role="alert"></div>'
+        + '<button type="submit" class="' + c.button + ' svs-ec-primary">' + esc(t('ec_continue')) + '</button>'
+        + '<p class="svs-ec-note">' + esc(t('ec_g_returning')) + ' <button type="button" class="svs-ec-link svs-ec-inline" data-ec-act="change">' + esc(t('ec_g_other_email')) + '</button></p>'
+        + '</form>';
     } else if (this.step === 'profile') {
       html = '<form class="svs-ec-form" novalidate data-ec="profile">'
         + '<p class="svs-ec-welcome">' + esc(t('ec_profile_title')) + '</p>'
@@ -151,7 +183,16 @@
         + '<div class="svs-ec-row"><button type="button" class="svs-ec-link" data-ec-act="back">' + esc(t('ec_back_to_code')) + '</button></div>'
         + '</form>';
     }
+    // Re-render of the same profile step (language switch, «Edit name»): keep what is already typed.
+    var keep = {}, self = this;
+    if (this.step === 'profile') ['Name', 'Phone', 'Terms', 'News'].forEach(function (k) {
+      var el = document.getElementById(id + k); if (el && self.host.contains(el)) keep[k] = el.type === 'checkbox' ? el.checked : el.value;
+    });
     this.host.innerHTML = html;
+    Object.keys(keep).forEach(function (k) {
+      var el = document.getElementById(id + k); if (!el) return;
+      if (el.type === 'checkbox') el.checked = keep[k]; else if (keep[k]) el.value = keep[k];
+    });
     this.host.hidden = mode !== 'code' && this.step !== 'forgot';
     this.bind();
     this.renderFooter();
@@ -230,7 +271,8 @@
   };
 
   Widget.prototype.act = function (a) {
-    if (a === 'change') { save(null); this.step = 'email'; renderAll('Email'); return; }
+    if (a === 'editname') { this.editName = true; this.render('Name'); return; }
+    if (a === 'change') { save(null); this.editName = false; this.step = 'email'; renderAll('Email'); return; }
     if (a === 'resend') { var s = this.state(); if (s) this.send(s.email, true); return; }
     if (a === 'password') { setMode('password'); return; }
     if (a === 'codemode') { setMode('code'); return; }
@@ -298,12 +340,15 @@
     if (step === 'profile') {
       var s2 = this.state();
       if (!s2 || !s2.profile) { this.step = 'email'; return renderAll('Email'); }
-      var name = document.getElementById(id + 'Name').value.trim();
+      var google = s2.via === 'google';
+      var nameEl = document.getElementById(id + 'Name'), newsEl = document.getElementById(id + 'News');
+      var name = (nameEl ? nameEl.value : s2.name || '').trim();
       var phone = document.getElementById(id + 'Phone').value.trim();
       var terms = document.getElementById(id + 'Terms').checked;
-      var news = document.getElementById(id + 'News').checked;
+      var news = !!(newsEl && newsEl.checked);
       if (name.length < 2) return this.setErr(t('ec_err_name'));
       if (digits(phone).length < 8) return this.setErr(t('ec_err_phone'));
+      if (google && !(phone = fullPhone(phone))) return this.setErr(t('ec_g_err_phone'));
       if (!terms) return this.setErr(t('err_terms_required'));
       this.setErr(''); this.setBusy(true);
       try {
@@ -316,8 +361,10 @@
         return this.done(r);
       } catch (err) {
         this.setBusy(false);
-        if (err.data && err.data.code === 'expired') { save(null); this.step = 'email'; renderAll('Email'); }
-        this.setErr(errText(err));
+        var ec = err.data && err.data.code;
+        if (ec === 'expired') { save(null); this.step = 'email'; renderAll('Email'); }
+        if (google && ec === 'name' && !nameEl) { this.editName = true; this.render('Name'); }
+        this.setErr(google && ec === 'expired' ? t('ec_g_err_expired') : google && ec === 'phone' ? t('ec_g_err_phone') : errText(err));
       }
       return;
     }
@@ -332,7 +379,7 @@
 
   Widget.prototype.done = function (d) {
     clearInterval(this.timer);
-    this.step = 'email'; this.email = '';
+    this.step = 'email'; this.email = ''; this.editName = false;
     if (this.opts.onSuccess) this.opts.onSuccess(d.token, d.client || {});
     renderAll();
   };
@@ -360,6 +407,17 @@
     },
     mode: function () { return mode; },
     setMode: setMode,
+    // New client after Google (/api/auth/google → needs_profile): show the phone step in the mounted widgets.
+    startGoogleProfile: function (d) {
+      save(this.googleState(d));
+      mode = 'code';
+      mounts.forEach(function (w) { w.editName = false; if (w.step === 'forgot') w.step = 'email'; });
+      renderAll('Phone');
+    },
+    googleState: function (d) {
+      var p = d.profile || {};
+      return { email: p.email || '', name: p.name || '', via: 'google', profile: d.profile_token, sentAt: Date.now(), until: Date.now() + (d.expires_in || 1800) * 1000 };
+    },
     reset: function () { save(null); renderAll(); },
   };
 

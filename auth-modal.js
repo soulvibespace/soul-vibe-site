@@ -358,7 +358,13 @@ async function handleGoogleSignIn(response) {
     const data = await res.json().catch(() => ({}));
 
     if (res.status === 409) throw new Error(_googleMsg('exists', data.error));
-    if (!res.ok || !data.token) throw new Error(data.error || _googleMsg('failed'));
+    // New client: the open window asks for the phone and continues from there.
+    if (res.ok && data.needs_profile && window.SVSEmailLogin) {
+      SVSEmailLogin.startGoogleProfile(data);
+      if (!authVisible && !_bookingModalOpen()) AuthModal.open('login');
+      return;
+    }
+    if (!res.ok || !data.token) throw new Error(_googleMsg('failed'));
 
     saveToken(data.token);
     const clientName = data.client?.name || name;
@@ -375,6 +381,24 @@ async function handleGoogleSignIn(response) {
       : (err.message || _googleMsg('failed'));
     _showGoogleError(msg);
   }
+}
+
+function _bookingModalOpen() {
+  const m = document.getElementById('bookingModal');
+  return !!(m && !m.hidden);
+}
+
+// Back from Google as a new client: reopen the window the visitor left — the booking with the
+// chosen class, or the sign-in window. The phone step itself is already in email-login.js.
+function svsOpenGoogleProfile() {
+  let from = null, p = null;
+  try { from = sessionStorage.getItem(SVS_G_FROM_KEY); sessionStorage.removeItem(SVS_G_FROM_KEY); } catch (_) {}
+  try { p = JSON.parse(localStorage.getItem('svs_pending_booking') || 'null'); } catch (_) {}
+  if (from === 'booking' && p && p.service_id && p.date && p.time && typeof BookingModal !== 'undefined') {
+    BookingModal.open(p.service_id, p.date, p.time);
+    return;
+  }
+  AuthModal.open('login');
 }
 
 // ── Google Identity Services setup ──────────────────────────────
@@ -401,6 +425,7 @@ var SVS_G_STATE_KEY  = 'svs_g_state';
 var SVS_G_RETURN_KEY = 'svs_g_return';
 var SVS_G_SIGNAL_KEY = 'svs_g_signal';
 var SVS_G_READY_KEY  = 'svs_g_redirect_ready';
+var SVS_G_FROM_KEY   = 'svs_g_from';
 
 function svsGoogleRedirectUri() {
   return location.origin + '/auth-callback.html';
@@ -452,6 +477,7 @@ function svsGoogleRedirectSignIn() {
     sessionStorage.setItem(SVS_G_NONCE_KEY, nonce);
     sessionStorage.setItem(SVS_G_STATE_KEY, state);
     sessionStorage.setItem(SVS_G_RETURN_KEY, location.pathname + location.search);
+    sessionStorage.setItem(SVS_G_FROM_KEY, _bookingModalOpen() ? 'booking' : 'auth');
   } catch (_) {}
 
   // Remember the chosen class and time so the booking continues after Google.
@@ -695,7 +721,10 @@ document.addEventListener('DOMContentLoaded', () => {
   // Just came back from the Google redirect: pick the interrupted booking back up.
   let gSignal = null;
   try { gSignal = sessionStorage.getItem(SVS_G_SIGNAL_KEY); } catch (_) {}
-  if (gSignal === '1') {
+  if (gSignal === 'profile') {
+    try { sessionStorage.removeItem(SVS_G_SIGNAL_KEY); } catch (_) {}
+    setTimeout(svsOpenGoogleProfile, 0);
+  } else if (gSignal === '1') {
     try { sessionStorage.removeItem(SVS_G_SIGNAL_KEY); } catch (_) {}
     setTimeout(async () => {
       try {

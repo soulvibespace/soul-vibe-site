@@ -100,7 +100,8 @@
         eDenied:   'Sign-in was cancelled. You can try again or register with your email.',
         eExists:   'An account with this email already exists. Please sign in with your email and password.',
         eNetwork:  'We could not reach the studio server. Please check your connection and try again.',
-        eGeneric:  'Something went wrong on our side. Please try again, or register with your email.'
+        eBusy:     'Sign-in is temporarily unavailable. Please try again in a few minutes.',
+        eGeneric:  'Something went wrong on our side. Please try again, or sign in with an email code.'
       },
       ru: {
         busyTitle: 'Выполняем вход…',
@@ -113,7 +114,8 @@
         eDenied:   'Вход отменён. Можно попробовать снова или зарегистрироваться по email.',
         eExists:   'Аккаунт с таким email уже существует. Войдите, пожалуйста, по email и паролю.',
         eNetwork:  'Не удалось связаться с сервером студии. Проверьте соединение и попробуйте снова.',
-        eGeneric:  'Что-то пошло не так на нашей стороне. Попробуйте снова или зарегистрируйтесь по email.'
+        eBusy:     'Вход временно недоступен. Попробуйте ещё раз через несколько минут.',
+        eGeneric:  'Что-то пошло не так на нашей стороне. Попробуйте снова или войдите по коду из письма.'
       },
       el: {
         busyTitle: 'Σύνδεση…',
@@ -126,6 +128,7 @@
         eDenied:   'Η σύνδεση ακυρώθηκε. Δοκιμάστε ξανά ή εγγραφείτε με email.',
         eExists:   'Υπάρχει ήδη λογαριασμός με αυτό το email. Συνδεθείτε με email και κωδικό.',
         eNetwork:  'Δεν μπορέσαμε να συνδεθούμε με τον διακομιστή. Δοκιμάστε ξανά.',
+        eBusy:     'Η σύνδεση δεν είναι προσωρινά διαθέσιμη. Δοκιμάστε ξανά σε λίγα λεπτά.',
         eGeneric:  'Κάτι πήγε στραβά. Δοκιμάστε ξανά ή εγγραφείτε με email.'
       }
     };
@@ -198,7 +201,22 @@
       })
       .then(function (r) {
         if (r.status === 409) return fail(t.eExists);
-        if (!r.ok || !r.data.token) return fail(r.data.error || t.eGeneric);
+        // New client: one more step (phone) in the window the visitor came from. The state has the same
+        // shape as SVSEmailLogin.googleState() in email-login.js.
+        if (r.ok && r.data.needs_profile && r.data.profile_token) {
+          var p = r.data.profile || {};
+          try {
+            sessionStorage.setItem('svs_ec', JSON.stringify({
+              email: p.email || '', name: p.name || '', via: 'google', profile: r.data.profile_token,
+              sentAt: Date.now(), until: Date.now() + (r.data.expires_in || 1800) * 1000
+            }));
+            sessionStorage.setItem(SIGNAL_KEY, 'profile');
+          } catch (e) { return fail(t.eGeneric); }
+          ssDel(RETURN_KEY);
+          return location.replace(returnUrl);
+        }
+        // The server text is English only: show our own in the visitor's language.
+        if (!r.ok || !r.data.token) return fail(r.status === 503 ? t.eBusy : t.eGeneric);
 
         try { localStorage.setItem(TOKEN_KEY, r.data.token); } catch (e) {}
         // Tells the page we return to that it should refresh the header and
