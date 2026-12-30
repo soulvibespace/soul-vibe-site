@@ -1081,6 +1081,11 @@ const BookingModal = (() => {
       return `${label}<p class="bm-pay-main bm-pay-main--pass">${_esc(_k(freeKey, 'Free class — Open Yoga Day (13.12). No VIBES will be deducted.'))}</p>`;
     }
     if (ctx === 'guest') {
+      // Event with its own price (e.g. Soul Karaoke €25): show it, not the drop-in price.
+      const price = Number(_services?.find(s => String(s.id) === String(_selectedService))?.price);
+      if (window.SVSPayPlan && SVSPayPlan.isSpecial && SVSPayPlan.isSpecial({ price })) {
+        return `${label}<p class="bm-pay-main">${_payFill(_esc(_k('pay_event_studio')), { eur: _esc(String(Math.round(price))) })}</p>`;
+      }
       return `${label}<p class="bm-pay-main">${_esc(_k('pay_guest'))}</p>
         <button type="button" class="bm-link-btn bm-pay-link" onclick="BookingModal._focusLogin()">${_esc(_k('pay_guest_login'))}</button>`;
     }

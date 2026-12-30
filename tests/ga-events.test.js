@@ -179,6 +179,15 @@ t('booking-modal.js: _track чистит пустые параметры и не
   fn2('booking_start', {}); // без svsTrack — тихо
 });
 
+// ── booking-modal.js: цена события для гостя ─────────────────────────────────
+t('booking-modal.js: гость видит цену события, а не цену разового занятия', () => {
+  const src = read('booking-modal.js');
+  const guest = src.slice(src.indexOf("if (ctx === 'guest') {"));
+  const special = guest.indexOf('SVSPayPlan.isSpecial({ price })');
+  assert.ok(special > 0 && special < guest.indexOf("_k('pay_guest')"));
+  assert.ok(guest.indexOf("_k('pay_event_studio')") < guest.indexOf("_k('pay_guest')"));
+});
+
 // ── booking-modal.js: язык писем о записи (#213) ─────────────────────────────
 t('booking-modal.js: /api/booking/book получает lang ru/en, греческий → en', () => {
   const src = read('booking-modal.js');
