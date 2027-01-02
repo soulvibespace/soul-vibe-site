@@ -432,7 +432,7 @@ const SVS_TRANSLATIONS = {
     footer_book:        'Book a class',
     footer_visit:       'Visit us',
     footer_hours:       'Classes: daily 8:00 am – 10:00 pm',
-    footer_copy:        '© 2026 Soul Vibe Space LTD',
+    footer_copy:        '© 2027 Soul Vibe Space LTD',
 
     // ── Account page ──
     acc_tab_login:      'Sign In',
@@ -852,7 +852,7 @@ const SVS_TRANSLATIONS = {
     footer_book:        'Записаться на занятие',
     footer_visit:       'Адрес и контакты',
     footer_hours:       'Занятия: ежедневно 8:00–22:00',
-    footer_copy:        '© 2026 Soul Vibe Space LTD',
+    footer_copy:        '© 2027 Soul Vibe Space LTD',
 
     // ── Account page ──
     acc_tab_login:      'Войти',
@@ -1206,7 +1206,7 @@ const SVS_TRANSLATIONS = {
     footer_book:        'Κλείστε μάθημα',
     footer_visit:       'Επισκεφθείτε μας',
     footer_hours:       'Μαθήματα: καθημερινά 8:00–22:00',
-    footer_copy:        '© 2026 Soul Vibe Space LTD',
+    footer_copy:        '© 2027 Soul Vibe Space LTD',
 
     // ── Account page ──
     acc_tab_login:      'Σύνδεση',
@@ -3531,6 +3531,70 @@ Object.assign(SVS_TRANSLATIONS.ru, {
   beg_faq_a1: 'Нет. Гибкость приходит с практикой, а не до неё. Преподаватели адаптируют каждую позу, поэтому с первого занятия вы работаете в своём темпе.',
   home_beginners_link: 'Йога для начинающих →',
   classes_beginners_link: 'Впервые на йоге? Йога для начинающих →',
+});
+
+// ── Инь-йога (/yin, /ru/yin). EN-тексты продублированы в yin.html;
+// FAQPage в JSON-LD собирает tools/seo.py. EL не добавляем (греческая версия на паузе) — откат на EN.
+// Плитки Стартер пака и заголовок FAQ — общие ключи beg_*.
+Object.assign(SVS_TRANSLATIONS.en, {
+  yin_h1: 'Yin Yoga in Limassol',
+  yin_intro: 'Yin Yoga is a slow, quiet practice. You stay in soft, supported poses for a few minutes. Your body lets go of tension, and your mind slows down. It’s a good balance to busy days, sport or a stiff back. Classes last 60 minutes and are open to all levels.',
+  yin_hero_cta: '<a href="/schedule?utm_source=site&amp;utm_medium=yin_page&amp;utm_campaign=yin" class="btn btn-primary">See Yin Yoga times</a>',
+  yin_hero_alt: 'Yin Yoga class at Soul Vibe Space in Limassol',
+  yin_what_title: 'What happens in a class',
+  yin_w1: '<strong>Long, supported poses.</strong> You stay in each floor pose for a few minutes, with bolsters and blocks to support you.',
+  yin_w2: '<strong>A deep, gentle stretch.</strong> The poses slowly open the hips, back and legs, where tension tends to build up.',
+  yin_w3: '<strong>Calm breathing.</strong> Slow breathing helps you shift from rushing to resting.',
+  yin_w4: '<strong>Rest at the end.</strong> You finish lying down, so the practice can settle in.',
+  yin_teach_title: 'Your teachers',
+  yin_t1_name: 'Stephanie',
+  yin_t1_text: 'Stephanie teaches Yin Yoga in English. Her classes are calm and unhurried: come as you are, breathe and let your body unwind.',
+  yin_t1_cta: '<a class="kn-book" href="/schedule?book=145&amp;utm_source=site&amp;utm_medium=yin_page&amp;utm_campaign=yin">Book a class with Stephanie</a>',
+  yin_t2_name: 'Elena Mehteeva',
+  yin_t2_text: 'Elena teaches Yin Yoga in Russian. She also teaches Sleep Well Yoga and Prenatal Yoga, so her classes are especially gentle and attentive.',
+  yin_t2_cta: '<a class="kn-book" href="/schedule?book=71&amp;utm_source=site&amp;utm_medium=yin_page&amp;utm_campaign=yin">Book a class with Elena</a>',
+  yin_times_note: 'Yin Yoga runs several times a week, in English and Russian. The schedule always shows this week’s times. Want something gentle that also strengthens your back? Try <a href="/schedule?book=64&amp;utm_source=site&amp;utm_medium=yin_page&amp;utm_campaign=yin">Therapy Yoga — Healthy Back</a>.',
+  yin_visit_title: 'Before your first class',
+  yin_v1: 'Mats, bolsters, blocks and blankets are provided.',
+  yin_v2: 'Wear warm, comfortable clothes. Socks help, as your body cools down when you’re still.',
+  yin_v3: 'Try not to have a big meal in the two hours before class.',
+  yin_v4: 'Tell the teacher if it’s your first time, if you’re pregnant or if you have an injury. They’ll adapt the poses for you.',
+  yin_starter_title: 'New to the studio? Start with a {{starter}}',
+  yin_starter_text: 'A one-time offer for new guests: %%SP1.classes%% class %%SP1.price%%, %%SP2.classes%% classes %%SP2.price%% or %%SP4.classes%% classes %%SP4.price%%, valid for %%SP1.days%% days from your first visit. Enough to try Yin Yoga and a couple of other classes.',
+  yin_cta: '<a href="/schedule?utm_source=site&amp;utm_medium=yin_page&amp;utm_campaign=yin" class="btn btn-primary">See the schedule</a><a href="/pricing" class="bg-cta-link">{{starter}} prices</a>',
+  yin_faq_q1: 'Is Yin Yoga good for beginners?',
+  yin_faq_a1: 'Yes. Yin is one of the easiest ways to start: there are no fast sequences or tricky balances. The teacher shows each pose and how to use the props, and you only go as deep as feels right for you.',
+  classes_yin_link: 'Yin Yoga →',
+});
+Object.assign(SVS_TRANSLATIONS.ru, {
+  yin_h1: 'Инь-йога в Лимассоле',
+  yin_intro: 'Инь-йога — медленная и тихая практика. Вы по несколько минут остаётесь в мягких позах с опорой, тело постепенно отпускает напряжение, а ум замедляется. Хороший баланс к насыщенным дням, спорту или зажатой спине. Занятие длится 60 минут и подходит для любого уровня.',
+  yin_hero_cta: '<a href="/ru/schedule?utm_source=site&amp;utm_medium=yin_page&amp;utm_campaign=yin" class="btn btn-primary">Когда занятия</a>',
+  yin_hero_alt: 'Занятие инь-йогой в студии Soul Vibe Space в Лимассоле',
+  yin_what_title: 'Как проходит занятие',
+  yin_w1: '<strong>Долгие позы с опорой.</strong> В каждой позе на полу вы остаётесь несколько минут, с болстерами и блоками.',
+  yin_w2: '<strong>Глубокое мягкое вытяжение.</strong> Позы постепенно раскрывают бёдра, спину и ноги — там, где копится напряжение.',
+  yin_w3: '<strong>Спокойное дыхание.</strong> Медленное дыхание помогает перейти от спешки к отдыху.',
+  yin_w4: '<strong>Отдых в конце.</strong> Вы завершаете занятие лёжа, и практика укладывается.',
+  yin_teach_title: 'Преподаватели',
+  yin_t1_name: 'Стефани',
+  yin_t1_text: 'Стефани ведёт инь-йогу на английском. Её занятия спокойные и неторопливые: приходите такими, какие вы есть, дышите и дайте телу расслабиться.',
+  yin_t1_cta: '<a class="kn-book" href="/ru/schedule?book=145&amp;utm_source=site&amp;utm_medium=yin_page&amp;utm_campaign=yin">Записаться к Стефани</a>',
+  yin_t2_name: 'Елена Мехтеева',
+  yin_t2_text: 'Елена ведёт инь-йогу на русском. Ещё она ведёт Sleep Well Yoga и йогу для беременных, поэтому её занятия особенно бережные и внимательные.',
+  yin_t2_cta: '<a class="kn-book" href="/ru/schedule?book=71&amp;utm_source=site&amp;utm_medium=yin_page&amp;utm_campaign=yin">Записаться к Елене</a>',
+  yin_times_note: 'Инь-йога проходит несколько раз в неделю, на английском и русском. В расписании всегда видно время на этой неделе. Хотите мягкую практику, которая ещё и укрепляет спину? Попробуйте <a href="/ru/schedule?book=64&amp;utm_source=site&amp;utm_medium=yin_page&amp;utm_campaign=yin">терапевтическую йогу «Здоровая спина»</a>.',
+  yin_visit_title: 'Перед первым занятием',
+  yin_v1: 'Коврики, болстеры, блоки и пледы есть в студии.',
+  yin_v2: 'Наденьте тёплую удобную одежду. Пригодятся носки: в неподвижных позах тело остывает.',
+  yin_v3: 'Лучше не есть плотно за два часа до занятия.',
+  yin_v4: 'Скажите преподавателю, если вы впервые, ждёте ребёнка или есть травма. Позы подберут под вас.',
+  yin_starter_title: 'Впервые в студии? Начните со {{starter:gen}}',
+  yin_starter_text: 'Разовое предложение для новых гостей: %%SP1.classes%% занятие %%SP1.price%%, %%SP2.classes%% занятия %%SP2.price%% или %%SP4.classes%% занятия %%SP4.price%%, действует %%SP1.days%% дней с первого визита. Хватит, чтобы попробовать инь-йогу и ещё пару направлений.',
+  yin_cta: '<a href="/ru/schedule?utm_source=site&amp;utm_medium=yin_page&amp;utm_campaign=yin" class="btn btn-primary">Смотреть расписание</a><a href="/ru/pricing" class="bg-cta-link">Цены на {{starter:acc}}</a>',
+  yin_faq_q1: 'Подходит ли инь-йога новичкам?',
+  yin_faq_a1: 'Да. Инь — один из самых простых способов начать: здесь нет быстрых связок и сложных балансов. Преподаватель показывает каждую позу и как использовать опоры, а вы идёте в позу ровно настолько, насколько вам комфортно.',
+  classes_yin_link: 'Инь-йога →',
 });
 
 if (document.readyState === 'loading') {
