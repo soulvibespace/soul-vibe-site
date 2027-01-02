@@ -432,7 +432,7 @@ const SVS_TRANSLATIONS = {
     footer_book:        'Book a class',
     footer_visit:       'Visit us',
     footer_hours:       'Classes: daily 8:00 am – 10:00 pm',
-    footer_copy:        '© 2026 Soul Vibe Space LTD',
+    footer_copy:        '© 2027 Soul Vibe Space LTD',
 
     // ── Account page ──
     acc_tab_login:      'Sign In',
@@ -852,7 +852,7 @@ const SVS_TRANSLATIONS = {
     footer_book:        'Записаться на занятие',
     footer_visit:       'Адрес и контакты',
     footer_hours:       'Занятия: ежедневно 8:00–22:00',
-    footer_copy:        '© 2026 Soul Vibe Space LTD',
+    footer_copy:        '© 2027 Soul Vibe Space LTD',
 
     // ── Account page ──
     acc_tab_login:      'Войти',
@@ -1206,7 +1206,7 @@ const SVS_TRANSLATIONS = {
     footer_book:        'Κλείστε μάθημα',
     footer_visit:       'Επισκεφθείτε μας',
     footer_hours:       'Μαθήματα: καθημερινά 8:00–22:00',
-    footer_copy:        '© 2026 Soul Vibe Space LTD',
+    footer_copy:        '© 2027 Soul Vibe Space LTD',
 
     // ── Account page ──
     acc_tab_login:      'Σύνδεση',
